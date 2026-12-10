@@ -190,7 +190,7 @@
     [data-umde] img{display:block;max-width:100%;max-height:100%;object-fit:contain}
     .umde-lock{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
     .umde-lock img{height:71%;width:auto;max-height:none}
-    .umde-wm{display:block;font-family:'Cinzel',serif;font-weight:600;line-height:.74;letter-spacing:.2em;margin-right:-.2em;
+    .umde-wm{display:block;font-family:'Cinzel',serif;font-weight:800;line-height:.74;letter-spacing:.14em;margin-right:-.14em;
       color:#0E61A3;white-space:nowrap;padding-top:.04em}
     [data-zemin="koyu"] .umde-wm{color:#fff}
     .umde-ph{display:flex;align-items:center;gap:.55em;color:inherit;line-height:1}
@@ -215,7 +215,7 @@
     if (!document.querySelector('link[href*="Cinzel"]')) {
       const fl = document.createElement('link');
       fl.rel = 'stylesheet';
-      fl.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap';
+      fl.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@800&display=swap';
       document.head.appendChild(fl);
     }
     const st = document.createElement('style');
@@ -328,7 +328,7 @@
       '700 40px "Amiri"', '400 40px "Amiri"',
       '600 40px "Playfair Display"', '700 40px "Playfair Display"', 'italic 400 40px "Playfair Display"',
       '400 20px "Poppins"', '600 20px "Poppins"', '700 20px "Poppins"', '800 20px "Poppins"',
-      '600 20px "Cinzel"',
+      '800 20px "Cinzel"',
       '400 20px "Nunito"', '600 20px "Nunito"', '700 20px "Nunito"', '800 20px "Nunito"',
     ];
     await Promise.all(tests.map((t) => document.fonts.load(t, 'ĞğŞşİıÇçÖöÜü رجال الفجر').catch(() => {})));
