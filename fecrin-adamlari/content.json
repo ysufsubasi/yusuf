@@ -29,15 +29,16 @@
     "alt_baslik": "Şafakla uyanan nesil camide buluşuyor",
     "baslangic_etiket": "Tarih",
     "baslangic_tarihi": "13 Aralık Pazar",
-    "saat_etiket": "Saat",
-    "saat": "Sabah namazı",
+    "saat_etiket": "Sabah namazı",
+    "saat": "06:41",
     "cami_etiket": "Yer",
     "cami": "Başakşehir Merkez Camii",
     "cami_adresi": "Başakşehir / İstanbul",
     "imam_unvan": "Cami İmamı",
     "imam_adi": "[İmam Adı Soyadı]",
     "kayit_linki": "[link]",
-    "kayit_etiket": "Kayıt için"
+    "kayit_etiket": "Kayıt için",
+    "_saat_kaynak": "Diyanet namaz vakitleri, İstanbul, 13 Aralık 2026 imsak (sabah namazı vakti girişi). Güneş 08:13."
   },
   "hadis": {
     "metin": "",
@@ -158,13 +159,13 @@
     }
   ],
   "foto": {
-    "_not": "Fotoğraflar Pexels lisanslıdır (ticari kullanım serbest, atıf zorunlu değil ama nazikçe kredi veriyoruz). Değiştirmek için dosyayı assets/foto/ içine koyup yolu güncelle.",
+    "_not": "Fotoğraflar Pexels lisanslı (ticari kullanım serbest, atıf zorunlu değil). Tasarımda kredi gösterilmiyor; kayıt için: kapak Abdullah Ghatasheh, dikey Mohamed Zarandah, alternatif Furkan Dil (Pexels).",
     "dosya": "assets/foto/kapak.jpg",
-    "kredi": "Fotoğraf: Abdullah Ghatasheh / Pexels",
+    "kredi": "",
     "dikey_dosya": "assets/foto/dikey.jpg",
-    "dikey_kredi": "Fotoğraf: Mohamed Zarandah / Pexels",
+    "dikey_kredi": "",
     "alternatif_dosya": "assets/foto/alt-pencere.jpg",
-    "alternatif_kredi": "Fotoğraf: Furkan Dil / Pexels"
+    "alternatif_kredi": ""
   },
   "umde_taslak": {
     "ust_etiket": "Sabah Namazı Buluşması",

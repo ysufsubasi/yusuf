@@ -29,19 +29,22 @@
   .credit{position:absolute;right:22px;top:792px;z-index:2;font-size:14px;color:rgba(255,255,255,.55)}
 
   /* kampanya logosu + başlık */
-  .logo{position:absolute;left:50%;top:612px;width:470px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45))}
-  .head{position:absolute;left:60px;right:60px;top:888px;text-align:center;z-index:2}
+  .logo{position:absolute;left:50%;top:598px;width:470px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45))}
+  .head{position:absolute;left:60px;right:60px;top:858px;text-align:center;z-index:2}
   .head h1{font-size:54px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
   .head h1 span{display:block;color:var(--altin-acik)}
-  .head .line{width:110px;height:5px;margin:20px auto 0;border-radius:3px;background:linear-gradient(90deg,var(--mavi),var(--altin))}
+  .davet{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;font-size:23px;font-weight:700;color:var(--acik-mavi);letter-spacing:.01em}
+  .davet::before,.davet::after{content:"";width:46px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(84,169,238,0),var(--acik-mavi))}
+  .davet::after{transform:scaleX(-1)}
 
-  /* bilgi kartları: sitedeki beyaz kartlar */
-  .cards{position:absolute;left:54px;right:54px;top:1052px;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:14px;z-index:2}
-  .card{background:#fff;border-radius:20px;padding:18px 16px;display:flex;align-items:center;gap:12px;color:var(--lacivert);box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
-  .card .ic{flex:none;width:54px;height:54px;border-radius:50%;background:rgba(84,169,238,.14);color:var(--mavi);display:flex;align-items:center;justify-content:center}
-  .card .ic i{width:28px;height:28px}
-  .card .lab{font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--altin)}
-  .card .val{font-size:21px;font-weight:700;line-height:1.2;margin-top:2px}
+  /* bilgi kartları: ortalı, kalın, okunaklı */
+  .cards{position:absolute;left:54px;right:54px;top:1044px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;z-index:2}
+  .card{background:#fff;border-radius:22px;padding:18px 14px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;color:var(--lacivert);box-shadow:0 12px 30px -10px rgba(0,0,0,.45);border-top:5px solid var(--altin)}
+  .card .khead{display:flex;align-items:center;gap:8px}
+  .card .khead i{width:24px;height:24px;color:var(--mavi)}
+  .card .lab{font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8871F}
+  .card .val{font-size:28px;font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  .card .val.big{font-size:40px;letter-spacing:.01em;color:var(--koyu-mavi)}
 
   /* alt: ufuk */
   .horizon{position:absolute;left:0;right:0;bottom:0;height:170px;overflow:hidden;background:linear-gradient(180deg,rgba(26,35,50,0) 0%,rgba(14,97,163,.55) 55%,rgba(200,167,55,.85) 100%)}
@@ -67,13 +70,13 @@
   <div class="logo" data-logo></div>
   <div class="head" data-group="Başlık">
     <h1><span style="color:#fff" data-t="umde_taslak.baslik_1"></span><span data-t="umde_taslak.baslik_2"></span></h1>
-    <div class="line" data-layer="Ayraç çizgisi"></div>
+    <p class="davet" data-t="umde_taslak.cta_davet"></p>
   </div>
 
   <div class="cards" data-group="Bilgi kartları">
-    <div class="card" data-group="Kart · Başlangıç"><div class="ic"><i data-icon="calendar"></i></div><div><div class="lab" data-t="etkinlik.baslangic_etiket"></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div></div>
-    <div class="card" data-group="Kart · Saat"><div class="ic"><i data-icon="clock"></i></div><div><div class="lab" data-t="etkinlik.saat_etiket"></div><div class="val" data-t="etkinlik.saat"></div></div></div>
-    <div class="card" data-group="Kart · Yer"><div class="ic"><i data-icon="building-mosque"></i></div><div><div class="lab" data-t="etkinlik.cami_etiket"></div><div class="val" data-t="etkinlik.cami"></div></div></div>
+    <div class="card" data-group="Kart · Tarih"><div class="khead"><i data-icon="calendar"></i><span class="lab" data-t="etkinlik.baslangic_etiket"></span></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div>
+    <div class="card" data-group="Kart · Saat"><div class="khead"><i data-icon="clock"></i><span class="lab" data-t="etkinlik.saat_etiket"></span></div><div class="val big" data-t="etkinlik.saat"></div></div>
+    <div class="card" data-group="Kart · Yer"><div class="khead"><i data-icon="building-mosque"></i><span class="lab" data-t="etkinlik.cami_etiket"></span></div><div class="val" data-t="etkinlik.cami"></div></div>
   </div>
 
   <div class="horizon" data-group="Ufuk ve iletişim">

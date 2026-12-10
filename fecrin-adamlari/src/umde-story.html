@@ -30,12 +30,13 @@
   .count .num{font-size:52px;font-weight:800;line-height:1}
   .count .unit{font-size:24px;font-weight:600}
 
-  .cards{position:absolute;left:60px;right:60px;top:1440px;z-index:3;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:14px}
-  .card{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:var(--lacivert)}
-  .card .ic{width:56px;height:56px;border-radius:50%;background:rgba(84,169,238,.14);color:var(--mavi);display:flex;align-items:center;justify-content:center}
-  .card .ic i{width:30px;height:30px}
-  .card .lab{font-size:16px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--altin)}
-  .card .val{font-size:23px;font-weight:700;line-height:1.2}
+  .cards{position:absolute;left:60px;right:60px;top:1436px;z-index:3;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .card{background:#fff;border-radius:22px;padding:20px 14px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;color:var(--lacivert);border-top:5px solid var(--altin);box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+  .card .khead{display:flex;align-items:center;gap:8px}
+  .card .khead i{width:26px;height:26px;color:var(--mavi)}
+  .card .lab{font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8871F}
+  .card .val{font-size:30px;font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  .card .val.big{font-size:44px;letter-spacing:.01em;color:var(--koyu-mavi)}
   .cta{position:absolute;z-index:3;left:50%;top:1640px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;white-space:nowrap;
     padding:20px 40px;border-radius:999px;background:linear-gradient(90deg,var(--altin),var(--altin-acik));color:var(--lacivert);box-shadow:0 12px 30px -8px rgba(200,167,55,.6)}
   .cta .lab{font-size:24px;font-weight:700}
@@ -59,9 +60,9 @@
     <div class="count" data-group="Geri sayım"><span class="lab" data-t="instagram_story.geri_sayim_etiket"></span><span class="num" data-t="instagram_story.geri_sayim_deger" data-hide-parent=".count"></span><span class="unit" data-t="instagram_story.geri_sayim_birim"></span></div>
   </div>
   <div class="cards" data-group="Bilgi kartları">
-    <div class="card" data-group="Kart · Başlangıç"><div class="ic"><i data-icon="calendar"></i></div><div class="lab" data-t="etkinlik.baslangic_etiket"></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div>
-    <div class="card" data-group="Kart · Saat"><div class="ic"><i data-icon="clock"></i></div><div class="lab" data-t="etkinlik.saat_etiket"></div><div class="val" data-t="etkinlik.saat"></div></div>
-    <div class="card" data-group="Kart · Yer"><div class="ic"><i data-icon="building-mosque"></i></div><div class="lab" data-t="etkinlik.cami_etiket"></div><div class="val" data-t="etkinlik.cami"></div></div>
+    <div class="card" data-group="Kart · Tarih"><div class="khead"><i data-icon="calendar"></i><span class="lab" data-t="etkinlik.baslangic_etiket"></span></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div>
+    <div class="card" data-group="Kart · Saat"><div class="khead"><i data-icon="clock"></i><span class="lab" data-t="etkinlik.saat_etiket"></span></div><div class="val big" data-t="etkinlik.saat"></div></div>
+    <div class="card" data-group="Kart · Yer"><div class="khead"><i data-icon="building-mosque"></i><span class="lab" data-t="etkinlik.cami_etiket"></span></div><div class="val" data-t="etkinlik.cami"></div></div>
   </div>
   <div class="cta" data-group="Davet butonu"><span class="val" data-t="umde_taslak.cta_davet"></span></div>
   <div class="horizon" data-group="Ufuk"><div class="sk" data-skyline data-seed="7"></div><div class="hlogo" data-umde data-zemin="koyu"></div></div>

@@ -48,13 +48,14 @@
   ol.st li{counter-increment:s}
   ol.st li::before{content:counter(s);position:absolute;left:0;top:.2mm;width:5.6mm;height:5.6mm;border-radius:50%;background:var(--koyu-mavi);color:#fff;font-size:8.5pt;font-weight:700;display:flex;align-items:center;justify-content:center}
 
-  .info{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:5mm}
-  .ib{background:#fff;border-radius:5mm;padding:4mm 5mm;display:flex;align-items:center;gap:3.5mm;border:.3mm solid #e6ebf1}
-  .ib .ic{flex:none;width:11mm;height:11mm;border-radius:50%;background:rgba(84,169,238,.14);color:var(--mavi);display:flex;align-items:center;justify-content:center}
-  .ib .ic i{width:6mm;height:6mm}
-  .ib .lab{font-size:9pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--altin)}
-  .ib .val{font-size:13pt;font-weight:700;line-height:1.25}
-  .ib .val small{display:block;font-size:10pt;font-weight:500;color:#6c757d}
+  .info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm}
+  .ib{background:#fff;border-radius:5mm;padding:4.5mm 4mm 5mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2mm;border:.3mm solid #e6ebf1;border-top:1.6mm solid var(--altin);box-shadow:0 2mm 5mm -2mm rgba(11,29,58,.18)}
+  .ib .khead{display:flex;align-items:center;gap:1.8mm}
+  .ib .khead i{width:5.5mm;height:5.5mm;color:var(--mavi)}
+  .ib .lab{font-size:10pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A8871F}
+  .ib .val{font-size:17pt;font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  .ib .val.vakit{font-size:25pt;letter-spacing:.01em;color:var(--koyu-mavi)}
+  .ib .val small{display:block;margin-top:1.2mm;font-size:10pt;font-weight:600;letter-spacing:0;color:#6c757d}
 
   .rewards{display:grid;grid-template-columns:1fr 1fr 1fr 2.3fr;gap:4mm;margin-top:3mm}
   .rw{background:#fff;border-radius:5mm;border:.3mm solid #e6ebf1;padding:4mm 2mm;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -109,9 +110,9 @@
         <ol class="st" data-list="afis.nasil"><template><li data-f="."></li></template></ol></div>
     </div>
     <div class="info" data-group="Tarih · Saat · Yer">
-      <div class="ib"><div class="ic"><i data-icon="calendar"></i></div><div><div class="lab" data-t="etkinlik.baslangic_etiket"></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div></div>
-      <div class="ib"><div class="ic"><i data-icon="clock"></i></div><div><div class="lab" data-t="etkinlik.saat_etiket"></div><div class="val" data-t="etkinlik.saat"></div></div></div>
-      <div class="ib"><div class="ic"><i data-icon="building-mosque"></i></div><div><div class="lab" data-t="etkinlik.cami_etiket"></div><div class="val"><span data-t="etkinlik.cami"></span><small data-t="etkinlik.cami_adresi"></small></div></div></div>
+      <div class="ib" data-group="Kart · Tarih"><div class="khead"><i data-icon="calendar"></i><span class="lab" data-t="etkinlik.baslangic_etiket"></span></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div>
+      <div class="ib" data-group="Kart · Saat"><div class="khead"><i data-icon="clock"></i><span class="lab" data-t="etkinlik.saat_etiket"></span></div><div class="val vakit" data-t="etkinlik.saat"></div></div>
+      <div class="ib" data-group="Kart · Yer"><div class="khead"><i data-icon="building-mosque"></i><span class="lab" data-t="etkinlik.cami_etiket"></span></div><div class="val"><span data-t="etkinlik.cami"></span><small data-t="etkinlik.cami_adresi"></small></div></div>
     </div>
     <div data-group="Ödüller">
       <span class="pill">Ödüller</span>
