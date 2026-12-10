@@ -16,7 +16,8 @@
   const F = window.FORMAT;
   const PX = F.birim === 'mm' ? 96 / 25.4 : 1;
   const W = F.w * PX, H = F.h * PX;
-  const tur = F.tur, yatay = tur === 'yatay', uzun = tur === 'uzun', ufuk = !yatay, ortu = tur === 'dikey' || tur === 'kare';
+  const tur = F.tur, yatay = tur === 'yatay', uzun = tur === 'uzun', ufuk = !yatay, ortu = tur === 'dikey' || tur === 'kare', kisa = !!F.kisa;
+  // kisa: 4:5 ve 1:1 sosyal medya; cami silüeti %75 genişlikte (alçak), yanlar başka silüetlerin ev sıralarıyla tamamlanır, fotoğrafa yer kalır
   const U = (yatay ? H : W) / 100;
   const u = (n) => (n * U).toFixed(2) + 'px';
   const sag = F.sag || 0, altBos = uzun ? (F.altBos || 14) : 0;
@@ -51,7 +52,7 @@
   .tag i{width:${u(T.b1 * .7)};height:${u(T.b1 * .7)};color:#FFC72C}
   .chip{position:absolute;right:${u(T.pad + sag)};top:${u(12.5)};z-index:2;filter:drop-shadow(0 ${u(.3)} ${u(1.2)} rgba(0,0,0,.6))}
   .chip [data-umde]{height:${u(8)}}
-  .logo{position:absolute;left:50%;bottom:${u(.5)};width:${u(T.logo)};transform:translateX(-50%);z-index:2;
+  .logo{position:absolute;left:50%;bottom:${u(.5)};width:${u(F.logo || T.logo)};transform:translateX(-50%);z-index:2;
     filter:drop-shadow(0 ${u(.4)} ${u(1.7)} rgba(0,0,0,.5));--logo-ar:url(#faGold);--logo-cizgi:#FFC72C;--logo-gunes:#FF9F1C}
 
   /* lacivert başlık bandı */
@@ -89,11 +90,15 @@
   .ufuk{position:relative;margin:${u(1)} ${u(-(T.pad + sag))} 0 ${u(-T.pad)};width:${u(100)};
     background:linear-gradient(180deg,rgba(26,35,50,0),rgba(14,97,163,.5) 55%,rgba(143,180,214,.55) 80%,rgba(245,196,106,.85))}
   .ufuk .sk{color:#0F1826}
+  ${kisa ? `
+  .ufuk{height:${u(18.75)}}
+  .ufuk .sk{position:absolute;bottom:0;width:${u(75)}}
+  .ufuk .sk.s0{left:${u(12.5)}} .ufuk .sk.s1{left:${u(-62.5)}} .ufuk .sk.s2{left:${u(87.5)}}` : ''}
   ${ortu ? `
   .foto{bottom:auto;height:calc(100% + ${u(tur === 'kare' ? 20 : 26)})}
   .foto::after{background:linear-gradient(180deg,rgba(26,35,50,.35) 0%,rgba(26,35,50,0) 18%,rgba(26,35,50,0) 42%,rgba(26,35,50,.75) 70%,#1A2332 100%)}
   .bant,.bilgi{background:transparent}` : ''}
-  .ufuk .hlogo{position:absolute;left:50%;bottom:${u(uzun ? 2.4 : 1.6)};height:${u(uzun ? 10.5 : 9)};transform:translateX(-50%);z-index:2}
+  .ufuk .hlogo{position:absolute;left:50%;bottom:${u(uzun ? 2.4 : kisa ? 1.2 : 1.6)};height:${u(uzun ? 10.5 : kisa ? 7 : 9)};transform:translateX(-50%);z-index:2}
   .zemin::before{display:none}` : ''}
   .zemin::before{content:"";position:absolute;left:0;right:0;top:0;height:${u(.55)};background:linear-gradient(90deg,#0E61A3,#2182C2 40%,#8FB4D6 64%,#F5C46A 82%,#F2B200)}
   .zemin .ylogo{height:${u(T.zemin * .62)}}
@@ -151,7 +156,7 @@
     <div class="bg"><i data-icon="brand-instagram"></i><span data-t="dernek.instagram"></span></div>`;
   const zemin = ufuk
     ? `<div class="zemin" data-group="İletişim şeridi"><div class="satir">${iletisim}</div>
-       <div class="ufuk" data-group="Ufuk"><div class="sk" data-layer="Cami silüeti" data-skyline data-seed="7"></div><div class="hlogo" data-group="UMDE logosu" data-umde data-zemin="koyu"></div></div></div>`
+       <div class="ufuk" data-group="Ufuk">${kisa ? '<div class="sk s1" data-layer="Silüet sol" data-skyline data-seed="3"></div><div class="sk s2" data-layer="Silüet sağ" data-skyline data-seed="11"></div><div class="sk s0" data-layer="Cami silüeti" data-skyline data-seed="7"></div>' : '<div class="sk" data-layer="Cami silüeti" data-skyline data-seed="7"></div>'}<div class="hlogo" data-group="UMDE logosu" data-umde data-zemin="koyu"></div></div></div>`
     : `<div class="zemin" data-group="İletişim şeridi"><div class="ylogo" data-group="UMDE logosu" data-umde data-zemin="koyu"></div><div class="ay" data-layer="Ayraç"></div>${iletisim}</div>`;
 
   const govde = yatay
