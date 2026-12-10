@@ -29,14 +29,14 @@ d="$A/01-Afis-Baski"; mkdir -p "$d"
 for x in "A3 297x420mm" "A4 210x297mm" "50x70 500x700mm"; do
   set -- $x; ad="Afis-$1"
   cp "$E/kampanya/$ad.pdf" "$d/$ad-$2-matbaa.pdf"
-  png "$P/kampanya/$ad.tam.png" "$d/$ad-$2" 300
+  png "$P/$ad.tam.png" "$d/$ad-$2" 300
   psd "kampanya/$ad" "01-Afis-Baski" "$ad-$2"
 done
 
 # --- sosyal medya ---
 sosyal() { # <klasör> <ad> <ölçü>
   mkdir -p "$A/$1"
-  png "$P/kampanya/$2.tam.png" "$A/$1/$2-$3" 72
+  png "$P/$2.tam.png" "$A/$1/$2-$3" 72
   psd "kampanya/$2" "$1" "$2-$3"
 }
 sosyal 02-Instagram Afis-Instagram-Gonderi 1080x1350
