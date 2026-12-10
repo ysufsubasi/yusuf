@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Fecrin Adamları – Instagram Post 1080x1350</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--gece:#0B1D3A;--mor:#2E1F4F;--turuncu:#F2994A;--altin:#E8C468;--krem:#FFF8EC}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Nunito',sans-serif}
+  .page{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--gece);color:var(--krem)}
+  .sky{position:absolute;left:0;right:0;top:0;height:1030px;
+    background:linear-gradient(180deg,#0B1D3A 0%,#0B1D3A 22%,#2E1F4F 52%,#B0566A 76%,#F2994A 90%,#E8C468 100%)}
+  .glow{position:absolute;left:50%;top:560px;width:1400px;height:470px;transform:translateX(-50%);
+    background:radial-gradient(ellipse at 50% 100%,rgba(232,196,104,.8) 0%,rgba(242,153,74,.4) 35%,rgba(242,153,74,0) 70%)}
+  .stars{position:absolute;left:0;right:0;top:0;height:640px}
+  .moon{position:absolute;right:96px;top:92px;width:70px;height:70px;filter:drop-shadow(0 0 14px rgba(232,196,104,.5))}
+
+  .kicker{position:absolute;top:84px;left:0;right:0;text-align:center;font-weight:800;font-size:22px;letter-spacing:.34em;text-transform:uppercase;color:var(--altin)}
+  .kicker::before,.kicker::after{content:"";display:inline-block;width:46px;height:2px;background:var(--altin);vertical-align:middle;margin:0 20px;opacity:.7}
+  .logo{position:absolute;left:50%;top:150px;width:640px;transform:translateX(-50%)}
+  .sub{position:absolute;left:110px;right:110px;top:560px;text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:50px;line-height:1.22;color:var(--krem)}
+  .skyline{position:absolute;left:0;right:0;top:752px;color:var(--gece)}
+
+  .ground{position:absolute;left:0;right:0;top:1020px;bottom:0;background:var(--gece);padding:28px 70px 0}
+  .info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+  .it{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;position:relative}
+  .it + .it::before{content:"";position:absolute;left:0;top:10px;bottom:6px;width:1.5px;background:rgba(232,196,104,.28)}
+  .it [data-icon]{width:40px;height:40px;color:var(--turuncu)}
+  .it .lab{margin-top:10px;font-size:16px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--altin)}
+  .it .val{margin-top:6px;font-size:27px;font-weight:700;line-height:1.2;color:var(--krem)}
+  .davet{margin:26px auto 0;max-width:820px;text-align:center;font-size:21px;line-height:1.45;color:rgba(255,248,236,.82)}
+  .foot{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center}
+  .foot [data-umde]{height:62px;font-size:21px;color:var(--krem)}
+</style>
+</head>
+<body>
+<div class="page" data-export="01-instagram-post-1080x1350">
+  <div class="sky"></div>
+  <div class="glow"></div>
+  <div class="stars" data-stars="110" data-seed="21" data-avoid="8,8,92,100"></div>
+  <div class="moon" data-crescent="#E8C468"></div>
+
+  <div class="kicker" data-t="instagram_post.ust_etiket"></div>
+  <div class="logo" data-logo></div>
+  <div class="sub" data-t="etkinlik.alt_baslik"></div>
+  <div class="skyline" data-skyline data-seed="7"></div>
+
+  <div class="ground">
+    <div class="info">
+      <div class="it"><i data-icon="calendar"></i><div class="lab" data-t="etkinlik.baslangic_etiket"></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div>
+      <div class="it"><i data-icon="clock"></i><div class="lab" data-t="etkinlik.saat_etiket"></div><div class="val" data-t="etkinlik.saat"></div></div>
+      <div class="it"><i data-icon="building-mosque"></i><div class="lab" data-t="etkinlik.cami_etiket"></div><div class="val" data-t="etkinlik.cami"></div></div>
+    </div>
+    <p class="davet" data-t="instagram_post.davet"></p>
+  </div>
+  <div class="foot"><div data-umde></div></div>
+</div>
+<script src="shared/fecr.js"></script>
+</body>
+</html>

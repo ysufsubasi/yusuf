@@ -1,0 +1,157 @@
+{
+  "_okubeni": "Tüm tasarımlardaki metinler bu dosyadan okunur. Köşeli parantezli [ ... ] değerler yer tutucudur; doldurup 'npm run export' çalıştırın. Alan adlarını değiştirmeyin, sadece değerleri değiştirin. Bir satırı boş bırakırsanız (\"\") ilgili alan tasarımda gizlenir.",
+  "kampanya": {
+    "ad": "Fecrin Adamları",
+    "ad_arapca": "رجال الفجر",
+    "ad_okunus": "Ricâlü'l-Fecr",
+    "logo_yazisi": "FECRİN ADAMLARI",
+    "kisa_tanim": "Cezayir'de başlayıp birçok ülkeye yayılan, çocukları ve gençleri sabah namazında camiye toplayan girişimin Türkiye buluşması."
+  },
+  "sloganlar": [
+    "Şafakla uyanan nesil",
+    "Gece biter, fecir başlar",
+    "Sabahın erleri camide buluşuyor"
+  ],
+  "dernek": {
+    "kisa_ad": "UMDE",
+    "ad": "Uluslararası İlim ve Yardımlaşma Derneği",
+    "web": "[www.dernek.org]",
+    "telefon": "[0 5xx xxx xx xx]",
+    "eposta": "[iletisim@dernek.org]",
+    "instagram": "[@kullaniciadi]",
+    "baskan_unvan": "Dernek Başkanı",
+    "baskan_adi": "[Başkan Adı Soyadı]"
+  },
+  "etkinlik": {
+    "alt_baslik": "Şafakla uyanan nesil camide buluşuyor",
+    "baslangic_etiket": "Başlangıç",
+    "baslangic_tarihi": "[Gün Ay Yıl]",
+    "saat_etiket": "Saat",
+    "saat": "[Sabah namazı vakti]",
+    "cami_etiket": "Yer",
+    "cami": "[Cami Adı]",
+    "cami_adresi": "[Mahalle, İlçe / İl]",
+    "imam_unvan": "Cami İmamı",
+    "imam_adi": "[İmam Adı Soyadı]",
+    "kayit_linki": "[link]",
+    "kayit_etiket": "Kayıt için"
+  },
+  "hadis": {
+    "metin": "",
+    "kaynak": "",
+    "_not": "KONTROL EDİLECEK: Sahih ve kaynağı belli bir hadis metni ile kaynağını (ör. kitap, bab, numara) buraya siz yazın. Boş kaldıkça tasarımlarda hadis alanı görünmez."
+  },
+  "instagram_post": {
+    "ust_etiket": "Sabah namazı buluşması",
+    "davet": "7-18 yaş arası tüm çocuk ve gençleri, velileriyle birlikte sabah namazına bekliyoruz."
+  },
+  "instagram_story": {
+    "ust_vurgu": "Sabah namazında görüşelim",
+    "geri_sayim_etiket": "Başlamaya",
+    "geri_sayim_deger": "[7]",
+    "geri_sayim_birim": "gün kaldı"
+  },
+  "afis": {
+    "ust_alt_satir": "40 günlük sabah namazı buluşması · 7-18 yaş",
+    "giris": "Gece biter, fecir başlar. 40 gün boyunca sabah namazını camide, cemaatle kılıyoruz. Her sabah bir adım; 40 günün sonunda hem bir alışkanlık hem de güzel ödüller seni bekliyor.",
+    "kimler_baslik": "Kimler katılabilir?",
+    "kimler": [
+      "7-18 yaş arası tüm çocuk ve gençler",
+      "Küçük yaştakiler velisiyle birlikte",
+      "Kayıt ücretsizdir"
+    ],
+    "nasil_baslik": "Nasıl işliyor?",
+    "nasil": [
+      "Kayıt olan herkese katılım kartı verilir.",
+      "Her sabah namazından sonra kartına damga vurulur.",
+      "Her 10 günde bir küçük bir hediye seni bekler.",
+      "40 günü tamamlayan Fecrin Adamı belgesini alır."
+    ],
+    "zaman_baslik": "Ne zaman, nerede?",
+    "oduller_baslik": "Ödüller",
+    "oduller_ara": [
+      {
+        "gun": "10. gün",
+        "odul": "[Küçük hediye]"
+      },
+      {
+        "gun": "20. gün",
+        "odul": "[Hediye]"
+      },
+      {
+        "gun": "30. gün",
+        "odul": "[Hediye]"
+      }
+    ],
+    "buyuk_odul_gun": "40 günü tamamlayana",
+    "buyuk_oduller": [
+      {
+        "ikon": "bike",
+        "odul": "[Bisiklet]"
+      },
+      {
+        "ikon": "books",
+        "odul": "[Kitap seti]"
+      },
+      {
+        "ikon": "bus",
+        "odul": "[Gezi]"
+      }
+    ],
+    "buyuk_odul_not": "[Ödüller kura / seçim ile belirlenir.]",
+    "iletisim_baslik": "Bilgi ve kayıt",
+    "qr_etiket": "Kayıt için okut"
+  },
+  "kart": {
+    "on_baslik": "40 Günlük Katılım Kartı",
+    "ad_etiket": "Adı Soyadı",
+    "yas_etiket": "Yaşı",
+    "cami_etiket": "Camisi",
+    "veli_etiket": "Veli telefonu",
+    "baslangic_etiket": "Başlangıç tarihi",
+    "on_not": "Kartını her sabah yanında getir, namazdan sonra damgalat.",
+    "arka_baslik": "Fecir Yolculuğum",
+    "arka_alt": "Her sabah namazından sonra bir kutucuk damgalanır.",
+    "etap_etiket": "gün",
+    "odul_etiket": "Hediye",
+    "tebrikler": "Tebrikler!"
+  },
+  "belge": {
+    "baslik": "Fecrin Adamı Belgesi",
+    "ust_etiket": "Başarı Belgesi",
+    "isim_yer_tutucu": "[Adı Soyadı]",
+    "metin": "40 gün boyunca sabah namazını cemaatle kılarak bu belgeyi almaya hak kazanmıştır.",
+    "tarih_etiket": "Tarih",
+    "tarih": "[__ / __ / ____]"
+  },
+  "rozetler": [
+    {
+      "dosya": "rozet-fecrin-adami",
+      "ust": "FECRİN ADAMI",
+      "orta": "رجال الفجر",
+      "alt": "UMDE",
+      "tur": "ana"
+    },
+    {
+      "dosya": "rozet-10-gun",
+      "ust": "FECRİN ADAMLARI",
+      "orta": "10",
+      "alt": "GÜN",
+      "tur": "10"
+    },
+    {
+      "dosya": "rozet-20-gun",
+      "ust": "FECRİN ADAMLARI",
+      "orta": "20",
+      "alt": "GÜN",
+      "tur": "20"
+    },
+    {
+      "dosya": "rozet-40-gun",
+      "ust": "FECRİN ADAMLARI",
+      "orta": "40",
+      "alt": "GÜN",
+      "tur": "40"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Fecrin Adamları – Instagram Story 1080x1920</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--gece:#0B1D3A;--mor:#2E1F4F;--turuncu:#F2994A;--altin:#E8C468;--krem:#FFF8EC}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Nunito',sans-serif}
+  /* Instagram arayüzü üstte ~250px, altta ~250px alanı kapatır; kritik bilgiler 230–1690 arasında. */
+  .page{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--gece);color:var(--krem)}
+  .sky{position:absolute;left:0;right:0;top:0;height:1450px;
+    background:linear-gradient(180deg,#0B1D3A 0%,#0B1D3A 30%,#2E1F4F 58%,#B0566A 79%,#F2994A 91%,#E8C468 100%)}
+  .glow{position:absolute;left:50%;top:880px;width:1500px;height:570px;transform:translateX(-50%);
+    background:radial-gradient(ellipse at 50% 100%,rgba(232,196,104,.8) 0%,rgba(242,153,74,.4) 35%,rgba(242,153,74,0) 70%)}
+  .stars{position:absolute;left:0;right:0;top:0;height:1000px}
+  .moon{position:absolute;right:92px;top:150px;width:74px;height:74px;filter:drop-shadow(0 0 14px rgba(232,196,104,.5))}
+
+  .hey{position:absolute;left:90px;right:90px;top:250px;text-align:center}
+  .hey .lead{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:76px;line-height:1.1;color:var(--krem)}
+  .hey .line{width:120px;height:2px;margin:30px auto 0;background:var(--altin);opacity:.8}
+
+  .count{position:absolute;left:50%;top:500px;transform:translateX(-50%);display:flex;align-items:center;gap:26px;
+    padding:18px 40px 18px 40px;border:1.5px solid rgba(232,196,104,.55);border-radius:999px;background:rgba(11,29,58,.55);white-space:nowrap}
+  .count .lab{font-size:24px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--altin)}
+  .count .num{font-family:'Playfair Display',serif;font-weight:700;font-size:74px;line-height:1;color:var(--krem)}
+  .count .unit{font-size:30px;font-weight:700;color:var(--krem)}
+
+  .logo{position:absolute;left:50%;top:670px;width:640px;transform:translateX(-50%)}
+  .sub{position:absolute;left:120px;right:120px;top:1045px;text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-size:46px;line-height:1.25;color:var(--krem)}
+  .skyline{position:absolute;left:0;right:0;top:1172px;color:var(--gece)}
+
+  .ground{position:absolute;left:0;right:0;top:1440px;bottom:0;background:var(--gece);padding:30px 70px 0}
+  .info{display:grid;grid-template-columns:1fr 1fr 1fr}
+  .it{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 14px;position:relative}
+  .it + .it::before{content:"";position:absolute;left:0;top:10px;bottom:6px;width:1.5px;background:rgba(232,196,104,.28)}
+  .it [data-icon]{width:38px;height:38px;color:var(--turuncu)}
+  .it .lab{margin-top:8px;font-size:15px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--altin)}
+  .it .val{margin-top:4px;font-size:26px;font-weight:700;line-height:1.2}
+  .reg{margin:30px auto 0;display:flex;align-items:center;justify-content:center;gap:18px;width:fit-content;max-width:900px;
+    padding:20px 40px;border-radius:999px;background:linear-gradient(90deg,#F2994A,#E8C468);color:var(--gece);white-space:nowrap}
+  .reg .lab{font-size:24px;font-weight:800;letter-spacing:.06em}
+  .reg .lab::after{content:":"}
+  .reg .val{font-size:30px;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+  .foot{position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center}
+  .foot [data-umde]{height:62px;font-size:21px;color:var(--krem)}
+</style>
+</head>
+<body>
+<div class="page" data-export="02-instagram-story-1080x1920">
+  <div class="sky"></div>
+  <div class="glow"></div>
+  <div class="stars" data-stars="150" data-seed="33" data-avoid="6,22,94,62|6,64,94,100|78,8,98,26"></div>
+  <div class="moon" data-crescent="#E8C468"></div>
+
+  <div class="hey">
+    <div class="lead" data-t="instagram_story.ust_vurgu"></div>
+    <div class="line"></div>
+  </div>
+
+  <div class="count" data-hide-parent=".count">
+    <span class="lab" data-t="instagram_story.geri_sayim_etiket"></span>
+    <span class="num" data-t="instagram_story.geri_sayim_deger" data-hide-parent=".count"></span>
+    <span class="unit" data-t="instagram_story.geri_sayim_birim"></span>
+  </div>
+
+  <div class="logo" data-logo></div>
+  <div class="sub" data-t="etkinlik.alt_baslik"></div>
+  <div class="skyline" data-skyline data-seed="7"></div>
+
+  <div class="ground">
+    <div class="info">
+      <div class="it"><i data-icon="calendar"></i><div class="lab" data-t="etkinlik.baslangic_etiket"></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div>
+      <div class="it"><i data-icon="clock"></i><div class="lab" data-t="etkinlik.saat_etiket"></div><div class="val" data-t="etkinlik.saat"></div></div>
+      <div class="it"><i data-icon="building-mosque"></i><div class="lab" data-t="etkinlik.cami_etiket"></div><div class="val" data-t="etkinlik.cami"></div></div>
+    </div>
+    <div class="reg"><span class="lab" data-t="etkinlik.kayit_etiket"></span><span class="val" data-t="etkinlik.kayit_linki"></span></div>
+  </div>
+  <div class="foot"><div data-umde></div></div>
+</div>
+<script src="shared/fecr.js"></script>
+</body>
+</html>

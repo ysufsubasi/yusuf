@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Fecrin Adamları – Stil Sayfası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gece:#0B1D3A; --mor:#2E1F4F; --turuncu:#F2994A; --altin:#E8C468; --krem:#FFF8EC;
+    --safak: linear-gradient(180deg,#0B1D3A 0%,#0B1D3A 18%,#2E1F4F 52%,#B0566A 74%,#F2994A 88%,#E8C468 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9e4da;font-family:'Nunito',sans-serif;color:var(--gece)}
+  .page{width:1600px;background:var(--krem);margin:0 auto}
+
+  /* --- HERO --- */
+  .hero{position:relative;height:1080px;background:var(--safak);overflow:hidden;color:var(--krem)}
+  .hero .glow{position:absolute;left:50%;bottom:200px;width:1700px;height:640px;transform:translateX(-50%);
+    background:radial-gradient(ellipse at 50% 100%,rgba(232,196,104,.85) 0%,rgba(242,153,74,.45) 32%,rgba(242,153,74,0) 70%)}
+  .hero .stars{position:absolute;inset:0 0 40% 0}
+  .hero .moon{position:absolute;right:190px;top:110px;width:92px;height:92px;filter:drop-shadow(0 0 18px rgba(232,196,104,.45))}
+  .hero .kicker{position:absolute;top:70px;left:90px;font-weight:800;letter-spacing:.32em;font-size:15px;text-transform:uppercase;color:var(--altin)}
+  .hero .kicker span{display:block;margin-top:10px;color:var(--krem);opacity:.75;letter-spacing:.1em;font-weight:600;text-transform:none;font-size:17px}
+  .hero .logo{position:absolute;left:50%;top:120px;width:740px;transform:translateX(-50%)}
+  .hero .slogan{position:absolute;left:0;right:0;top:520px;text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-size:34px;color:var(--krem)}
+  .hero .skyline{position:absolute;left:0;right:0;bottom:118px;color:var(--gece)}
+  .hero .ground{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--gece)}
+
+  /* --- BÖLÜMLER --- */
+  section{padding:84px 90px 0}
+  section:last-child{padding-bottom:90px}
+  h2{font-family:'Playfair Display',serif;font-weight:700;font-size:44px;color:var(--gece);display:flex;align-items:baseline;gap:22px}
+  h2 small{font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;letter-spacing:.28em;color:var(--turuncu);text-transform:uppercase}
+  .lead{margin-top:10px;font-size:19px;color:#4a4f63;max-width:1000px;line-height:1.55}
+  .rule{height:2px;background:linear-gradient(90deg,var(--altin),rgba(232,196,104,0));margin-top:22px}
+
+  .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:38px}
+  .tile{border-radius:22px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .tile .lg{width:78%}
+  .tile .cap{position:absolute;left:24px;bottom:18px;font-size:14px;font-weight:700;letter-spacing:.06em;opacity:.8}
+  .t-gece{background:var(--gece);color:var(--krem)}
+  .t-krem{background:#fff;border:1.5px solid #e8dcc4;color:var(--gece);
+    --logo-ar:#2E1F4F; --logo-tr:#0B1D3A; --logo-cizgi:#F2994A; --logo-gunes:#F2994A}
+  .t-safak{background:linear-gradient(180deg,#0B1D3A 0%,#2E1F4F 55%,#F2994A 120%);color:var(--krem)}
+
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:38px}
+  .sw{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 0 #e8dcc4,0 10px 30px -18px rgba(11,29,58,.35)}
+  .sw .chip{height:190px;display:flex;align-items:flex-end;padding:18px;font-family:'Playfair Display',serif;font-size:30px;font-weight:700}
+  .sw .meta{padding:18px 20px 22px}
+  .sw .meta b{display:block;font-size:20px;font-weight:800}
+  .sw .meta code{display:block;margin-top:4px;font-family:'Nunito',sans-serif;font-weight:700;font-size:17px;color:#6a6f82;letter-spacing:.04em}
+  .sw .meta p{margin-top:10px;font-size:15px;line-height:1.45;color:#4a4f63}
+  .gradbar{margin-top:26px;height:96px;border-radius:20px;background:linear-gradient(90deg,#0B1D3A 0%,#2E1F4F 40%,#B0566A 68%,#F2994A 86%,#E8C468 100%);
+    display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:var(--krem);font-weight:800;letter-spacing:.08em;font-size:15px}
+  .gradbar span:last-child{color:var(--gece)}
+
+  .type{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:38px}
+  .spec{background:#fff;border-radius:22px;padding:34px 34px 30px;border:1.5px solid #efe4cf}
+  .spec .lab{font-size:13px;font-weight:800;letter-spacing:.24em;color:var(--turuncu);text-transform:uppercase}
+  .spec .name{margin-top:6px;font-size:16px;font-weight:700;color:#6a6f82}
+  .spec .big{margin-top:22px;line-height:1.1;color:var(--gece)}
+  .spec .chars{margin-top:20px;font-size:28px;letter-spacing:.04em;color:var(--mor);line-height:1.45}
+  .spec .pang{margin-top:16px;font-size:18px;line-height:1.5;color:#4a4f63}
+  .ar .big{font-family:'Amiri',serif;font-weight:700;font-size:92px;direction:rtl;text-align:right;color:var(--mor)}
+  .ar .chars{font-family:'Amiri',serif;font-size:36px;direction:rtl;text-align:right}
+  .pf .big{font-family:'Playfair Display',serif;font-weight:700;font-size:62px}
+  .pf .chars,.pf .pang{font-family:'Playfair Display',serif}
+  .nu .big{font-family:'Nunito',sans-serif;font-weight:800;font-size:50px}
+  .nu .chars,.nu .pang{font-family:'Nunito',sans-serif}
+  .scale{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:end}
+  .scale div{background:#fff;border-radius:16px;padding:20px 22px;border:1.5px solid #efe4cf}
+  .scale i{display:block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.2em;color:#8a8fa0;margin-bottom:8px}
+
+  .elements{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-top:38px}
+  .el-sky{background:var(--safak);border-radius:22px;height:300px;position:relative;overflow:hidden}
+  .el-sky .stars{position:absolute;inset:0 0 50% 0}
+  .el-sky .sk{position:absolute;left:0;right:0;bottom:0;color:var(--gece)}
+  .el-sky .moon{position:absolute;top:34px;right:60px;width:54px;height:54px}
+  .el-icons{background:var(--gece);border-radius:22px;padding:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;color:var(--altin)}
+  .el-icons div{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--krem);opacity:.92}
+  .el-icons [data-icon]{width:48px;height:48px;color:var(--altin)}
+
+  .slogans{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .slg{border-radius:20px;padding:30px 30px 28px;background:#fff;border:1.5px solid #efe4cf;position:relative}
+  .slg.main{background:var(--gece);color:var(--krem);border-color:var(--gece)}
+  .slg em{display:block;font-family:'Playfair Display',serif;font-size:32px;font-style:italic;line-height:1.2}
+  .slg span{display:block;margin-top:14px;font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--turuncu)}
+  .slg.main span{color:var(--altin)}
+
+  .rules{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .rules div{background:#fff;border-radius:20px;padding:26px 30px;border:1.5px solid #efe4cf;font-size:17px;line-height:1.55;color:#4a4f63}
+  .rules b{display:block;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--gece);margin-bottom:8px}
+  .rules ul{padding-left:20px}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:60px;padding-top:26px;border-top:1.5px solid #e8dcc4;color:#6a6f82;font-size:15px}
+  .foot [data-umde]{height:52px;font-size:19px;color:var(--gece)}
+</style>
+</head>
+<body>
+<div class="page" data-export="00-stil-sayfasi">
+
+  <header class="hero">
+    <div class="glow"></div>
+    <div class="stars" data-stars="140" data-seed="5" data-maxy="100" data-avoid="20,15,80,95|0,0,32,16"></div>
+    <div class="moon" data-crescent="#E8C468"></div>
+    <div class="kicker">Kampanya Kimliği · Stil Sayfası<span data-t="kampanya.ad_okunus"></span></div>
+    <div class="logo" data-logo></div>
+    <div class="slogan" data-t="sloganlar.0"></div>
+    <div class="skyline" data-skyline data-seed="7"></div>
+    <div class="ground"></div>
+  </header>
+
+  <section>
+    <h2>Logo <small>Kampanya logotipi</small></h2>
+    <p class="lead">Arapça <b lang="ar" style="font-family:Amiri,serif;font-size:1.2em">رجال الفجر</b> ile Türkçe <b>FECRİN ADAMLARI</b> birlikte, altında ince bir ufuk çizgisi ve doğan güneşle kullanılır. Koyu zeminde altın/krem, açık zeminde mor/lacivert tonları tercih edilir.</p>
+    <div class="rule"></div>
+    <div class="logos">
+      <div class="tile t-gece"><div class="lg" data-logo></div><div class="cap">Gece laciverti zemin</div></div>
+      <div class="tile t-krem"><div class="lg" data-logo></div><div class="cap">Açık zemin</div></div>
+      <div class="tile t-safak"><div class="lg" data-logo></div><div class="cap">Şafak gradyanı zemin</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Renkler <small>Şafak paleti</small></h2>
+    <div class="rule"></div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#0B1D3A;color:#FFF8EC">Aa</div><div class="meta"><b>Gece Laciverti</b><code>#0B1D3A</code><p>Ana zemin, metin, silüetler.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#2E1F4F;color:#FFF8EC">Aa</div><div class="meta"><b>Derin Mor</b><code>#2E1F4F</code><p>Gökyüzü geçişi, ikincil başlıklar.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#F2994A;color:#0B1D3A">Aa</div><div class="meta"><b>Şafak Turuncusu</b><code>#F2994A</code><p>Ufuk ışığı, vurgu, etiketler.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#E8C468;color:#0B1D3A">Aa</div><div class="meta"><b>Altın</b><code>#E8C468</code><p>Logo, çerçeve, rozet, ödüller.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#FFF8EC;color:#0B1D3A;border-bottom:1.5px solid #efe4cf">Aa</div><div class="meta"><b>Krem</b><code>#FFF8EC</code><p>Açık zemin, koyu üstü metin.</p></div></div>
+    </div>
+    <div class="gradbar"><span>GECE</span><span>ŞAFAK GRADYANI · ufukta turuncu-altın</span><span>FECİR</span></div>
+  </section>
+
+  <section>
+    <h2>Tipografi <small>Yazı karakterleri</small></h2>
+    <div class="rule"></div>
+    <div class="type">
+      <div class="spec ar">
+        <div class="lab">Arapça</div><div class="name">Amiri · Bold</div>
+        <div class="big">رجال الفجر</div>
+        <div class="chars">أ ب ت ث ج ح خ د ر س</div>
+      </div>
+      <div class="spec pf">
+        <div class="lab">Türkçe başlık</div><div class="name">Playfair Display · 600–800</div>
+        <div class="big">Fecrin Adamları</div>
+        <div class="chars">Ğğ Şş Iı İi Çç Öö Üü</div>
+        <div class="pang"><i>Pijamalı hasta yağız şoföre çabucak güvendi.</i></div>
+      </div>
+      <div class="spec nu">
+        <div class="lab">Gövde metni</div><div class="name">Nunito · 400–800</div>
+        <div class="big">Sabah erken!</div>
+        <div class="chars">Ğğ Şş Iı İi Çç Öö Üü</div>
+        <div class="pang">Pijamalı hasta yağız şoföre çabucak güvendi. 0123456789</div>
+      </div>
+    </div>
+    <div class="scale">
+      <div><i>BAŞLIK 1</i><span style="font-family:'Playfair Display';font-weight:700;font-size:54px;line-height:1">Şafak</span></div>
+      <div><i>BAŞLIK 2</i><span style="font-family:'Playfair Display';font-weight:600;font-size:36px">Gece biter</span></div>
+      <div><i>ETİKET</i><span style="font-weight:800;font-size:17px;letter-spacing:.28em;color:#F2994A">SABAH NAMAZI</span></div>
+      <div><i>GÖVDE</i><span style="font-size:18px;line-height:1.5">Çocuklar ve gençler camide buluşuyor.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Grafik öğeler <small>Silüet · hilal · ikonlar</small></h2>
+    <p class="lead">İnsan yüzü veya figürü kullanılmaz. Anlatım cami silüeti, hilal, yıldızlar ve fener, seccade, kitap gibi nesnelerle kurulur.</p>
+    <div class="rule"></div>
+    <div class="elements">
+      <div class="el-sky">
+        <div class="stars" data-stars="70" data-seed="9"></div>
+        <div class="moon" data-crescent="#E8C468"></div>
+        <div class="sk" data-skyline data-seed="3"></div>
+      </div>
+      <div class="el-icons">
+        <div><i data-icon="gift"></i>Hediye</div>
+        <div><i data-icon="bike"></i>Bisiklet</div>
+        <div><i data-icon="books"></i>Kitap seti</div>
+        <div><i data-icon="bus"></i>Gezi</div>
+        <div><i data-icon="lamp-2"></i>Fener</div>
+        <div><i data-icon="award"></i>Rozet</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sloganlar <small>content.json · sloganlar</small></h2>
+    <div class="rule"></div>
+    <div class="slogans" data-list="sloganlar">
+      <template><div class="slg"><em data-f="."></em><span>Seçenek <b data-f="#"></b></span></div></template>
+    </div>
+    <div class="rules">
+      <div><b>Ses tonu</b>Sakin, vakur, ilham verici. Çocuklara sıcak ama çocuksu değil. Sade Türkçe, kısa cümleler, abartısız ifadeler.</div>
+      <div><b>Kullanım</b><ul><li>Logonun çevresinde en az güneş yüksekliği kadar boşluk bırakın.</li><li>Metinleri gökyüzünün koyu kısmına yerleştirin; ufuktaki parlak bölgeye yazı koymayın.</li></ul></div>
+    </div>
+    <div class="foot"><span>Fecrin Adamları · Ricâlü'l-Fecr · Türkiye</span><div data-umde></div></div>
+  </section>
+</div>
+
+<script>
+  // ilk slogan "Ana slogan" olarak işaretlenir
+  window.pageAfter = () => {
+    const first = document.querySelector('.slogans .slg');
+    if (first) { first.classList.add('main'); first.querySelector('span').innerHTML = 'Ana slogan · Seçenek 1'; }
+  };
+</script>
+<script src="shared/fecr.js"></script>
+</body>
+</html>

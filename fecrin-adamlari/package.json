@@ -1,0 +1,15 @@
+{
+  "name": "fecrin-adamlari",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UMDE – Fecrin Adamları (Ricâlü'l-Fecr) sabah namazı kampanyası tasarım seti",
+  "scripts": {
+    "export": "node scripts/export.js",
+    "export:cmyk": "node scripts/export.js --cmyk",
+    "serve": "node scripts/serve.js",
+    "kontrol": "node scripts/kontrol.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
