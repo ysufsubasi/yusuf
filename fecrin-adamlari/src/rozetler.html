@@ -18,11 +18,11 @@
 
 <script>
   const PAL = {
-    // Kademeler: 10 açık mavi → 20 koyu mavi + altın kurdele → 40 tam altın (ışınlı) → Fecrin Adamı (altın + lacivert yıldız)
+    // Kademeler (haftalık): 1 = 4. hafta açık mavi → 2 = 8. hafta koyu mavi + altın kurdele → 3 = 12. hafta tam altın (ışınlı) → Fecrin Adamı (altın + lacivert yıldız)
     ana: { rim: ['#FFE27A', '#FFC72C', '#E8A400'], ribbon: ['#1A2332', '#0E61A3'], ribbonEdge: '#FFC72C', ring: '#1A2332', band: '#1A2332', burst: false, star8: true },
-    '10': { rim: ['#A9D6F7', '#54A9EE', '#2182C2'], ribbon: ['#0E61A3', '#2182C2'], ribbonEdge: '#A9D6F7', ring: '#1A2332', band: '#1A2332', burst: false },
-    '20': { rim: ['#8CC8F5', '#2182C2', '#0E61A3'], ribbon: ['#E8A400', '#FFC72C'], ribbonEdge: '#FFE27A', ring: '#1A2332', band: '#FFFFFF', burst: false },
-    '40': { rim: ['#FFF0A8', '#FFC72C', '#D18F00'], ribbon: ['#0E61A3', '#2182C2'], ribbonEdge: '#FFC72C', ring: '#1A2332', band: '#1A2332', burst: true },
+    '1': { rim: ['#A9D6F7', '#54A9EE', '#2182C2'], ribbon: ['#0E61A3', '#2182C2'], ribbonEdge: '#A9D6F7', ring: '#1A2332', band: '#1A2332', burst: false },
+    '2': { rim: ['#8CC8F5', '#2182C2', '#0E61A3'], ribbon: ['#E8A400', '#FFC72C'], ribbonEdge: '#FFE27A', ring: '#1A2332', band: '#FFFFFF', burst: false },
+    '3': { rim: ['#FFF0A8', '#FFC72C', '#D18F00'], ribbon: ['#0E61A3', '#2182C2'], ribbonEdge: '#FFC72C', ring: '#1A2332', band: '#1A2332', burst: true },
   };
 
   const pts = (cx, cy, r1, r2, n, rot = -Math.PI / 2) => {

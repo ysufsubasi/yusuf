@@ -31,7 +31,7 @@ cp "$P/05-basari-belgesi-A4.psd" "$d/Basari-Belgesi-A4.psd"
 cp "$E/05-basari-belgesi-A4.pdf" "$d/Basari-Belgesi-A4-baski.pdf"
 
 d="$A/06-Rozetler-TASLAK"; mkdir -p "$d/Seffaf-PNG"
-for r in 10-gun 20-gun 40-gun fecrin-adami; do
+for r in 4-hafta 8-hafta 12-hafta fecrin-adami; do
   cp "$P/06-rozet-$r.psd" "$d/Rozet-$r.psd"
   cp "$E/06-rozet-$r.png" "$d/Seffaf-PNG/Rozet-$r.png"
 done

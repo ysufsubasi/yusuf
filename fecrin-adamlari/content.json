@@ -56,8 +56,8 @@
     "geri_sayim_birim": "Aralık"
   },
   "afis": {
-    "ust_alt_satir": "40 günlük sabah namazı buluşması · 7-18 yaş",
-    "giris": "Gece biter, fecir başlar. 40 gün boyunca sabah namazını camide, cemaatle kılıyoruz. Her sabah bir adım; 40 günün sonunda hem bir alışkanlık hem de güzel ödüller seni bekliyor.",
+    "ust_alt_satir": "Her Pazar sabah namazı buluşması · 7-18 yaş",
+    "giris": "Gece biter, fecir başlar. 12 hafta boyunca her Pazar sabah namazını camide, cemaatle kılıyoruz. Her hafta bir adım; 12 haftanın sonunda hem bir alışkanlık hem de güzel ödüller seni bekliyor.",
     "kimler_baslik": "Kimler katılabilir?",
     "kimler": [
       "7-18 yaş arası tüm çocuk ve gençler",
@@ -67,27 +67,23 @@
     "nasil_baslik": "Nasıl işliyor?",
     "nasil": [
       "Kayıt olan herkese katılım kartı verilir.",
-      "Her sabah namazından sonra kartına damga vurulur.",
-      "Her 10 günde bir küçük bir hediye seni bekler.",
-      "40 günü tamamlayan Fecrin Adamı belgesini alır."
+      "Her Pazar sabah namazından sonra kartına damga vurulur.",
+      "4. ve 8. haftada küçük bir hediye seni bekler.",
+      "12 haftayı tamamlayan Fecrin Adamı belgesini alır."
     ],
     "zaman_baslik": "Ne zaman, nerede?",
     "oduller_baslik": "Ödüller",
     "oduller_ara": [
       {
-        "gun": "10. gün",
+        "gun": "4. hafta",
         "odul": "[Küçük hediye]"
       },
       {
-        "gun": "20. gün",
-        "odul": "[Hediye]"
-      },
-      {
-        "gun": "30. gün",
+        "gun": "8. hafta",
         "odul": "[Hediye]"
       }
     ],
-    "buyuk_odul_gun": "40 günü tamamlayana",
+    "buyuk_odul_gun": "12 haftayı tamamlayana",
     "buyuk_oduller": [
       {
         "ikon": "bike",
@@ -107,26 +103,30 @@
     "qr_etiket": "Kayıt için okut"
   },
   "kart": {
-    "on_baslik": "40 Günlük Katılım Kartı",
+    "on_baslik": "Haftalık Katılım Kartı",
     "ad_etiket": "Adı Soyadı",
     "yas_etiket": "Yaşı",
     "cami_etiket": "Camisi",
     "veli_etiket": "Veli telefonu",
     "baslangic_etiket": "Başlangıç tarihi",
-    "on_not": "Kartını her sabah yanında getir, namazdan sonra damgalat.",
+    "on_not": "Kartını her Pazar yanında getir, namazdan sonra damgalat.",
     "arka_baslik": "Fecir Yolculuğum",
-    "arka_alt": "Her sabah namazından sonra bir kutucuk damgalanır.",
-    "etap_etiket": "gün",
-    "odul_etiket": "Hediye",
-    "tebrikler": "Tebrikler!"
+    "arka_alt": "Her Pazar sabah namazından sonra bir kutu damgalanır.",
+    "etap_etiket": "hafta",
+    "odul_etiket": "Hediye haftası",
+    "tebrikler": "Tebrikler!",
+    "ay_etiket": "ay",
+    "tarih_yer": "__ / __"
   },
   "belge": {
     "baslik": "Fecrin Adamı Belgesi",
     "ust_etiket": "Başarı Belgesi",
     "isim_yer_tutucu": "[Adı Soyadı]",
-    "metin": "40 gün boyunca sabah namazını cemaatle kılarak bu belgeyi almaya hak kazanmıştır.",
+    "metin": "12 hafta boyunca her Pazar sabah namazını cemaatle kılarak bu belgeyi almaya hak kazanmıştır.",
     "tarih_etiket": "Tarih",
-    "tarih": "[__ / __ / ____]"
+    "tarih": "[__ / __ / ____]",
+    "muhur_sayi": "12",
+    "muhur_birim": "HAFTA"
   },
   "rozetler": [
     {
@@ -137,25 +137,25 @@
       "tur": "ana"
     },
     {
-      "dosya": "rozet-10-gun",
+      "dosya": "rozet-4-hafta",
       "ust": "FECRİN ADAMLARI",
-      "orta": "10",
-      "alt": "GÜN",
-      "tur": "10"
+      "orta": "4",
+      "alt": "HAFTA",
+      "tur": "1"
     },
     {
-      "dosya": "rozet-20-gun",
+      "dosya": "rozet-8-hafta",
       "ust": "FECRİN ADAMLARI",
-      "orta": "20",
-      "alt": "GÜN",
-      "tur": "20"
+      "orta": "8",
+      "alt": "HAFTA",
+      "tur": "2"
     },
     {
-      "dosya": "rozet-40-gun",
+      "dosya": "rozet-12-hafta",
       "ust": "FECRİN ADAMLARI",
-      "orta": "40",
-      "alt": "GÜN",
-      "tur": "40"
+      "orta": "12",
+      "alt": "HAFTA",
+      "tur": "3"
     }
   ],
   "foto": {
@@ -174,8 +174,8 @@
     "davet": "7-18 yaş arası tüm çocuk ve gençleri, velileriyle birlikte sabah namazına bekliyoruz.",
     "rakamlar": [
       {
-        "deger": "40",
-        "etiket": "gün"
+        "deger": "12",
+        "etiket": "hafta"
       },
       {
         "deger": "7-18",
@@ -188,5 +188,15 @@
     ],
     "cta": "Hemen kayıt ol",
     "cta_davet": "Tüm gençler ve velileri davetlidir"
+  },
+  "program": {
+    "_not": "VARSAYIM: Haftalık program (okul günleri yüzünden 40 gün art arda yerine). Gün, hafta sayısı ve hediye haftaları toplantıda netleşecek; burası değişince kart/rozet/belge/afiş metinleri de elle güncellenmeli.",
+    "gun": "Pazar",
+    "hafta_sayisi": 12,
+    "ara_odul_haftalari": [
+      4,
+      8
+    ],
+    "kart_satir": 4
   }
 }

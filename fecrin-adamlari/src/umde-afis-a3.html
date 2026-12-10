@@ -106,7 +106,7 @@
     <div class="two" data-group="Kimler / Nasıl">
       <div class="box"><span class="pill">Katılım</span><h3 data-t="afis.kimler_baslik"></h3>
         <ul class="ck" data-list="afis.kimler"><template><li data-f="."></li></template></ul></div>
-      <div class="box"><span class="pill">40 gün</span><h3 data-t="afis.nasil_baslik"></h3>
+      <div class="box"><span class="pill">Her Pazar</span><h3 data-t="afis.nasil_baslik"></h3>
         <ol class="st" data-list="afis.nasil"><template><li data-f="."></li></template></ol></div>
     </div>
     <div class="info" data-group="Tarih · Saat · Yer">
@@ -138,7 +138,9 @@
 <script>
   window.pageInit = (c) => {
     const a = c.afis || {};
-    document.querySelector('.rewards').innerHTML = (a.oduller_ara || []).map(o =>
+    const rew = document.querySelector('.rewards');
+    rew.style.gridTemplateColumns = `repeat(${(a.oduller_ara || []).length},1fr) 2.3fr`;
+    rew.innerHTML = (a.oduller_ara || []).map(o =>
       `<div class="rw"><i data-icon="gift"></i><div class="d">${o.gun}</div><div class="g">${o.odul}</div></div>`).join('') +
       `<div class="big"><div class="d">${a.buyuk_odul_gun || ''}</div><div class="opts">` +
       (a.buyuk_oduller || []).map(o => `<div class="opt"><i data-icon="${o.ikon}"></i><span>${o.odul}</span></div>`).join('') +

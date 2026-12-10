@@ -144,6 +144,7 @@
   window.pageInit = (c) => {
     const box = document.querySelector('.rewards');
     const a = c.afis || {};
+    box.style.gridTemplateColumns = `repeat(${(a.oduller_ara || []).length},1fr) 2.35fr`;
     box.innerHTML = (a.oduller_ara || []).map(o =>
       `<div class="rw"><i data-icon="gift"></i><div class="day">${o.gun}</div><div class="gift">${o.odul}</div></div>`).join('') +
       `<div class="big"><div class="day">${a.buyuk_odul_gun || ''}</div><div class="opts">` +

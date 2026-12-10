@@ -4,7 +4,9 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 
 ## Proje
 - **Müşteri:** UMDE (Uluslararası İlim ve Yardımlaşma Derneği). İletişim: umde.org.tr, 0 212 890 57 45, info@umde.org.tr, @umdetr. Slogan: "İlim, İrfan, İhsan".
-- **Kampanya:** Fecrin Adamları / رجال الفجر. 40 günlük sabah namazı programı.
+- **Kampanya:** Fecrin Adamları / رجال الفجر. **Haftalık** sabah namazı programı (kullanıcı 10.12.2026'da değiştirdi: okullar yüzünden 40 gün art arda olmaz).
+  - Varsayım (toplantıda netleşecek): her **Pazar**, **12 hafta**, hediye 4. ve 8. hafta, 12. hafta belge. Ayarlar `content.json > program`.
+  - Kart arkası 12 kutuyu `program`dan üretir; rozet/belge/afiş metinleri `content.json`'da elle tutulur. "40 gün" ifadesi artık hiçbir yerde yok.
 - **Hedef kitle:** 7-18 yaş ve velileri.
 - **İlk etkinlik:** Başakşehir Merkez Camii, 13 Aralık 2026 Pazar, sabah namazı.
   - Diyanet İstanbul imsak 06:41 (güneş 08:13).
@@ -30,6 +32,7 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
    - Mavi→altın gradyanda araya açık ton koy (#8FB4D6 → #F5C46A); doğrudan geçişte orta yeşile kaçar.
    - Mor, pembe, turuncu (eski şafak paleti) artık kullanılmıyor.
    - Fontlar: Poppins (bilgi ve metin) · Playfair Display (zarif başlık, belge) · Cinzel ExtraBold (UMDE, sayılar) · Amiri (Arapça). Nunito kaldırıldı.
+   - Basılı kart/belge zemini serin nötr (#F4F6F9 ya da beyaz). Krem ile açık maviyi aynı yüzeyde karıştırma (sıcak-soğuk çatışması "garip" duruyor). Altın sadece hediye/hedef vurgusunda.
    - Kontrast WCAG AA ile ölçülür (WebAIM formülü): normal metin 4,5:1, büyük/kalın 3:1.
 4. **Saat:** "Sabah namazı" yazma, o günün gerçek vaktini yaz (Diyanet, ilgili şehir ve tarih).
 5. **Foto kredisi:** Tasarıma yazma, fotolar açık lisanslı. Kaynağı `content.json > foto._not` alanında tut.
