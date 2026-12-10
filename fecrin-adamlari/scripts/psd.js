@@ -38,14 +38,15 @@ function psFont(family, weight, italic) {
   return { family: fam, name: `${base}-${w}` };
 }
 
-const PAGE_JS = () => {
-  /* tarayıcı tarafı: katman ağacını kur */
-  const root = document.querySelector('[data-export]');
+const PAGE_JS = (ri) => {
+  /* tarayıcı tarafı: katman ağacını kur (ri: sayfadaki kaçıncı [data-export]) */
+  const root = document.querySelectorAll('[data-export]')[ri];
   const css = document.createElement('style');
   css.textContent = `
     html.psd-mode, html.psd-mode body{background:transparent !important}
     html.psd-mode *{visibility:hidden !important}
     html.psd-mode .psd-on, html.psd-mode .psd-on *{visibility:visible !important}
+    html.psd-mode defs, html.psd-mode defs *{visibility:visible !important}
     html.psd-mode .psd-on .psd-L, html.psd-mode .psd-on .psd-L *{visibility:hidden !important}
     html.psd-mode .psd-on.psd-noafter::after{display:none !important}
     html.psd-mode .psd-on.psd-onlyafter > *{visibility:hidden !important}
@@ -83,7 +84,7 @@ const PAGE_JS = () => {
     const b = pseudoInfo(el, '::before'), a = pseudoInfo(el, '::after');
     return !!((b && (b.deco || b.counter)) || (a && (a.deco || a.counter)));
   };
-  const isText = (el) => !el.closest('svg') && directText(el);
+  const isText = (el) => (!el.closest('svg') || el.hasAttribute('data-psd-text')) && directText(el);
 
   let id = 0;
   const nodes = [];
@@ -130,6 +131,13 @@ const PAGE_JS = () => {
         const n = mk(c, 'text', textName(c), { box: hasBox(c), pre: b && !b.deco && !b.counter ? b.txt : '', post: a && !a.deco && !a.counter ? a.txt : '' });
         n.z = zkey(c);
         out.push(n);
+        // yazının içindeki ikonlar (ör. kutucuktaki hediye rozeti) yazıya gömülmesin: ayrı katman, yazının üstünde
+        for (const ic of c.querySelectorAll(AUTO)) {
+          if (!visible(ic)) continue;
+          const m = mk(ic, 'layer', ic.dataset.icon ? 'İkon · ' + ic.dataset.icon : 'Görsel');
+          m.z = n.z;
+          out.push(m);
+        }
       } else if (!textOnly && c.matches(AUTO) && visible(c)) {
         const nm = c.matches('[data-logo]') ? 'Kampanya logosu' : c.dataset.icon ? 'İkon · ' + c.dataset.icon : c.matches('[data-skyline]') ? 'Cami silüeti' :
           c.matches('[data-stars]') ? 'Yıldızlar' : c.matches('[data-crescent]') ? 'Hilal' : c.matches('[data-qr]') ? 'QR kod' : (c.alt || 'Görsel');
@@ -155,7 +163,9 @@ const PAGE_JS = () => {
   for (const n of nodes.filter((n) => n.kind === 'text')) {
     const el = document.querySelector(`[data-psd-id="${n.id}"]`);
     const s = getComputedStyle(el);
-    const fs = parseFloat(s.fontSize);
+    const isSvg = el instanceof SVGElement;
+    const sk = isSvg ? el.getScreenCTM().a : 1; // SVG kullanıcı birimi → ekran pikseli
+    const fs = parseFloat(s.fontSize) * sk;
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const chars = [];
     let tn;
@@ -172,6 +182,25 @@ const PAGE_JS = () => {
         if (/\s/.test(ch)) ch = ' ';
         chars.push({ ch, r: rects[0] || null });
       }
+    }
+    // döndürülmüş / dikey yazı (writing-mode: vertical-*, transform: rotate)
+    let rot = 0;
+    if (!isSvg) {
+      if (/^(vertical|sideways)/.test(s.writingMode)) rot += 90;
+      for (let e = el; e && e !== root; e = e.parentElement) {
+        const tm = getComputedStyle(e).transform;
+        const mm = tm && tm !== 'none' && tm.match(/matrix\(([^)]+)\)/);
+        if (mm) { const v = mm[1].split(',').map(Number); rot += Math.atan2(v[1], v[0]) * 180 / Math.PI; }
+      }
+      rot = ((rot % 360) + 540) % 360 - 180;
+      if (Math.abs(rot) < 0.5) rot = 0;
+    }
+    if (isSvg || rot) { // tek satır, kutusu öğenin kendisi
+      const r = el.getBoundingClientRect();
+      chars.length = 0;
+      let tx = el.textContent.replace(/\s+/g, ' ').trim();
+      if (s.textTransform === 'uppercase') tx = tx.toLocaleUpperCase('tr-TR');
+      chars.push({ ch: tx, r: { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width } });
     }
     // satırlara böl
     const lines = [];
@@ -195,8 +224,8 @@ const PAGE_JS = () => {
     cv.font = `${it ? 'italic ' : ''}${wt} ${fs}px ${fam}`;
     const m = cv.measureText('Hg');
     const asc = m.fontBoundingBoxAscent;
-    const ls = s.letterSpacing === 'normal' ? 0 : parseFloat(s.letterSpacing);
-    let align = s.textAlign;
+    const ls = (s.letterSpacing === 'normal' ? 0 : parseFloat(s.letterSpacing)) * sk;
+    let align = isSvg ? ({ middle: 'center', end: 'right' }[s.textAnchor] || 'left') : s.textAlign;
     if (align === 'start' || align === 'left' || align === 'justify') align = 'left';
     if (align === 'end') align = 'right';
     const l0 = lines[0];
@@ -205,17 +234,30 @@ const PAGE_JS = () => {
     const lh = lines.length > 1 ? (lines[lines.length - 1].top - l0.top) / (lines.length - 1)
       : (s.lineHeight === 'normal' ? fs * 1.2 : parseFloat(s.lineHeight));
     // renk: gradyan yazıda açık renk
-    let col = s.webkitTextFillColor && !/rgba\(0, 0, 0, 0\)/.test(s.webkitTextFillColor) ? s.webkitTextFillColor : s.color;
+    let col = isSvg ? s.fill : s.webkitTextFillColor && !/rgba\(0, 0, 0, 0\)/.test(s.webkitTextFillColor) ? s.webkitTextFillColor : s.color;
     if (/rgba\(0, 0, 0, 0\)|transparent/.test(col)) col = 'rgb(255, 255, 255)';
     const cm = col.match(/[\d.]+/g).map(Number);
     n.t = { text: txtLines.join('\n'), x: x - pr.left, y: l0.top + asc - pr.top, size: fs, leading: lh, tracking: fs ? ls / fs * 1000 : 0,
-      color: { r: cm[0], g: cm[1], b: cm[2] }, opacity: cm[3] ?? 1, family: fam, weight: wt, italic: it, align };
+      color: { r: cm[0], g: cm[1], b: cm[2] }, opacity: cm[3] ?? 1, family: fam, weight: wt, italic: it, align, rot };
+    if (rot) { // taban çizgisinin ortası: kutu merkezinden yazının "aşağı" yönüne (asc-desc)/2
+      const r = el.getBoundingClientRect(), th = rot * Math.PI / 180;
+      const dx = Math.cos(th), dy = Math.sin(th), nx = -Math.sin(th), ny = Math.cos(th);
+      const off = (asc - m.fontBoundingBoxDescent) / 2;
+      const cx = (r.left + r.right) / 2 + nx * off - dx * ls / 2, cy = (r.top + r.bottom) / 2 + ny * off - dy * ls / 2;
+      Object.assign(n.t, { x: cx - pr.left, y: cy - pr.top, align: 'center', leading: fs * 1.2 });
+    }
   }
   window.__psd = { tree, rect: { x: pr.left, y: pr.top, w: pr.width, h: pr.height } };
   return window.__psd;
 };
 
 function decode(buf) { return PNG.sync.read(buf); }
+function crop(png, w, h) {
+  if (png.width === w && png.height === h) return png;
+  const out = { width: w, height: h, data: Buffer.alloc(w * h * 4) };
+  for (let y = 0; y < Math.min(h, png.height); y++) png.data.copy(out.data, y * w * 4, y * png.width * 4, y * png.width * 4 + Math.min(w, png.width) * 4);
+  return out;
+}
 function trim(png) {
   const { width: w, height: h, data } = png;
   let x0 = w, y0 = h, x1 = -1, y1 = -1;
@@ -242,11 +284,18 @@ function trim(png) {
     let ctx = await browser.newContext({ viewport: { width: 1200, height: 900 } });
     let page = await ctx.newPage();
     await page.goto(base + file, { waitUntil: 'networkidle' });
-    const meta = await page.evaluate(() => ({ s: +(document.documentElement.dataset.psdScale || 1), dpi: +(document.documentElement.dataset.psdDpi || 72),
-      name: document.documentElement.dataset.psd || (document.querySelector('[data-export]') || {}).dataset?.export }));
+    await page.waitForSelector('body[data-ready="1"]', { timeout: 60000 });
+    const meta = await page.evaluate(() => {
+      const roots = [...document.querySelectorAll('[data-export]')];
+      return { s: +(document.documentElement.dataset.psdScale || 1), dpi: +(document.documentElement.dataset.psdDpi || 72),
+        names: roots.map((r) => (roots.length === 1 && document.documentElement.dataset.psd) || r.dataset.psd || r.dataset.export),
+        transparent: roots.map((r) => r.hasAttribute('data-transparent')) };
+    });
     await ctx.close();
-    if (!meta.name) continue;
     const S = meta.s;
+    for (let ri = 0; ri < meta.names.length; ri++) {
+    meta.name = meta.names[ri];
+    const TRANSP = meta.transparent[ri];
     ctx = await browser.newContext({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: S });
     page = await ctx.newPage();
     page.on('pageerror', (e) => console.error(`  ! ${file}: ${e.message}`));
@@ -256,10 +305,12 @@ function trim(png) {
     await page.setViewportSize({ width: Math.max(size.w, 400), height: Math.max(size.h, 400) });
     await page.waitForTimeout(300);
 
-    const { tree, rect } = await page.evaluate(PAGE_JS);
-    const clip = { x: rect.x, y: rect.y, width: rect.w, height: rect.h };
-    const flat = decode(await page.screenshot({ clip, animations: 'disabled' }));
-    const DW = flat.width, DH = flat.height;
+    const { tree, rect } = await page.evaluate(PAGE_JS, ri);
+    // tam ölçü: Playwright kırpmayı tam CSS pikseline yuvarladığı için yukarı yuvarlayıp hedef ölçüye kes
+    // (ör. A4 297 mm @300 dpi = 3508 px, A6 105 mm = 1240 px)
+    const clip = { x: Math.floor(rect.x), y: Math.floor(rect.y), width: Math.ceil(rect.w), height: Math.ceil(rect.h) };
+    const DW = Math.round(rect.w * S), DH = Math.round(rect.h * S);
+    const flat = crop(decode(await page.screenshot({ clip, animations: 'disabled', omitBackground: TRANSP })), DW, DH);
 
     // tek öğeyi çiz
     async function shot(id, extra = []) {
@@ -314,7 +365,9 @@ function trim(png) {
             opacity: T.opacity,
             text: {
               text: T.text,
-              transform: [1 / k, 0, 0, 1 / k, T.x * S, T.y * S],
+              transform: T.rot
+                ? [Math.cos(T.rot * Math.PI / 180) / k, Math.sin(T.rot * Math.PI / 180) / k, -Math.sin(T.rot * Math.PI / 180) / k, Math.cos(T.rot * Math.PI / 180) / k, T.x * S, T.y * S]
+                : [1 / k, 0, 0, 1 / k, T.x * S, T.y * S],
               antiAlias: 'smooth',
               style: {
                 font: { name: f.name }, fontSize: T.size * S * k, fillColor: rgb(T.color),
@@ -373,6 +426,7 @@ function trim(png) {
     console.log(`✓ ${file} → ${path.relative(ROOT, outFile)}  ${DW}×${DH}px @${meta.dpi}dpi · ${flatList.length} katman (${texts} yazı) · `
       + `fark ort. ${(diff / (DW * DH)).toFixed(2)}, belirgin fark %${(bad / (DW * DH) * 100).toFixed(2)} · ${(fs.statSync(outFile).size / 1e6).toFixed(1)} MB`);
     await ctx.close();
+    }
   }
   await browser.close();
   server.close();

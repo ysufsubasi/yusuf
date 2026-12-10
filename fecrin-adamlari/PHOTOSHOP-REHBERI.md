@@ -11,9 +11,10 @@ Menü adları **İngilizce (Türkçe)** yazıldı. Kısayollar her iki dilde ayn
 
 ## 0. Hazırlık (bir kere yapılır)
 
-1. **Fontları kur.** `UMDE-Fecrin-Adamlari-PSD.zip` içindeki `fontlar` klasöründeki tüm `.ttf` dosyalarına çift tıkla ve **Yükle** de.
+1. **Fontları kur.** `UMDE-Fecrin-Adamlari-PSD.zip` (ya da Taslak zip) içindeki `fontlar` klasöründeki tüm `.ttf` dosyalarına çift tıkla ve **Yükle** de.
    - Poppins: başlıklar ve bilgiler için.
-   - Cinzel ExtraBold: "UMDE" yazısı için.
+   - Cinzel ExtraBold: "UMDE" yazısı ve rozet sayıları için.
+   - Nunito ve Playfair Display: katılım kartı, başarı belgesi ve rozetler (taslak paket) için.
 2. **Arapça için ek font:** Google Fonts'tan **Amiri** (Bold) indirip kur. Sadece logoyu sıfırdan yazacaksan gerekir.
 3. **Arapça yazı motorunu aç.** Bunu yapmazsan Arapça harfler kopuk ve ters çıkar.
    - Yol: `Edit > Preferences > Type (Düzen > Tercihler > Yazım)` → **Middle Eastern and South Asian (Orta Doğu ve Güney Asya)** seç.

@@ -1,0 +1,70 @@
+# Fecrin Adamları (UMDE): proje hafızası
+
+Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi burada toplanır, her oturumda tekrar anlatılmasın diye. Yeni bir kural gelince buraya ekle.
+
+## Proje
+- **Müşteri:** UMDE (Uluslararası İlim ve Yardımlaşma Derneği). İletişim: umde.org.tr, 0 212 890 57 45, info@umde.org.tr, @umdetr. Slogan: "İlim, İrfan, İhsan".
+- **Kampanya:** Fecrin Adamları / رجال الفجر. 40 günlük sabah namazı programı.
+- **Hedef kitle:** 7-18 yaş ve velileri.
+- **İlk etkinlik:** Başakşehir Merkez Camii, 13 Aralık 2026 Pazar, sabah namazı.
+  - Diyanet İstanbul imsak 06:41 (güneş 08:13).
+  - Caminin cemaat saati farklıysa sadece `content.json > etkinlik.saat` değişir.
+- **Kesin teslim:** Sosyal medya daveti (umde-post, umde-story) ve A3 cami afişi (umde-afis-a3).
+- **TASLAK (bilgi amaçlı):** Katılım kartı, başarı belgesi, rozetler ve A3'teki ödül bölümü.
+  - Ödüller ve dağıtılacak hediyeler toplantıda netleşecek. Netleşmeden kesinmiş gibi sunma.
+- **UMDE'nin isteği:** İşin Photoshop'ta yapılması. Kullanıcı Photoshop'u biliyor ama unutmuş. Bkz. `PHOTOSHOP-REHBERI.md`.
+
+## Kullanıcının kalıcı kuralları (her işte uygula)
+1. **Yazılar ve fontlar:** Sırıtan, garip duran hiçbir yazı olmasın.
+   - Bilgiler (tarih, saat, yer) kalın fontla, belirgin olsun.
+   - Boyut "ne çok büyük ne çok küçük, göze göre".
+   - Baskıda 6,5 pt'nin altına inme.
+2. **Satır düzeni:** Ortalı metinde tek kelime alt satırda kalmasın.
+   - Dengeli böl ("Başakşehir / Merkez Camii").
+   - Gerekirse `text-wrap:balance` ya da `white-space:nowrap` kullan.
+3. **Altın/sarı:** Soluk değil, canlı.
+   - Tonlar: #F2B200, #FFC72C, açık #FFE27A, koyu #E8A400 / #D18F00.
+   - Arapça başlık canlı altın gradyan: #FFE680 → #FFC81E → #F0A000 (`--logo-ar:url(#faGold)`).
+4. **Saat:** "Sabah namazı" yazma, o günün gerçek vaktini yaz (Diyanet, ilgili şehir ve tarih).
+5. **Foto kredisi:** Tasarıma yazma, fotolar açık lisanslı. Kaynağı `content.json > foto._not` alanında tut.
+6. **Rakamlar:** Playfair Display'in eski usul (oldstyle) rakamları "4o" gibi sırıtıyor.
+   - Sayılarda Cinzel ExtraBold ya da Poppins/Nunito kullan.
+   - PSD yazı katmanı OpenType rakam ayarını taşımaz.
+7. **PSD:** Katmanlı olsun, yazılar düzenlenebilir yazı katmanı olsun.
+   - Ölçü ve çözünürlük tam uysun: baskı 300 dpi gerçek mm ölçüsü, Instagram 1080 px.
+   - "Baştan savma çalışma yok."
+8. **Brief kuralları:**
+   - İnsan yüzü ya da figür çizme.
+   - Hadis metni uydurma; alanı boş bırak, yanına "KONTROL EDİLECEK" yaz.
+9. **Yetki:** Kullanıcı sınırsız yetki verdi; araştırma ve düzenlemede çekinme.
+   - Revizyonlarda kullanıcı temeli söyler, üzerine iyileştirme eklemen beklenir.
+   - Her değişiklikten sonra PNG'yi gözle incele.
+10. **Üslup:** Türkçe, samimi ("kanka"), kısa ve net özet. Dosyaları telefonda açılacak biçimde gönder (JPG/PDF/ZIP).
+
+## Ölçüler
+| Parça | Kaynak | Ölçü |
+|---|---|---|
+| Instagram gönderi | src/umde-post.html | 1080×1350 px |
+| Instagram hikâye | src/umde-story.html | 1080×1920 px (üst/alt 250 px'e yazı koyma) |
+| Cami afişi A3 | src/umde-afis-a3.html | 297×420 mm, 300 dpi = 3508×4961 px |
+| Katılım kartı A6 (ön/arka) | src/katilim-karti.html | 105×148 mm, 300 dpi = 1240×1748 px |
+| Başarı belgesi A4 yatay | src/basari-belgesi.html | 297×210 mm, 300 dpi = 3508×2480 px |
+| Rozetler | src/rozetler.html | 100×100 mm, 300 dpi = 1181×1181 px, şeffaf |
+
+## Araçlar
+- `npm run export`: PNG (2x) ve PDF'ler `export/` altına; UMDE taslakları `export/taslak/` altına.
+- `npm run kontrol`: font ve taşma kontrolü. İzinli fontlar: Amiri, Playfair Display, Nunito, Poppins, Cinzel.
+- `npm run psd -- <ad>`: katmanlı PSD `export/psd/` altına (gitignore'da). Ayrıntı `scripts/psd.js` başındaki yorumda.
+  - `<html data-psd-scale data-psd-dpi>` ölçeği belirler (300 dpi için 3.125).
+  - Bir sayfadaki her `[data-export]` ayrı bir PSD olur.
+  - `data-group` klasör, `data-layer` katman demek. SVG içindeki `<text data-psd-text>` düzenlenebilir yazı olur.
+  - Dikey ya da döndürülmüş yazılar döndürülmüş yazı katmanı olur.
+- **PSD paketi:** `export/psd/UMDE-Fecrin-Adamlari-PSD.zip` = PSD'ler, `fontlar/`, OKU-BENI.txt, PHOTOSHOP-REHBERI.md, 00-logo-canli-altin.png.
+  - `fontlar/` içindeki statik TTF'ler, Google'ın değişken fontlarından fontTools instancer ile üretildi. PostScript adları PSD'deki adlarla birebir aynı.
+- **Doğrulama:** PSD'ler Photopea'da (iframe + postMessage, önce TTF'ler yüklenip) tüm yazı katmanları yeniden çizdirilerek karşılaştırıldı.
+- Fotoğraflar: Pexels/Wikimedia gibi lisanslı kaynaklar. Bot korumasını aşarak kazıma yapma.
+
+## Teslim edilenler
+- `export/taslak/instagram/`: Instagram'a yüklenecek JPG'ler.
+- `export/taslak/UMDE-Fecrin-Adamlari-taslak-sunum.pdf`: bilgi amaçlı taslak sunum (her sayfada "TASLAK").
+- Taslak sunum: `python3 scripts/sunum.py` (önce `npm run export`).
