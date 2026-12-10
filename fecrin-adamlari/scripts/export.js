@@ -63,6 +63,7 @@ async function makeQR() {
       const name = await el.getAttribute('data-export');
       const transparent = (await el.getAttribute('data-transparent')) !== null;
       const out = path.join(OUT, `${name}.png`);
+      fs.mkdirSync(path.dirname(out), { recursive: true });
       await el.screenshot({ path: out, omitBackground: transparent, animations: 'disabled' });
       made.push(out);
     }
@@ -70,6 +71,7 @@ async function makeQR() {
     const pdfName = await page.evaluate(() => document.documentElement.dataset.pdf || '');
     if (pdfName) {
       const out = path.join(OUT, `${pdfName}.pdf`);
+      fs.mkdirSync(path.dirname(out), { recursive: true });
       await page.pdf({ path: out, printBackground: true, preferCSSPageSize: true });
       made.push(out);
       if (CMYK) {

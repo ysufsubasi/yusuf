@@ -1,1 +1,4 @@
 node_modules/
+# Lisanssız referans fotoğraflar ve onlarla üretilen taslaklar depoya gönderilmez
+assets/foto/
+export/taslak/

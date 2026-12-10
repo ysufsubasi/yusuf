@@ -1,6 +1,6 @@
 /*
  * Kalite kontrolü: npm run kontrol
- *  - Her metin öğesinin gerçekten Amiri / Playfair Display / Nunito ile çizildiğini doğrular
+ *  - Her metin öğesinin gerçekten Amiri / Playfair Display / Nunito / Poppins ile çizildiğini doğrular
  *    (Türkçe ve Arapça karakterler yedek fonta düşerse uyarır).
  *  - Kutusundan taşan metinleri listeler.
  */
@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const { start, ROOT } = require('./server');
-const OK = new Set(['Amiri', 'Playfair Display', 'Nunito']);
+const OK = new Set(['Amiri', 'Playfair Display', 'Nunito', 'Poppins']);
 
 (async () => {
   const server = await start(0);

@@ -198,6 +198,11 @@
       align-items:center;justify-content:center;gap:6%;opacity:.85;font-family:'Nunito',sans-serif;font-weight:800;letter-spacing:.12em}
     .qr-ph [data-icon]{width:38%;height:38%}
     [data-qr] > svg{display:block;width:100%;height:100%}
+    [data-foto]{position:relative;overflow:hidden}
+    .foto-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      background:repeating-linear-gradient(135deg,#24324a 0 18px,#1f2c42 18px 36px);color:rgba(255,255,255,.55);
+      font-family:'Poppins','Nunito',sans-serif;font-weight:700;letter-spacing:.2em;font-size:18px}
+    .foto-ph [data-icon]{width:64px;height:64px}
   `;
 
   async function injectAll(content) {
@@ -221,15 +226,35 @@
       const ph = `<div class="umde-ph"><div class="mark"><span>${d.kisa_ad || 'UMDE'}</span></div>
         <div class="txt"><b>${d.kisa_ad || 'UMDE'}</b>${el.dataset.umde === 'kisa' ? '' : `<small>${d.ad || ''}</small>`}</div></div>`;
       el.innerHTML = '';
-      const img = new Image();
-      img.alt = d.ad || 'UMDE';
-      el.__wait = new Promise((res) => {
+      // koyu zeminde (data-zemin="koyu") yazısı beyaz olan logo-ters.png, yoksa logo.png
+      const dark = el.closest('[data-zemin="koyu"]');
+      const tryLoad = (srcs) => new Promise((res) => {
+        const img = new Image();
+        img.alt = d.ad || 'UMDE';
         img.onload = () => { el.appendChild(img); res(); };
-        img.onerror = () => { el.innerHTML = ph; res(); };
+        img.onerror = () => { srcs.length > 1 ? tryLoad(srcs.slice(1)).then(res) : (el.innerHTML = ph, res()); };
+        img.src = ROOT + srcs[0];
       });
-      img.src = ROOT + 'assets/logo.png';
+      el.__wait = tryLoad(dark ? ['assets/logo-ters.png', 'assets/logo.png'] : ['assets/logo.png']);
     });
     await Promise.all([...document.querySelectorAll('[data-umde]')].map((e) => e.__wait));
+
+    // kapak fotoğrafı: content.foto.dosya; yoksa yer tutucu
+    for (const el of document.querySelectorAll('[data-foto]')) {
+      const file = get(content, 'foto.dosya');
+      const ok = await new Promise((res) => {
+        if (!file) return res(false);
+        const img = new Image();
+        img.onload = () => {
+          img.style.cssText = `display:block;width:100%;height:100%;object-fit:cover;object-position:${el.dataset.pos || '50% 50%'};transform:scale(${el.dataset.zoom || 1});transform-origin:${el.dataset.origin || el.dataset.pos || '50% 50%'}`;
+          el.prepend(img); res(true);
+        };
+        img.onerror = () => res(false);
+        img.src = ROOT + file;
+      });
+      if (!ok) el.insertAdjacentHTML('afterbegin',
+        `<div class="foto-ph"><i data-icon="camera-ph"></i><span>FOTOĞRAF ALANI</span></div>`);
+    }
 
     // QR
     for (const el of document.querySelectorAll('[data-qr]')) {
@@ -242,6 +267,10 @@
     const cache = {};
     for (const el of document.querySelectorAll('[data-icon]')) {
       const name = el.dataset.icon;
+      if (name === 'camera-ph') {
+        el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2"/><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg>`;
+        continue;
+      }
       if (name === 'qrcode-ph') {
         el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>`;
         continue;
@@ -266,6 +295,7 @@
     const tests = [
       '700 40px "Amiri"', '400 40px "Amiri"',
       '600 40px "Playfair Display"', '700 40px "Playfair Display"', 'italic 400 40px "Playfair Display"',
+      '400 20px "Poppins"', '600 20px "Poppins"', '700 20px "Poppins"', '800 20px "Poppins"',
       '400 20px "Nunito"', '600 20px "Nunito"', '700 20px "Nunito"', '800 20px "Nunito"',
     ];
     await Promise.all(tests.map((t) => document.fonts.load(t, 'ĞğŞşİıÇçÖöÜü رجال الفجر').catch(() => {})));

@@ -15,12 +15,15 @@
   "dernek": {
     "kisa_ad": "UMDE",
     "ad": "Uluslararası İlim ve Yardımlaşma Derneği",
-    "web": "[www.dernek.org]",
-    "telefon": "[0 5xx xxx xx xx]",
-    "eposta": "[iletisim@dernek.org]",
-    "instagram": "[@kullaniciadi]",
+    "slogan": "İlim, İrfan, İhsan",
+    "web": "umde.org.tr",
+    "telefon": "0 212 890 57 45",
+    "eposta": "info@umde.org.tr",
+    "instagram": "@umdetr",
     "baskan_unvan": "Dernek Başkanı",
-    "baskan_adi": "[Başkan Adı Soyadı]"
+    "baskan_adi": "[Başkan Adı Soyadı]",
+    "whatsapp": "0 551 383 10 72",
+    "adres": "Kayabaşı, Adnan Menderes Bulvarı, Emlak Konut Kuzey Yakası Ofisleri B5 Blok No:64, Başakşehir / İstanbul"
   },
   "etkinlik": {
     "alt_baslik": "Şafakla uyanan nesil camide buluşuyor",
@@ -153,5 +156,31 @@
       "alt": "GÜN",
       "tur": "40"
     }
-  ]
+  ],
+  "foto": {
+    "dosya": "assets/foto/kapak.jpg",
+    "kredi": "[Fotoğraf: kaynak / lisans]",
+    "_not": "Kapak fotoğrafı UMDE taslak tasarımlarında kullanılır. Yayından önce lisanslı ya da veli izniyle çekilmiş bir fotoğrafla değiştirin. Dosya yoksa tasarımda fotoğraf alanı yer tutucu olarak görünür."
+  },
+  "umde_taslak": {
+    "ust_etiket": "Sabah Namazı Buluşması",
+    "baslik_1": "Şafakla uyanan nesil",
+    "baslik_2": "camide buluşuyor",
+    "davet": "7-18 yaş arası tüm çocuk ve gençleri, velileriyle birlikte sabah namazına bekliyoruz.",
+    "rakamlar": [
+      {
+        "deger": "40",
+        "etiket": "gün"
+      },
+      {
+        "deger": "7-18",
+        "etiket": "yaş"
+      },
+      {
+        "deger": "Ücretsiz",
+        "etiket": "kayıt"
+      }
+    ],
+    "cta": "Hemen kayıt ol"
+  }
 }

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>UMDE taslak – Fecrin Adamları Instagram Story 1080x1920</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--lacivert:#1A2332;--koyu-mavi:#0E61A3;--mavi:#2182C2;--acik-mavi:#54A9EE;--altin:#C8A737;--altin-acik:#E8C468;--zemin:#F8F9FA}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Poppins',sans-serif}
+  /* Instagram arayüzü üstte/altta ~250px kapatır; kritik bilgi 230–1690 arasında */
+  .page{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--lacivert);color:#fff}
+  .photo{position:absolute;left:0;right:0;top:0;height:1130px}
+  .photo img{transform:scale(1.45) translateY(-2%) !important}
+  .photo::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(26,35,50,.85) 0%,rgba(26,35,50,.15) 22%,rgba(26,35,50,0) 45%,rgba(26,35,50,.7) 78%,#1A2332 100%)}
+  .top{position:absolute;left:60px;right:60px;top:240px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+  .chip{background:#fff;border-radius:18px;padding:12px 20px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .chip [data-umde]{height:50px}
+  .hey{font-size:22px;font-weight:700;letter-spacing:.06em;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--koyu-mavi);display:flex;gap:10px;align-items:center}
+  .hey i{width:26px;height:26px;color:var(--altin)}
+  .credit{position:absolute;right:22px;top:1096px;z-index:2;font-size:12px;color:rgba(255,255,255,.55)}
+
+  .logo{position:absolute;left:50%;top:880px;width:540px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45))}
+  .head{position:absolute;left:60px;right:60px;top:1165px;text-align:center}
+  .head h1{font-size:60px;font-weight:800;line-height:1.12}
+  .head h1 span{display:block}
+  .head h1 span + span{color:var(--altin-acik)}
+  .count{margin:26px auto 0;width:fit-content;display:flex;align-items:center;gap:18px;padding:12px 30px;border-radius:999px;border:2px solid rgba(84,169,238,.55);background:rgba(14,97,163,.25)}
+  .count .lab{font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acik-mavi)}
+  .count .num{font-size:52px;font-weight:800;line-height:1}
+  .count .unit{font-size:24px;font-weight:600}
+
+  .cards{position:absolute;left:60px;right:60px;top:1450px;z-index:3;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:14px}
+  .card{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:var(--lacivert)}
+  .card .ic{width:50px;height:50px;border-radius:50%;background:rgba(84,169,238,.14);color:var(--mavi);display:flex;align-items:center;justify-content:center}
+  .card .ic i{width:26px;height:26px}
+  .card .lab{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--altin)}
+  .card .val{font-size:19px;font-weight:700;line-height:1.2}
+  .cta{position:absolute;z-index:3;left:50%;top:1620px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;white-space:nowrap;
+    padding:20px 40px;border-radius:999px;background:linear-gradient(90deg,var(--altin),var(--altin-acik));color:var(--lacivert);box-shadow:0 12px 30px -8px rgba(200,167,55,.6)}
+  .cta .lab{font-size:24px;font-weight:700}
+  .cta .lab::after{content:":"}
+  .cta .val{font-size:28px;font-weight:800}
+  .horizon{position:absolute;left:0;right:0;bottom:0;height:300px;z-index:1;background:linear-gradient(180deg,rgba(26,35,50,0),rgba(14,97,163,.5) 60%,rgba(200,167,55,.8))}
+  .horizon .sk{position:absolute;left:0;right:0;bottom:0;color:#0F1826}
+</style>
+</head>
+<body>
+<div class="page" data-export="taslak/umde-02-instagram-story">
+  <div class="photo" data-foto data-pos="20% 100%" data-zoom="1.45" data-origin="14% 78%"></div>
+  <div class="top">
+    <div class="chip"><div data-umde></div></div>
+    <div class="hey"><i data-icon="moon-stars"></i><span data-t="instagram_story.ust_vurgu"></span></div>
+  </div>
+  <div class="credit" data-t="foto.kredi"></div>
+  <div class="logo" data-logo></div>
+  <div class="head">
+    <h1><span data-t="umde_taslak.baslik_1"></span><span data-t="umde_taslak.baslik_2"></span></h1>
+    <div class="count"><span class="lab" data-t="instagram_story.geri_sayim_etiket"></span><span class="num" data-t="instagram_story.geri_sayim_deger" data-hide-parent=".count"></span><span class="unit" data-t="instagram_story.geri_sayim_birim"></span></div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ic"><i data-icon="calendar"></i></div><div class="lab" data-t="etkinlik.baslangic_etiket"></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div>
+    <div class="card"><div class="ic"><i data-icon="clock"></i></div><div class="lab" data-t="etkinlik.saat_etiket"></div><div class="val" data-t="etkinlik.saat"></div></div>
+    <div class="card"><div class="ic"><i data-icon="building-mosque"></i></div><div class="lab" data-t="etkinlik.cami_etiket"></div><div class="val" data-t="etkinlik.cami"></div></div>
+  </div>
+  <div class="cta"><span class="lab" data-t="etkinlik.kayit_etiket"></span><span class="val" data-t="etkinlik.kayit_linki"></span></div>
+  <div class="horizon"><div class="sk" data-skyline data-seed="7"></div></div>
+</div>
+<script src="shared/fecr.js"></script>
+</body>
+</html>
