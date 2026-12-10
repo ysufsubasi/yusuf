@@ -432,6 +432,9 @@ function trim(png) {
     const cp = new PNG({ width: DW, height: DH });
     for (let j = 0; j < comp.length; j++) cp.data[j] = j % 4 === 3 ? 255 : Math.round(comp[j]);
     fs.writeFileSync(outFile.replace(/\.psd$/, '.kontrol.png'), PNG.sync.write(cp));
+    // teslim için tam ölçü orijinal görsel (doğrudan tarayıcı çizimi; şeffaf parçalarda şeffaf)
+    const tam = new PNG({ width: DW, height: DH }); flat.data.copy ? flat.data.copy(tam.data) : tam.data.set(flat.data);
+    fs.writeFileSync(outFile.replace(/\.psd$/, '.tam.png'), PNG.sync.write(tam));
     const texts = flatList.filter((l) => l.text).length;
     console.log(`✓ ${file} → ${path.relative(ROOT, outFile)}  ${DW}×${DH}px @${meta.dpi}dpi · ${flatList.length} katman (${texts} yazı) · `
       + `fark ort. ${(diff / (DW * DH)).toFixed(2)}, belirgin fark %${(bad / (DW * DH) * 100).toFixed(2)} · ${(fs.statSync(outFile).size / 1e6).toFixed(1)} MB`);

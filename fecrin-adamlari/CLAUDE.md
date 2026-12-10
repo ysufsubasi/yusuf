@@ -80,4 +80,6 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 - `export/taslak/instagram/`: Instagram'a yüklenecek JPG'ler.
 - `export/taslak/UMDE-Fecrin-Adamlari-taslak-sunum.pdf`: bilgi amaçlı taslak sunum (her sayfada "TASLAK").
 - Taslak sunum: `python3 scripts/sunum.py` (önce `npm run export`).
-- **Teslim arşivi:** `bash scripts/arsiv.sh` → `export/arsiv/UMDE-Fecrin-Adamlari-Arsiv.zip` (01 Renk-Font Kartı … 09 Sunum-Rehber klasörleri, ASCII dosya adları). Önce export, psd ve sunum çalıştırılır.
+- **Teslim arşivi (kullanıcının istediği biçim):** `bash scripts/arsiv.sh` → `export/arsiv/UMDE-Fecrin-Adamlari.zip`.
+  - Her parça kendi klasöründe: TAM BOYUT orijinal PNG + JPG (gerçek ölçü, baskıda 300 dpi, ölçü dosya adında), BASKI PDF, `Kaynak-PSD/`.
+  - Tam boyut görseli `psd.js` yazar (`export/psd/*.tam.png`, doğrudan çizim; rozetlerde şeffaf). Sıra: export → psd → sunum → arsiv.
