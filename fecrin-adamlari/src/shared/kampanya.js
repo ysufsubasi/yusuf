@@ -16,16 +16,16 @@
   const F = window.FORMAT;
   const PX = F.birim === 'mm' ? 96 / 25.4 : 1;
   const W = F.w * PX, H = F.h * PX;
-  const tur = F.tur, yatay = tur === 'yatay', uzun = tur === 'uzun';
+  const tur = F.tur, yatay = tur === 'yatay', uzun = tur === 'uzun', ufuk = !yatay, ortu = tur === 'dikey' || tur === 'kare';
   const U = (yatay ? H : W) / 100;
   const u = (n) => (n * U).toFixed(2) + 'px';
   const sag = F.sag || 0, altBos = uzun ? (F.altBos || 14) : 0;
 
   const T = {
-    dikey: { bar: 11, logo: 54, b1: 5.6, b2: 8.4, alt: 2.9, kartLab: 1.95, kartVal: 3.6, saat: 5.6, merak: 2.8, zemin: 10, pad: 6, pos: '50% 62%' },
-    kare:  { bar: 10, logo: 44, b1: 5.0, b2: 7.6, alt: 0,   kartLab: 1.8,  kartVal: 3.3, saat: 5.0, merak: 2.6, zemin: 8.5, pad: 5, pos: '50% 60%' },
+    dikey: { bar: 0,  logo: 54, b1: 5.6, b2: 8.4, alt: 2.9, kartLab: 1.95, kartVal: 3.6, saat: 5.6, merak: 2.8, zemin: 10, pad: 6, pos: '50% 62%' },
+    kare:  { bar: 0,  logo: 36, b1: 4.4, b2: 6.8, alt: 0,   kartLab: 1.6,  kartVal: 2.9, saat: 4.4, merak: 2.3, zemin: 8.5, pad: 5, pos: '50% 62%' },
     uzun:  { bar: 0,  logo: 60, b1: 5.8, b2: 8.4, alt: 3.0, kartLab: 1.95, kartVal: 3.6, saat: 5.6, merak: 2.8, zemin: 9, pad: 6, pos: '55% 45%' },
-    yatay: { bar: 10, logo: 40, b1: 4.6, b2: 7.0, alt: 2.5, kartLab: 1.6,  kartVal: 2.9, saat: 4.4, merak: 2.4, zemin: 9, pad: 5, pos: '50% 60%' },
+    yatay: { bar: 0,  logo: 40, b1: 4.6, b2: 7.0, alt: 2.5, kartLab: 1.6,  kartVal: 2.9, saat: 4.4, merak: 2.4, zemin: 9, pad: 5, pos: '50% 60%' },
   }[tur];
 
   const css = `
@@ -45,10 +45,10 @@
   .foto-alan{flex:1 1 auto;position:relative;min-height:0}
   .foto{position:absolute;inset:0}
   .foto::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(26,35,50,${uzun ? '.55' : '.15'}) 0%,rgba(26,35,50,0) ${uzun ? 20 : 25}%,rgba(26,35,50,0) 50%,rgba(26,35,50,.6) 78%,#1A2332 99%)}
-  .tag{position:absolute;left:${u(T.pad)};top:${u(uzun ? 13.5 : 3)};z-index:2;display:flex;align-items:center;gap:${u(1)};padding:${u(1.1)} ${u(2.4)} ${u(1.1)} ${u(1.6)};
-    border-radius:999px;background:rgba(15,24,38,.55);border:${u(.2)} solid rgba(255,199,44,.7);color:#fff;font-size:${u(2.3)};font-weight:700;letter-spacing:.04em;white-space:nowrap;box-shadow:0 ${u(.6)} ${u(1.8)} rgba(0,0,0,.2)}
-  .tag i{width:${u(2.8)};height:${u(2.8)};color:#F2B200}
+    background:linear-gradient(180deg,rgba(26,35,50,${uzun ? '.55' : '.35'}) 0%,rgba(26,35,50,0) ${uzun ? 20 : 22}%,rgba(26,35,50,0) 50%,rgba(26,35,50,.6) 78%,#1A2332 99%)}
+  .tag{display:inline-flex;align-items:center;gap:${u(1.2)};margin-bottom:${u(2.2)};padding:${u(1)} ${u(3)} ${u(1)} ${u(2.4)};border-radius:999px;
+    border:${u(.3)} solid #FFC72C;color:#fff;font-size:${u(T.b1 * .62)};font-weight:800;letter-spacing:.06em;white-space:nowrap}
+  .tag i{width:${u(T.b1 * .7)};height:${u(T.b1 * .7)};color:#FFC72C}
   .chip{position:absolute;right:${u(T.pad + sag)};top:${u(12.5)};z-index:2;filter:drop-shadow(0 ${u(.3)} ${u(1.2)} rgba(0,0,0,.6))}
   .chip [data-umde]{height:${u(8)}}
   .logo{position:absolute;left:50%;bottom:${u(.5)};width:${u(T.logo)};transform:translateX(-50%);z-index:2;
@@ -63,7 +63,7 @@
   .alt::after{transform:scaleX(-1)}
 
   /* bilgi alanı: lacivert zemin, kartlar üstünde (beyaz zemin "sırıttı", kullanıcı istemedi) */
-  .bilgi{flex:none;position:relative;z-index:2;background:#1A2332;padding:${u(3.6)} ${u(T.pad + sag)} ${u(3.6)} ${u(T.pad)};display:flex;flex-direction:column;align-items:center;gap:${u(3)}}
+  .bilgi{flex:none;position:relative;z-index:2;background:#1A2332;padding:${u(uzun ? 3.6 : 1.6)} ${u(T.pad + sag)} ${u(uzun ? 3.6 : 1.6)} ${u(T.pad)};display:flex;flex-direction:column;align-items:center;gap:${u(3)}}
   /* bilgiler: kutusuz, ortalı tipografi; ince altın ayraçlarla üç sütun */
   .kartlar{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
   .kart{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:${u(.9)};text-align:center;padding:${u(.4)} ${u(1)};position:relative}
@@ -83,15 +83,20 @@
   /* lacivert iletişim şeridi */
   .zemin{flex:none;position:relative;z-index:2;height:${u(T.zemin + altBos)};background:#1A2332;display:flex;align-items:center;justify-content:center;gap:${u(3)};
     padding:0 ${u(T.pad + sag)} ${u(altBos)} ${u(T.pad)}}
-  ${uzun ? `
+  ${ufuk ? `
   .zemin{height:auto;flex-direction:column;gap:0;padding:${u(2.2)} ${u(T.pad + sag)} 0 ${u(T.pad)}}
   .zemin .satir{display:flex;align-items:center;justify-content:center;gap:${u(3)};position:relative;z-index:2}
   .ufuk{position:relative;margin:${u(1)} ${u(-(T.pad + sag))} 0 ${u(-T.pad)};width:${u(100)};
     background:linear-gradient(180deg,rgba(26,35,50,0),rgba(14,97,163,.5) 55%,rgba(143,180,214,.55) 80%,rgba(245,196,106,.85))}
   .ufuk .sk{color:#0F1826}
-  .ufuk .hlogo{position:absolute;left:50%;bottom:${u(2.4)};height:${u(10.5)};transform:translateX(-50%);z-index:2}
+  ${ortu ? `
+  .foto{bottom:auto;height:calc(100% + ${u(tur === 'kare' ? 20 : 26)})}
+  .foto::after{background:linear-gradient(180deg,rgba(26,35,50,.35) 0%,rgba(26,35,50,0) 18%,rgba(26,35,50,0) 42%,rgba(26,35,50,.75) 70%,#1A2332 100%)}
+  .bant,.bilgi{background:transparent}` : ''}
+  .ufuk .hlogo{position:absolute;left:50%;bottom:${u(uzun ? 2.4 : 1.6)};height:${u(uzun ? 10.5 : 9)};transform:translateX(-50%);z-index:2}
   .zemin::before{display:none}` : ''}
   .zemin::before{content:"";position:absolute;left:0;right:0;top:0;height:${u(.55)};background:linear-gradient(90deg,#0E61A3,#2182C2 40%,#8FB4D6 64%,#F5C46A 82%,#F2B200)}
+  .zemin .ylogo{height:${u(T.zemin * .62)}}
   .zemin .tel{display:flex;align-items:center;gap:${u(1)};white-space:nowrap}
   .zemin .tel i{width:${u(T.zemin * .32)};height:${u(T.zemin * .32)};color:#FFC72C}
   .zemin .tel small{font-size:${u(T.zemin * .17)};font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFC72C}
@@ -120,12 +125,12 @@
   <div class="serit" data-layer="Renk şeridi"></div>` : '';
   const foto = `
   <div class="foto-alan" data-group="Fotoğraf alanı">
-    <div class="foto" data-layer="Fotoğraf" data-layer-after="Fotoğraf karartması" data-foto="alternatif" data-pos="${F.fotoPos || T.pos}"></div>
-    <div class="tag" data-group="Etiket"><i data-icon="moon-stars"></i><span data-t="kampanya.etiket"></span></div>
+    <div class="foto" data-layer="Fotoğraf" data-layer-after="Fotoğraf karartması" data-foto="alternatif" data-pos="${F.fotoPos || T.pos}"${F.fotoZoom ? ` data-zoom="${F.fotoZoom}" data-origin="${F.fotoOrigin}"` : ""}></div>
     ${yatay ? '' : '<div class="logo" data-logo></div>'}
   </div>`;
   const bant = `
   <div class="bant" data-group="Başlık">
+    <div class="tag" data-group="Yaş etiketi"><i data-icon="moon-stars"></i><span data-t="kampanya.etiket"></span></div>
     <div class="b1" data-t="kampanya.baslik_1"></div>
     <div class="b2" data-t="kampanya.baslik_2"></div>
     ${T.alt ? '<div class="alt" data-t="kampanya.alt"></div>' : ''}
@@ -144,10 +149,10 @@
     <div class="ay" data-layer="Ayraç"></div>
     <div class="bg"><i data-icon="world-www"></i><span data-t="dernek.web"></span></div>
     <div class="bg"><i data-icon="brand-instagram"></i><span data-t="dernek.instagram"></span></div>`;
-  const zemin = uzun
+  const zemin = ufuk
     ? `<div class="zemin" data-group="İletişim şeridi"><div class="satir">${iletisim}</div>
        <div class="ufuk" data-group="Ufuk"><div class="sk" data-layer="Cami silüeti" data-skyline data-seed="7"></div><div class="hlogo" data-group="UMDE logosu" data-umde data-zemin="koyu"></div></div></div>`
-    : `<div class="zemin" data-group="İletişim şeridi">${iletisim}</div>`;
+    : `<div class="zemin" data-group="İletişim şeridi"><div class="ylogo" data-group="UMDE logosu" data-umde data-zemin="koyu"></div><div class="ay" data-layer="Ayraç"></div>${iletisim}</div>`;
 
   const govde = yatay
     ? `<div class="orta">${foto}<div class="sagkol"><div class="logo" data-logo></div>${bant}${bilgi}</div></div>`

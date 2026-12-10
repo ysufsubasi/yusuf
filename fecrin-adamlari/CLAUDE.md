@@ -13,6 +13,7 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
   - Caminin cemaat saati farklıysa sadece `content.json > etkinlik.saat` değişir.
 - **Kesin teslim (10.12.2026 itibarıyla):** Yeni kampanya seti, tek şablon `src/shared/kampanya.js` + `src/kampanya-*.html`:
   - Baskı: A3, A4, 50x70. Sosyal: Instagram gönderi/hikâye, TikTok-Reels, X, WhatsApp durum/kare, Facebook 1200x1500.
+  - Görsel dil (kullanıcı "çok iyi" dedi, 10.12.2026): baştan sona lacivert, beyaz şerit/kutu yok; yaş etiketi "7-18 yaş" (Ücretsiz yok) başlığın üstünde ortalı altın çerçeveli; bilgiler kutusuz ortalı ExtraBold; altta şafak ufku + cami silüeti, UMDE logosu kubbenin ortasında (X'te logo iletişim satırında).
   - Slogan (kullanıcı onaylı): "Herkes uyurken… / Sen Fecrin Adamı ol!". Ödüller sadece merak satırı. QR yok, yerine telefon.
   - Foto: `assets/foto/alt-pencere.jpg` (karanlık camide pencere ışığında çocuk), kullanıcı "mükemmel" dedi.
   - Eski umde-post / umde-story / umde-afis-a3 artık teslim edilmiyor (arşivde duruyor).
@@ -88,8 +89,9 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 - `export/taslak/instagram/`: Instagram'a yüklenecek JPG'ler.
 - `export/taslak/UMDE-Fecrin-Adamlari-taslak-sunum.pdf`: bilgi amaçlı taslak sunum (her sayfada "TASLAK").
 - Taslak sunum: `python3 scripts/sunum.py` (önce `npm run export`).
-- **Teslim paketi (kullanıcının istediği biçim):** `bash scripts/arsiv.sh` → iki zip:
-  - `UMDE-Fecrin-Adamlari.zip`: sadece yayınlanacak/basılacak dosyalar, platforma göre klasörlü (01-Afis-Baski, 02-Instagram, 03-TikTok-Reels, 04-X-Twitter, 05-WhatsApp, 06-Facebook, 07-Etkinlik-Malzemeleri-TASLAK). Dosya adı = ne olduğu + ölçüsü.
-  - `UMDE-Fecrin-Adamlari-PSD.zip`: düzenleme isterlerse verilecek PSD'ler + fontlar.
+- **Teslim paketi (kullanıcının istediği biçim):** `bash scripts/arsiv.sh` → tek zip `UMDE-Fecrin-Adamlari.zip`:
+  - Platforma göre klasörlü (01-Afis-Baski, 02-Instagram, 03-TikTok-Reels, 04-X-Twitter, 05-WhatsApp, 06-Facebook, 07-Etkinlik-Malzemeleri-TASLAK). Dosya adı = ne olduğu + ölçüsü.
+  - Her klasörde orijinal boyutta PNG + katmanlı PSD yan yana (baskıda ayrıca matbaa PDF'i); fontlar `00-PSD-Fontlari-once-kur`.
+  - Foto büyütme (yapay zekâ) istenmedi: orijinal foto kullanılıyor.
   - Logo, font, renk kartı ve sunum klasörü KOYMA (kullanıcı istemedi; UMDE ekibi teknik değil).
   - Tam boyut görseli `psd.js` yazar (`export/psd/**/*.tam.png`). Sıra: export → psd (kampanya katilim basari rozet) → arsiv.

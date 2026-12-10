@@ -2,7 +2,8 @@ FECRİN ADAMLARI · UMDE · AFİŞ VE PAYLAŞIM DOSYALARI
 ==================================================
 
 Her dosya kullanılacağı yerin TAM ÖLÇÜSÜNDE ve en yüksek kalitede.
-Dosya adında ne olduğu ve ölçüsü yazar. Açın, kullanın; düzenleme gerekmez.
+Dosya adında ne olduğu ve ölçüsü yazar. PNG'yi açın, paylaşın; düzenleme gerekmez.
+Her klasörde aynı tasarımın katmanlı Photoshop (.psd) dosyası da var.
 
 KLASÖRLER
   01-Afis-Baski        A3, A4 ve 50x70 cm afiş.
@@ -19,4 +20,5 @@ KLASÖRLER
 
 NOT
   Saat 06:41 = Diyanet İstanbul, 13 Aralık 2026 sabah namazı vakti.
-  Düzenleme gerekirse katmanlı Photoshop (PSD) dosyaları ayrıca verilebilir.
+  PSD'yi düzenlemeden önce 00-PSD-Fontlari-once-kur klasöründeki fontları bilgisayara kurun,
+  yoksa yazılar başka fontla görünür.

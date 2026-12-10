@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 # UMDE'ye gidecek paket (kullanıcının istediği sade düzen):
-#   export/arsiv/UMDE-Fecrin-Adamlari.zip       → yayınlanacak/basılacak dosyalar, platforma göre klasörlü
-#   export/arsiv/UMDE-Fecrin-Adamlari-PSD.zip   → düzenlemek isterlerse: katmanlı PSD + fontlar
+#   export/arsiv/UMDE-Fecrin-Adamlari.zip → platforma göre klasörlü; her klasörde tam boyut PNG + katmanlı PSD (+ baskıda matbaa PDF)
 # Dosya adı = ne olduğu + ölçüsü (ör. Afis-A3-297x420mm.pdf, Afis-Instagram-Gonderi-1080x1350.png)
 # Önce: npm run export && node scripts/psd.js kampanya katilim basari rozet
 set -euo pipefail
 cd "$(dirname "$0")/.."
 E=export; P=export/psd
-OUT=export/arsiv; NAME=UMDE-Fecrin-Adamlari; A="$OUT/$NAME"; S="$OUT/$NAME-PSD"
-rm -rf "$OUT"; mkdir -p "$A" "$S"
+OUT=export/arsiv; NAME=UMDE-Fecrin-Adamlari; A="$OUT/$NAME"
+rm -rf "$OUT"; mkdir -p "$A"
 
 # png <tam.png> <hedef yol (uzantısız)> <dpi>: tam ölçü PNG (dpi bilgisiyle)
 png() {
@@ -22,7 +21,7 @@ im.save(dst + '.png', dpi=(dpi, dpi), optimize=True)
 print(f"  {dst.split('/')[-1]}.png  {im.size[0]}x{im.size[1]} px @{dpi} dpi")
 PY
 }
-psd() { mkdir -p "$S/$2"; cp "$P/$1.psd" "$S/$2/$3.psd"; }
+psd() { mkdir -p "$A/$2"; cp "$P/$1.psd" "$A/$2/$3.psd"; }
 
 # --- 01 Afişler (baskı) ---
 d="$A/01-Afis-Baski"; mkdir -p "$d"
@@ -30,14 +29,14 @@ for x in "A3 297x420mm" "A4 210x297mm" "50x70 500x700mm"; do
   set -- $x; ad="Afis-$1"
   cp "$E/kampanya/$ad.pdf" "$d/$ad-$2-matbaa.pdf"
   png "$P/$ad.tam.png" "$d/$ad-$2" 300
-  psd "kampanya/$ad" "01-Afis-Baski" "$ad-$2"
+  psd "$ad" "01-Afis-Baski" "$ad-$2"
 done
 
 # --- sosyal medya ---
 sosyal() { # <klasör> <ad> <ölçü>
   mkdir -p "$A/$1"
   png "$P/$2.tam.png" "$A/$1/$2-$3" 72
-  psd "kampanya/$2" "$1" "$2-$3"
+  psd "$2" "$1" "$2-$3"
 }
 sosyal 02-Instagram Afis-Instagram-Gonderi 1080x1350
 sosyal 02-Instagram Afis-Instagram-Hikaye 1080x1920
@@ -63,9 +62,8 @@ psd 04-katilim-karti-arka "07-Etkinlik-Malzemeleri-TASLAK" "Katilim-Karti-A6-ARK
 psd 05-basari-belgesi-A4 "07-Etkinlik-Malzemeleri-TASLAK" "Basari-Belgesi-A4"
 
 cp scripts/arsiv-oku-beni.txt "$A/00-OKU-BENI.txt"
-mkdir -p "$S/00-Fontlar-once-kur"; cp "$P"/fontlar/* "$S/00-Fontlar-once-kur/"
-cp scripts/psd-oku-beni.txt "$S/00-OKU-BENI.txt"
+mkdir -p "$A/00-PSD-Fontlari-once-kur"; cp "$P"/fontlar/* "$A/00-PSD-Fontlari-once-kur/"
 
-(cd "$OUT" && zip -qr -X "$NAME.zip" "$NAME" && zip -qr -X "$NAME-PSD.zip" "$NAME-PSD")
-echo "✓ $OUT/$NAME.zip ($(du -h "$OUT/$NAME.zip" | cut -f1))  ✓ $OUT/$NAME-PSD.zip ($(du -h "$OUT/$NAME-PSD.zip" | cut -f1))"
+(cd "$OUT" && zip -qr -X "$NAME.zip" "$NAME")
+echo "✓ $OUT/$NAME.zip ($(du -h "$OUT/$NAME.zip" | cut -f1))"
 (cd "$OUT" && find "$NAME" -type f | sort)
