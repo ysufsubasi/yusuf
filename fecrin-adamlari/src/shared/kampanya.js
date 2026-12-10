@@ -73,9 +73,9 @@
   .kart .deger{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .kart .bas i{width:${u(T.kartLab * 1.4)};height:${u(T.kartLab * 1.4)};color:#54A9EE}
   .kart .lab{font-size:${u(T.kartLab)};font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#54A9EE;white-space:nowrap}
-  .kart .val{font-size:${u(T.kartVal)};font-weight:800;line-height:1.1;letter-spacing:-.005em;color:#fff;white-space:nowrap}
+  .kart .val{font-size:${u(T.kartVal)};font-weight:800;line-height:1.2;letter-spacing:-.005em;color:#fff;white-space:nowrap}
   .kart .val.saat{font-size:${u(T.saat)};line-height:1;color:#FFC72C;letter-spacing:.01em}
-  .kart .val2{font-size:${u(T.kartVal)};font-weight:800;line-height:1.1;letter-spacing:-.005em;color:#fff;white-space:nowrap;margin-top:${u(-.6)}}
+  .kart .val2{font-size:${u(T.kartVal)};font-weight:800;line-height:1.2;letter-spacing:-.005em;color:#fff;white-space:nowrap;margin-top:${u(.35)}}
   .merak{display:flex;align-items:center;gap:${u(1.2)};color:#FFC72C;font-size:${u(T.merak)};font-weight:800;white-space:nowrap}
   .merak::before,.merak::after{content:"";width:${u(4.5)};height:${u(.25)};background:linear-gradient(90deg,rgba(255,199,44,0),#FFC72C)}
   .merak::after{transform:scaleX(-1)}
@@ -147,7 +147,7 @@
       ${kart('Kart · Saat', 'clock', 'etkinlik.saat_etiket', '<div class="val saat" data-t="etkinlik.saat"></div>')}
       ${kart('Kart · Yer', 'building-mosque', 'etkinlik.cami_etiket', '<div class="val" data-t="kampanya.cami_1"></div><div class="val2" data-t="kampanya.cami_2"></div>')}
     </div>
-    <div class="merak" data-group="Ödül"><i data-icon="gift"></i><span data-t="kampanya.merak"></span></div>
+    <div class="merak" data-group="İkram"><i data-icon="coffee"></i><span data-t="kampanya.merak"></span></div>
   </div>`;
   const iletisim = `
     <div class="tel" data-group="Telefon"><i data-icon="phone"></i><small data-t="kampanya.kayit_etiket"></small><span data-t="dernek.telefon"></span></div>

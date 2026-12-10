@@ -5,6 +5,9 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 **Her oturumun başında:** Bu dosyayı baştan sona oku, sonra "Nerede kaldık" bölümüne bak. Kullanıcıya bildiklerini tekrar sorma. İş bitince bu dosyayı güncelle (yeni kural, karar, nerede kaldık), commit'le ve GitHub'a push'la; GitHub'da her zaman en son hal olmalı (kullanıcının isteği).
 
 ## Nerede kaldık (son güncelleme: 10.12.2026)
+- **SON DURUM:** UMDE şimdilik SADECE Instagram tasarımı istiyor (gönderi 1080×1350 + hikâye 1080×1920, PNG + PSD). Paket: `export/arsiv/instagram/UMDE-Fecrin-Adamlari-Instagram.zip` (PSD'ler + `assets/fontlar-psd`).
+- **Hediye/ödül DAĞITILMAYACAK, ikram olacak.** Afişteki satır: "Namazdan sonra ikramlarımız seni bekliyor!" (fincan ikonu, `content.json > kampanya.merak`). Ödül/hediye ifadesi kullanma; kart/rozet/belge taslaklarındaki hediye haftaları da artık geçersiz, konu açılırsa sor.
+- **Üst üste binme yok:** Harfler birbirine değmesin (iki satırlı bilgilerde satır arası açık), yazı/logo çocuğun yüzüne binmesin. Her çıktıyı yakın plan da kontrol et.
 - **Bitti, kullanıcı beğendi:** Kampanya seti (tüm ölçüler). Kullanıcı 1080×1920'lere (hikâye, WhatsApp durum, TikTok) "efsane olmuş" dedi, bunlar referans. Kare/4:5 formatlarda (IG gönderi, Facebook, WhatsApp kare) çocuk görünür olsun dedi; `kisa: true` ile alçak silüet + `fotoPos` ayarıyla yapıldı.
 - **Son teslim:** `npm run paket` → `export/arsiv/UMDE-Fecrin-Adamlari.zip` (~150 MB) kullanıcıya verildi.
 - **Toplantıda netleşecek (sorulursa söyle, kendin uydurma):** program günü/hafta sayısı (varsayım Pazar, 12 hafta), ödüller/hediyeler, caminin cemaat saati (06:41 imsak), UMDE adresi.
