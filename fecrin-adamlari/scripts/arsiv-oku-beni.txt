@@ -1,0 +1,24 @@
+FECRİN ADAMLARI · UMDE · AFİŞ VE PAYLAŞIM DOSYALARI
+==================================================
+
+Her dosya kullanılacağı yerin TAM ÖLÇÜSÜNDE ve en yüksek kalitede.
+Dosya adında ne olduğu ve ölçüsü yazar. PNG'yi açın, paylaşın; düzenleme gerekmez.
+Her klasörde aynı tasarımın katmanlı Photoshop (.psd) dosyası da var.
+
+KLASÖRLER
+  01-Afis-Baski        A3, A4 ve 50x70 cm afiş.
+                       "...-matbaa.pdf" → matbaaya / yazıcıya bunu verin.
+                       ".png" → ekranda göstermek, dijital pano, WhatsApp'tan iletmek için (300 dpi).
+  02-Instagram         Gönderi (1080x1350) ve hikâye (1080x1920)
+  03-TikTok-Reels      Kapak / video görseli (1080x1920)
+  04-X-Twitter         Gönderi görseli (1600x900)
+  05-WhatsApp          Durum (1080x1920) ve gruplar için kare görsel (1080x1080)
+  06-Facebook          Gönderi (1200x1500)
+  07-Etkinlik-Malzemeleri-TASLAK
+                       Katılım kartı (A6, ön/arka), başarı belgesi (A4), rozetler (10 cm, şeffaf).
+                       Bilgi amaçlıdır; program ve ödüller netleşince güncellenecek.
+
+NOT
+  Saat 06:41 = Diyanet İstanbul, 13 Aralık 2026 sabah namazı vakti.
+  PSD'yi düzenlemeden önce 00-PSD-Fontlari-once-kur klasöründeki fontları bilgisayara kurun,
+  yoksa yazılar başka fontla görünür.

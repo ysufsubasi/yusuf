@@ -1,0 +1,24 @@
+{
+  "name": "fecrin-adamlari",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UMDE – Fecrin Adamları (Ricâlü'l-Fecr) sabah namazı kampanyası tasarım seti",
+  "scripts": {
+    "export": "node scripts/export.js",
+    "export:cmyk": "node scripts/export.js --cmyk",
+    "serve": "node scripts/serve.js",
+    "kontrol": "node scripts/kontrol.js",
+    "psd": "node scripts/psd.js",
+    "kurulum": "npx playwright install chromium",
+    "arsiv": "python3 scripts/arsiv.py || python scripts/arsiv.py",
+    "paket": "npm run export && node --max-old-space-size=8000 scripts/psd.js kampanya katilim basari rozet && npm run arsiv"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "ag-psd": "^34.2.5",
+    "pngjs": "^7.0.0",
+    "playwright": "1.63.0"
+  }
+}

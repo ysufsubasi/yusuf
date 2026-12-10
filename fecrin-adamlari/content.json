@@ -1,0 +1,208 @@
+{
+  "_okubeni": "Tüm tasarımlardaki metinler bu dosyadan okunur. Köşeli parantezli [ ... ] değerler yer tutucudur; doldurup 'npm run export' çalıştırın. Alan adlarını değiştirmeyin, sadece değerleri değiştirin. Bir satırı boş bırakırsanız (\"\") ilgili alan tasarımda gizlenir.",
+  "kampanya": {
+    "tarih_1": "13 Aralık",
+    "tarih_2": "Pazar",
+    "_not": "Yeni afiş seti (A3/A4/50x70 + sosyal medya) metinleri. Slogan kullanıcı onaylı (1. seçenek). QR yerine telefon (kullanıcı isteği).",
+    "baslik_1": "Herkes uyurken…",
+    "baslik_2": "Sen Fecrin Adamı ol!",
+    "alt": "Her Pazar sabah namazında camide buluşuyoruz.",
+    "etiket": "7-18 yaş",
+    "merak": "Namazdan sonra ikramlarımız seni bekliyor!",
+    "kayit_etiket": "Bilgi ve kayıt",
+    "cami_1": "Başakşehir",
+    "cami_2": "Merkez Camii"
+  },
+  "sloganlar": [
+    "Şafakla uyanan nesil",
+    "Gece biter, fecir başlar",
+    "Sabahın erleri camide buluşuyor"
+  ],
+  "dernek": {
+    "kisa_ad": "UMDE",
+    "ad": "Uluslararası İlim ve Yardımlaşma Derneği",
+    "slogan": "İlim, İrfan, İhsan",
+    "web": "umde.org.tr",
+    "telefon": "0 212 890 57 45",
+    "eposta": "info@umde.org.tr",
+    "instagram": "@umdetr",
+    "baskan_unvan": "Dernek Başkanı",
+    "baskan_adi": "[Başkan Adı Soyadı]",
+    "whatsapp": "0 551 383 10 72",
+    "adres": "Kayabaşı, Adnan Menderes Bulvarı, Emlak Konut Kuzey Yakası Ofisleri B5 Blok No:64, Başakşehir / İstanbul"
+  },
+  "etkinlik": {
+    "alt_baslik": "Şafakla uyanan nesil camide buluşuyor",
+    "baslangic_etiket": "Tarih",
+    "baslangic_tarihi": "13 Aralık Pazar",
+    "saat_etiket": "Sabah namazı",
+    "saat": "06:41",
+    "cami_etiket": "Yer",
+    "cami": "Başakşehir Merkez Camii",
+    "cami_adresi": "Başakşehir / İstanbul",
+    "imam_unvan": "Cami İmamı",
+    "imam_adi": "[İmam Adı Soyadı]",
+    "kayit_linki": "[link]",
+    "kayit_etiket": "Kayıt için",
+    "_saat_kaynak": "Diyanet namaz vakitleri, İstanbul, 13 Aralık 2026 imsak (sabah namazı vakti girişi). Güneş 08:13."
+  },
+  "hadis": {
+    "metin": "",
+    "kaynak": "",
+    "_not": "KONTROL EDİLECEK: Sahih ve kaynağı belli bir hadis metni ile kaynağını (ör. kitap, bab, numara) buraya siz yazın. Boş kaldıkça tasarımlarda hadis alanı görünmez."
+  },
+  "instagram_post": {
+    "ust_etiket": "Sabah namazı buluşması",
+    "davet": "7-18 yaş arası tüm çocuk ve gençleri, velileriyle birlikte sabah namazına bekliyoruz."
+  },
+  "instagram_story": {
+    "ust_vurgu": "Sabah namazında görüşelim",
+    "geri_sayim_etiket": "Bu Pazar",
+    "geri_sayim_deger": "13",
+    "geri_sayim_birim": "Aralık"
+  },
+  "afis": {
+    "ust_alt_satir": "Her Pazar sabah namazı buluşması · 7-18 yaş",
+    "giris": "Gece biter, fecir başlar. 12 hafta boyunca her Pazar sabah namazını camide, cemaatle kılıyoruz. Her hafta bir adım; 12 haftanın sonunda hem bir alışkanlık hem de güzel ödüller seni bekliyor.",
+    "kimler_baslik": "Kimler katılabilir?",
+    "kimler": [
+      "7-18 yaş arası tüm çocuk ve gençler",
+      "Küçük yaştakiler velisiyle birlikte",
+      "Kayıt ücretsizdir"
+    ],
+    "nasil_baslik": "Nasıl işliyor?",
+    "nasil": [
+      "Kayıt olan herkese katılım kartı verilir.",
+      "Her Pazar sabah namazından sonra kartına damga vurulur.",
+      "4. ve 8. haftada küçük bir hediye seni bekler.",
+      "12 haftayı tamamlayan Fecrin Adamı belgesini alır."
+    ],
+    "zaman_baslik": "Ne zaman, nerede?",
+    "oduller_baslik": "Ödüller",
+    "oduller_ara": [
+      {
+        "gun": "4. hafta",
+        "odul": "[Küçük hediye]"
+      },
+      {
+        "gun": "8. hafta",
+        "odul": "[Hediye]"
+      }
+    ],
+    "buyuk_odul_gun": "12 haftayı tamamlayana",
+    "buyuk_oduller": [
+      {
+        "ikon": "bike",
+        "odul": "[Bisiklet]"
+      },
+      {
+        "ikon": "books",
+        "odul": "[Kitap seti]"
+      },
+      {
+        "ikon": "bus",
+        "odul": "[Gezi]"
+      }
+    ],
+    "buyuk_odul_not": "[Ödüller kura / seçim ile belirlenir.]",
+    "iletisim_baslik": "Bilgi ve kayıt",
+    "qr_etiket": "Kayıt için okut"
+  },
+  "kart": {
+    "on_baslik": "Haftalık Katılım Kartı",
+    "ad_etiket": "Adı Soyadı",
+    "yas_etiket": "Yaşı",
+    "cami_etiket": "Camisi",
+    "veli_etiket": "Veli telefonu",
+    "baslangic_etiket": "Başlangıç tarihi",
+    "on_not": "Kartını her Pazar yanında getir, namazdan sonra damgalat.",
+    "arka_baslik": "Fecir Yolculuğum",
+    "arka_alt": "Her Pazar sabah namazından sonra bir kutu damgalanır.",
+    "etap_etiket": "hafta",
+    "odul_etiket": "Hediye haftası",
+    "tebrikler": "Tebrikler!",
+    "ay_etiket": "ay",
+    "tarih_yer": "__ / __"
+  },
+  "belge": {
+    "baslik": "Fecrin Adamı Belgesi",
+    "ust_etiket": "Başarı Belgesi",
+    "isim_yer_tutucu": "[Adı Soyadı]",
+    "metin": "12 hafta boyunca her Pazar sabah namazını cemaatle kılarak bu belgeyi almaya hak kazanmıştır.",
+    "tarih_etiket": "Tarih",
+    "tarih": "[__ / __ / ____]",
+    "muhur_sayi": "12",
+    "muhur_birim": "HAFTA"
+  },
+  "rozetler": [
+    {
+      "dosya": "rozet-fecrin-adami",
+      "ust": "FECRİN ADAMI",
+      "orta": "رجال الفجر",
+      "alt": "UMDE",
+      "tur": "ana"
+    },
+    {
+      "dosya": "rozet-4-hafta",
+      "ust": "FECRİN ADAMLARI",
+      "orta": "4",
+      "alt": "HAFTA",
+      "tur": "1"
+    },
+    {
+      "dosya": "rozet-8-hafta",
+      "ust": "FECRİN ADAMLARI",
+      "orta": "8",
+      "alt": "HAFTA",
+      "tur": "2"
+    },
+    {
+      "dosya": "rozet-12-hafta",
+      "ust": "FECRİN ADAMLARI",
+      "orta": "12",
+      "alt": "HAFTA",
+      "tur": "3"
+    }
+  ],
+  "foto": {
+    "_not": "Fotoğraflar Pexels lisanslı (ticari kullanım serbest, atıf zorunlu değil). Tasarımda kredi gösterilmiyor; kayıt için: kapak Abdullah Ghatasheh, dikey Mohamed Zarandah, alternatif Furkan Dil (Pexels).",
+    "dosya": "assets/foto/kapak.jpg",
+    "kredi": "",
+    "dikey_dosya": "assets/foto/dikey.jpg",
+    "dikey_kredi": "",
+    "alternatif_dosya": "assets/foto/alt-pencere.jpg",
+    "alternatif_kredi": ""
+  },
+  "umde_taslak": {
+    "ust_etiket": "Sabah Namazı Buluşması",
+    "baslik_1": "Şafakla uyanan nesil",
+    "baslik_2": "camide buluşuyor",
+    "davet": "7-18 yaş arası tüm çocuk ve gençleri, velileriyle birlikte sabah namazına bekliyoruz.",
+    "rakamlar": [
+      {
+        "deger": "12",
+        "etiket": "hafta"
+      },
+      {
+        "deger": "7-18",
+        "etiket": "yaş"
+      },
+      {
+        "deger": "Ücretsiz",
+        "etiket": "kayıt"
+      }
+    ],
+    "cta": "Hemen kayıt ol",
+    "cta_davet": "Tüm gençler ve velileri davetlidir"
+  },
+  "program": {
+    "_not": "VARSAYIM: Haftalık program (okul günleri yüzünden 40 gün art arda yerine). Gün, hafta sayısı ve hediye haftaları toplantıda netleşecek; burası değişince kart/rozet/belge/afiş metinleri de elle güncellenmeli.",
+    "gun": "Pazar",
+    "hafta_sayisi": 12,
+    "ara_odul_haftalari": [
+      4,
+      8
+    ],
+    "kart_satir": 4
+  }
+}

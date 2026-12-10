@@ -1,0 +1,15 @@
+FECRİN ADAMLARI · DÜZENLENEBİLİR PHOTOSHOP DOSYALARI (PSD)
+=========================================================
+
+AÇMADAN ÖNCE (bir kere)
+  1. 00-Fontlar-once-kur içindeki TÜM .ttf dosyalarını kurun (çift tıkla > Yükle), Photoshop'u yeniden açın.
+  2. PSD açılırken "metin katmanları güncellensin mi" derse GÜNCELLE deyin.
+
+KATMANLAR
+  - Her yazı ayrı, düzenlenebilir yazı katmanı; parçalar Türkçe adlı klasörlerde (Başlık, Bilgi kartları, İletişim şeridi...).
+  - Logodaki Arapça (رجال الفجر) görsel katmandır.
+  - Ölçüler gerçek: baskılar 300 dpi, sosyal medya piksel ölçüsünde.
+
+RENKLER
+  Lacivert #1A2332 · UMDE mavileri #0E61A3 / #2182C2 / #54A9EE · Altın #F2B200 / #FFC72C · Etiket altını #B07A00
+  Fontlar: Poppins (yazılar) · Cinzel (UMDE) · Playfair Display (logo) · Amiri (Arapça)

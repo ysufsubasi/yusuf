@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>UMDE taslak – Fecrin Adamları Instagram Story 1080x1920</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--lacivert:#1A2332;--koyu-mavi:#0E61A3;--mavi:#2182C2;--acik-mavi:#54A9EE;--altin:#F2B200;--altin-acik:#FFC72C;--zemin:#F8F9FA}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Poppins',sans-serif}
+  /* Instagram arayüzü üstte/altta ~250px kapatır; kritik bilgi 230–1690 arasında */
+  .page{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--lacivert);color:#fff}
+  .photo{position:absolute;left:0;right:0;top:0;height:1130px}
+  .photo::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(26,35,50,.85) 0%,rgba(26,35,50,.15) 22%,rgba(26,35,50,0) 45%,rgba(26,35,50,.7) 78%,#1A2332 100%)}
+  .top{position:absolute;left:60px;right:60px;top:240px;display:flex;align-items:center;justify-content:flex-end;z-index:2}
+  .chip{background:#fff;border-radius:22px;padding:14px 26px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .chip [data-umde]{height:92px}
+  .hey{font-size:22px;font-weight:700;letter-spacing:.06em;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--koyu-mavi);display:flex;gap:10px;align-items:center}
+  .hey i{width:26px;height:26px;color:var(--altin)}
+  .credit{position:absolute;right:22px;top:1092px;z-index:2;font-size:15px;color:rgba(255,255,255,.55)}
+
+  .logo{position:absolute;left:50%;top:880px;width:540px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45));--logo-ar:url(#faGold);--logo-cizgi:#FFC72C;--logo-gunes:#FF9F1C}
+  .head{position:absolute;left:60px;right:60px;top:1165px;text-align:center}
+  .head h1{font-size:60px;font-weight:800;line-height:1.12}
+  .head h1 span{display:block}
+  .head h1 span + span{color:var(--altin-acik)}
+  .count{margin:26px auto 0;width:fit-content;display:flex;align-items:center;gap:18px;padding:12px 30px;border-radius:999px;border:2px solid rgba(84,169,238,.55);background:rgba(14,97,163,.25)}
+  .count .lab{font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acik-mavi)}
+  .count .num{font-size:52px;font-weight:800;line-height:1}
+  .count .unit{font-size:24px;font-weight:600}
+
+  .cards{position:absolute;left:60px;right:60px;top:1436px;z-index:3;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .card{background:#fff;border-radius:22px;padding:20px 14px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;color:var(--lacivert);border-top:5px solid var(--altin);box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+  .card .khead{display:flex;align-items:center;gap:8px}
+  .card .khead i{width:26px;height:26px;color:var(--mavi)}
+  .card .lab{font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B07A00}
+  .card .val{font-size:30px;font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  .card .val.big{font-size:44px;letter-spacing:.01em;color:var(--koyu-mavi)}
+  .cta{position:absolute;z-index:3;left:50%;top:1640px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;white-space:nowrap;
+    padding:20px 40px;border-radius:999px;background:linear-gradient(90deg,var(--altin),var(--altin-acik));color:var(--lacivert);box-shadow:0 12px 30px -8px rgba(242,178,0,.6)}
+  .cta .lab{font-size:24px;font-weight:700}
+  .cta .lab::after{content:":"}
+  .cta .val{font-size:27px;font-weight:800}
+  .horizon{position:absolute;left:0;right:0;bottom:0;height:300px;z-index:1;background:linear-gradient(180deg,rgba(26,35,50,0),rgba(14,97,163,.5) 55%,rgba(143,180,214,.55) 80%,rgba(245,196,106,.85))}
+  .horizon .sk{position:absolute;left:0;right:0;bottom:0;color:#0F1826}
+  .horizon .hlogo{position:absolute;left:50%;bottom:24px;height:118px;transform:translateX(-50%);z-index:2}
+</style>
+</head>
+<body>
+<div class="page" data-export="taslak/umde-02-instagram-story">
+  <div class="photo" data-layer="Fotoğraf" data-layer-after="Fotoğraf karartması" data-foto="dikey" data-pos="40% 56%"></div>
+  <div class="top" data-group="Üst satır">
+    <div class="hey" data-group="Davet etiketi"><i data-icon="moon-stars"></i><span data-t="instagram_story.ust_vurgu"></span></div>
+  </div>
+  <div class="credit" data-t="foto.dikey_kredi"></div>
+  <div class="logo" data-logo></div>
+  <div class="head" data-group="Başlık">
+    <h1><span data-t="umde_taslak.baslik_1"></span><span data-t="umde_taslak.baslik_2"></span></h1>
+    <div class="count" data-group="Geri sayım"><span class="lab" data-t="instagram_story.geri_sayim_etiket"></span><span class="num" data-t="instagram_story.geri_sayim_deger" data-hide-parent=".count"></span><span class="unit" data-t="instagram_story.geri_sayim_birim"></span></div>
+  </div>
+  <div class="cards" data-group="Bilgi kartları">
+    <div class="card" data-group="Kart · Tarih"><div class="khead"><i data-icon="calendar"></i><span class="lab" data-t="etkinlik.baslangic_etiket"></span></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div>
+    <div class="card" data-group="Kart · Saat"><div class="khead"><i data-icon="clock"></i><span class="lab" data-t="etkinlik.saat_etiket"></span></div><div class="val big" data-t="etkinlik.saat"></div></div>
+    <div class="card" data-group="Kart · Yer"><div class="khead"><i data-icon="building-mosque"></i><span class="lab" data-t="etkinlik.cami_etiket"></span></div><div class="val" data-t="etkinlik.cami"></div></div>
+  </div>
+  <div class="cta" data-group="Davet butonu"><span class="val" data-t="umde_taslak.cta_davet"></span></div>
+  <div class="horizon" data-group="Ufuk"><div class="sk" data-skyline data-seed="7"></div><div class="hlogo" data-umde data-zemin="koyu"></div></div>
+</div>
+<script src="shared/fecr.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>UMDE taslak – Fecrin Adamları Instagram Post 1080x1350</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* UMDE kurumsal renkleri (umde.org.tr ve logodan) + şafak altını */
+  :root{--lacivert:#1A2332;--koyu-mavi:#0E61A3;--mavi:#2182C2;--acik-mavi:#54A9EE;--altin:#F2B200;--altin-acik:#FFC72C;--turuncu:#F2994A;--zemin:#F8F9FA;--metin:#343A40}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Poppins',sans-serif}
+  .page{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--lacivert);color:#fff}
+
+  /* üst bar: UMDE sitesindeki beyaz başlık gibi */
+  .bar{position:absolute;left:0;right:0;top:0;height:118px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 54px;z-index:3}
+  .bar [data-umde]{height:90px}
+  .bar .motto{font-size:23px;font-weight:600;letter-spacing:.14em;color:var(--koyu-mavi)}
+  .bar .motto b{color:var(--altin);font-weight:600}
+  .bar::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;background:linear-gradient(90deg,var(--koyu-mavi),var(--mavi) 40%,#8FB4D6 64%,#F5C46A 82%,var(--altin))}
+
+  /* fotoğraf */
+  .photo{position:absolute;left:0;right:0;top:118px;height:700px}
+  .photo img{height:110% !important;margin-top:-200px}
+  .photo::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(14,97,163,.10) 0%,rgba(26,35,50,0) 30%,rgba(26,35,50,0) 50%,rgba(26,35,50,.72) 70%,#1A2332 81%)}
+  .tag{position:absolute;left:54px;top:150px;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 24px 12px 16px;border-radius:999px;
+    background:rgba(255,255,255,.94);color:var(--koyu-mavi);font-size:21px;font-weight:700;letter-spacing:.05em;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .tag i{width:28px;height:28px;color:var(--altin)}
+  .credit{position:absolute;right:22px;top:792px;z-index:2;font-size:14px;color:rgba(255,255,255,.55)}
+
+  /* kampanya logosu + başlık */
+  .logo{position:absolute;left:50%;top:598px;width:470px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45));--logo-ar:url(#faGold);--logo-cizgi:#FFC72C;--logo-gunes:#FF9F1C}
+  .head{position:absolute;left:60px;right:60px;top:858px;text-align:center;z-index:2}
+  .head h1{font-size:54px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+  .head h1 span{display:block;color:var(--altin-acik)}
+  .davet{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;font-size:23px;font-weight:700;color:var(--acik-mavi);letter-spacing:.01em}
+  .davet::before,.davet::after{content:"";width:46px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(84,169,238,0),var(--acik-mavi))}
+  .davet::after{transform:scaleX(-1)}
+
+  /* bilgi kartları: ortalı, kalın, okunaklı */
+  .cards{position:absolute;left:54px;right:54px;top:1044px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;z-index:2}
+  .card{background:#fff;border-radius:22px;padding:18px 14px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;color:var(--lacivert);box-shadow:0 12px 30px -10px rgba(0,0,0,.45);border-top:5px solid var(--altin)}
+  .card .khead{display:flex;align-items:center;gap:8px}
+  .card .khead i{width:24px;height:24px;color:var(--mavi)}
+  .card .lab{font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B07A00}
+  .card .val{font-size:28px;font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  .card .val.big{font-size:40px;letter-spacing:.01em;color:var(--koyu-mavi)}
+
+  /* alt: ufuk */
+  .horizon{position:absolute;left:0;right:0;bottom:0;height:170px;overflow:hidden;background:linear-gradient(180deg,rgba(26,35,50,0) 0%,rgba(14,97,163,.55) 50%,rgba(143,180,214,.5) 78%,rgba(245,196,106,.9) 100%)}
+  .horizon .glow{position:absolute;left:50%;bottom:0;width:1300px;height:260px;transform:translateX(-50%);
+    background:radial-gradient(ellipse at 50% 100%,rgba(255,199,44,.9) 0%,rgba(242,178,0,.45) 30%,rgba(33,130,194,.2) 55%,rgba(26,35,50,0) 70%)}
+  .horizon .sk{position:absolute;left:0;right:0;bottom:52px;color:#0F1826;opacity:.95}
+  .horizon .ground{position:absolute;left:0;right:0;bottom:0;height:54px;background:#0F1826;display:flex;align-items:center;justify-content:center;gap:28px;
+    font-size:20px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.02em}
+  .horizon .ground i{display:inline-block;width:21px;height:21px;vertical-align:-3px;margin-right:7px;color:var(--acik-mavi)}
+</style>
+</head>
+<body>
+<div class="page" data-export="taslak/umde-01-instagram-post">
+  <div class="bar" data-group="Üst bar">
+    <div data-umde></div>
+    <div class="motto" data-t="dernek.slogan"></div>
+  </div>
+
+  <div class="photo" data-layer="Fotoğraf" data-layer-after="Fotoğraf karartması" data-foto data-pos="62% 40%"></div>
+  <div class="tag" data-group="Etiket"><i data-icon="moon-stars"></i><span data-t="umde_taslak.ust_etiket"></span></div>
+  <div class="credit" data-t="foto.kredi"></div>
+
+  <div class="logo" data-logo></div>
+  <div class="head" data-group="Başlık">
+    <h1><span style="color:#fff" data-t="umde_taslak.baslik_1"></span><span data-t="umde_taslak.baslik_2"></span></h1>
+    <p class="davet" data-t="umde_taslak.cta_davet"></p>
+  </div>
+
+  <div class="cards" data-group="Bilgi kartları">
+    <div class="card" data-group="Kart · Tarih"><div class="khead"><i data-icon="calendar"></i><span class="lab" data-t="etkinlik.baslangic_etiket"></span></div><div class="val" data-t="etkinlik.baslangic_tarihi"></div></div>
+    <div class="card" data-group="Kart · Saat"><div class="khead"><i data-icon="clock"></i><span class="lab" data-t="etkinlik.saat_etiket"></span></div><div class="val big" data-t="etkinlik.saat"></div></div>
+    <div class="card" data-group="Kart · Yer"><div class="khead"><i data-icon="building-mosque"></i><span class="lab" data-t="etkinlik.cami_etiket"></span></div><div class="val" data-t="etkinlik.cami"></div></div>
+  </div>
+
+  <div class="horizon" data-group="Ufuk ve iletişim">
+    <div class="glow" data-layer="Ufuk ışıltısı"></div>
+    <div class="sk" data-skyline data-seed="7"></div>
+    <div class="ground" data-group="İletişim şeridi"><span><i data-icon="world-www"></i><b data-t="dernek.web"></b></span><span><i data-icon="brand-instagram"></i><b data-t="dernek.instagram"></b></span><span><i data-icon="phone"></i><b data-t="dernek.telefon"></b></span></div>
+  </div>
+</div>
+<script src="shared/fecr.js"></script>
+</body>
+</html>

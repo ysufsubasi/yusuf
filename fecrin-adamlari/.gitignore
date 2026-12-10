@@ -1,0 +1,4 @@
+node_modules/
+# PSD paketleri büyük; npm run psd ile yeniden üretilir
+export/psd/
+export/arsiv/

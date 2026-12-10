@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr" data-psd-scale="2.3622" data-psd-dpi="300">
+<head>
+<meta charset="utf-8">
+<title>Fecrin Adamları – Rozet / Sticker Seti</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Her rozet 500x500 CSS px; deviceScaleFactor: 2 ile 1000x1000 px şeffaf PNG olarak dışa aktarılır. */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  .sheet{display:grid;grid-template-columns:repeat(2,500px);gap:0;width:1000px}
+  .badge{width:500px;height:500px}
+  .badge svg{display:block;width:100%;height:100%;overflow:visible}
+</style>
+</head>
+<body>
+<div class="sheet"></div>
+
+<script>
+  const PAL = {
+    // Kademeler (haftalık): 1 = 4. hafta açık mavi → 2 = 8. hafta koyu mavi + altın kurdele → 3 = 12. hafta tam altın (ışınlı) → Fecrin Adamı (altın + lacivert yıldız)
+    ana: { rim: ['#FFE27A', '#FFC72C', '#E8A400'], ribbon: ['#1A2332', '#0E61A3'], ribbonEdge: '#FFC72C', ring: '#1A2332', band: '#1A2332', burst: false, star8: true },
+    '1': { rim: ['#A9D6F7', '#54A9EE', '#2182C2'], ribbon: ['#0E61A3', '#2182C2'], ribbonEdge: '#A9D6F7', ring: '#1A2332', band: '#1A2332', burst: false },
+    '2': { rim: ['#8CC8F5', '#2182C2', '#0E61A3'], ribbon: ['#E8A400', '#FFC72C'], ribbonEdge: '#FFE27A', ring: '#1A2332', band: '#FFFFFF', burst: false },
+    '3': { rim: ['#FFF0A8', '#FFC72C', '#D18F00'], ribbon: ['#0E61A3', '#2182C2'], ribbonEdge: '#FFC72C', ring: '#1A2332', band: '#1A2332', burst: true },
+  };
+
+  const pts = (cx, cy, r1, r2, n, rot = -Math.PI / 2) => {
+    const p = [];
+    for (let i = 0; i < n * 2; i++) { const a = Math.PI / n * i + rot, r = i % 2 ? r2 : r1; p.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2)); }
+    return p.join(' ');
+  };
+
+  function badgeSVG(b, i) {
+    const P = PAL[b.tur] || PAL.ana, id = 'b' + i;
+    const cx = 500, cy = 430, R = 330;
+    // tırtıllı dış kenar
+    let scallop = '';
+    const n = 36;
+    for (let k = 0; k < (P.star8 ? 0 : n); k++) { const a = k * 2 * Math.PI / n; scallop += `<circle cx="${cx + (R - 16) * Math.cos(a)}" cy="${cy + (R - 16) * Math.sin(a)}" r="30"/>`; }
+
+    // 40 ve ana rozet için arkada ışın patlaması
+    const burst = P.burst ? `<polygon points="${pts(cx, cy, R + 70, R + 10, 16, -Math.PI / 2 + Math.PI / 16)}" fill="url(#${id}rim)" opacity=".95"/>
+                             <polygon points="${pts(cx, cy, R + 70, R + 10, 16, -Math.PI / 2 + Math.PI / 16)}" fill="none" stroke="#FFF8EC" stroke-width="4" opacity=".55"/>` : '';
+
+    const star8 = P.star8 ? `<polygon points="${pts(cx, cy, R + 66, (R + 66) * 0.77, 8, -Math.PI / 2)}" fill="#1A2332" stroke="url(#${id}rim)" stroke-width="12" stroke-linejoin="round"/>
+                             <polygon points="${pts(cx, cy, R + 40, (R + 40) * 0.77, 8, -Math.PI / 2)}" fill="none" stroke="#FFC72C" stroke-width="3" opacity=".7"/>` : '';
+    // kurdeleler
+    const ribbon = (dir) => {
+      const x0 = cx + dir * 70, x1 = cx + dir * 215;
+      return `<path d="M${x0 - dir * 45} ${cy + 180} L${x0 + dir * 85} ${cy + 160} L${x1} ${cy + 540} L${x1 - dir * 75} ${cy + 488} L${x1 - dir * 128} ${cy + 560} Z"
+        fill="url(#${id}rib)" stroke="${P.ribbonEdge}" stroke-width="7" stroke-linejoin="round"/>`;
+    };
+
+    const isNum = /^\d+$/.test(b.orta);
+    const center = isNum
+      ? `<text x="${cx}" y="${cy + 62}" text-anchor="middle" font-family="Cinzel" font-weight="800" font-size="${b.orta.length > 1 ? 172 : 196}" fill="#FFF8EC" letter-spacing="2" data-psd-text>${b.orta}</text>`
+      : ` <text data-layer="Arapça yazı" x="${cx}" y="${cy + 26}" text-anchor="middle" direction="rtl" font-family="Amiri" font-weight="700" font-size="100" fill="#FFC72C">${b.orta}</text>`;
+
+    const ri = 224; // iç disk yarıçapı
+    const textR = 241;
+
+    return `<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="${id}rim" gradientUnits="userSpaceOnUse" x1="180" y1="80" x2="820" y2="800">
+          <stop offset="0" stop-color="${P.rim[0]}"/><stop offset=".5" stop-color="${P.rim[1]}"/><stop offset="1" stop-color="${P.rim[2]}"/></linearGradient>
+        <linearGradient id="${id}rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.ribbon[1]}"/><stop offset="1" stop-color="${P.ribbon[0]}"/></linearGradient>
+        <linearGradient id="${id}sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1A2332"/><stop offset=".34" stop-color="#15385F"/><stop offset=".62" stop-color="#0E61A3"/><stop offset=".78" stop-color="#2182C2"/><stop offset=".87" stop-color="#8FB4D6"/><stop offset=".95" stop-color="#F5C46A"/><stop offset="1" stop-color="#FFC72C"/></linearGradient>
+        <radialGradient id="${id}glow" cx=".5" cy="1" r=".75"><stop offset="0" stop-color="#FFC72C" stop-opacity=".9"/><stop offset=".5" stop-color="#F2B200" stop-opacity=".25"/><stop offset="1" stop-color="#F2B200" stop-opacity="0"/></radialGradient>
+        <clipPath id="${id}clip"><circle cx="${cx}" cy="${cy}" r="${ri}"/></clipPath>
+        <path id="${id}arc" d="M ${cx - textR} ${cy} A ${textR} ${textR} 0 0 1 ${cx + textR} ${cy}"/>
+        <filter id="${id}sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="12" result="b"/><feOffset in="b" dy="10" result="o"/><feFlood flood-color="#0F1826" flood-opacity=".38"/><feComposite in2="o" operator="in"/></filter>
+        <path id="${id}band" d="M${cx - 240} ${cy + 262} Q ${cx} ${cy + 312} ${cx + 240} ${cy + 262}" fill="none"/>
+      </defs>
+
+      <g data-layer="Gölge" filter="url(#${id}sh)">
+        ${ribbon(-1)}${ribbon(1)}${burst}${star8}<g fill="url(#${id}rim)">${scallop}<circle cx="${cx}" cy="${cy}" r="${P.star8 ? R - 4 : R - 16}"/></g>
+        <circle cx="${cx}" cy="${cy}" r="${R - 30}" fill="none" stroke="#FFF8EC" stroke-width="4" opacity=".6"/>
+      </g>
+      <g>
+        <g data-layer="Kurdeleler">${ribbon(-1)}${ribbon(1)}</g>
+        ${(P.burst||P.star8) ? `<g data-layer="${P.burst ? "Işın patlaması" : "Sekiz köşeli yıldız"}">${burst}${star8}</g>` : ""}
+        <g data-layer="Dış halka"><g fill="url(#${id}rim)">${scallop}<circle cx="${cx}" cy="${cy}" r="${P.star8 ? R - 4 : R - 16}"/></g>
+        <circle cx="${cx}" cy="${cy}" r="${R - 30}" fill="none" stroke="#FFF8EC" stroke-width="4" opacity=".6"/></g>
+        <g data-layer="Yazı halkası"><!-- yazı halkası -->
+        <circle cx="${cx}" cy="${cy}" r="${R - 42}" fill="${P.ring}"/>
+        <circle cx="${cx}" cy="${cy}" r="${R - 52}" fill="none" stroke="${P.rim[1]}" stroke-width="3"/>
+        <circle cx="${cx}" cy="${cy}" r="${ri + 8}" fill="none" stroke="${P.rim[1]}" stroke-width="3"/>
+<polygon points="${pts(cx - 255, cy + 22, 15, 6, 4)}" fill="${P.rim[0]}"/>
+        <polygon points="${pts(cx + 255, cy + 22, 15, 6, 4)}" fill="${P.rim[0]}"/></g>
+        <g data-layer="Kavisli yazı · ${b.ust}"><text font-family="Poppins" font-weight="800" font-size="38" letter-spacing="8" fill="${P.rim[0]}">
+          <textPath href="#${id}arc" startOffset="50%" text-anchor="middle">${b.ust}</textPath></text></g>
+        <g data-layer="İç disk · şafak ve silüet"><!-- iç disk: şafak + silüet -->
+        <g clip-path="url(#${id}clip)">
+          <rect x="${cx - ri}" y="${cy - ri}" width="${ri * 2}" height="${ri * 2}" fill="url(#${id}sky)"/>
+          <rect x="${cx - ri}" y="${cy}" width="${ri * 2}" height="${ri}" fill="url(#${id}glow)"/>
+          ${skyline(cx - ri - 60, cy + 70, (ri + 60) * 2)}
+          <rect x="${cx - ri}" y="${cy + 168}" width="${ri * 2}" height="${ri}" fill="#0F1826"/>
+          <path d="${FECR.crescentPath(cx + 120, cy - 128, 26, 10, -8, 22)}" fill="#FFC72C"/>
+          <circle cx="${cx - 130}" cy="${cy - 110}" r="4" fill="#FFF8EC" opacity=".8"/>
+          <circle cx="${cx - 70}" cy="${cy - 165}" r="3" fill="#FFF8EC" opacity=".7"/>
+          <circle cx="${cx + 60}" cy="${cy - 180}" r="2.6" fill="#FFF8EC" opacity=".6"/>
+          <polygon points="${pts(cx - 160, cy - 40, 11, 3, 4)}" fill="#FFF8EC" opacity=".85"/>
+        </g>
+        <circle cx="${cx}" cy="${cy}" r="${ri}" fill="none" stroke="#FFF8EC" stroke-width="3" opacity=".5"/></g>
+        ${center}
+        <g data-layer="Alt bant"><!-- alt bant (kurdele yazısı) -->
+        <path d="M${cx - 250} ${cy + 205} Q ${cx} ${cy + 255} ${cx + 250} ${cy + 205} L ${cx + 262} ${cy + 290} Q ${cx} ${cy + 340} ${cx - 262} ${cy + 290} Z"
+          fill="url(#${id}rim)" stroke="#FFF8EC" stroke-width="5" stroke-linejoin="round"/></g>
+        <g data-layer="Bant yazısı · ${b.alt}"><text font-family="Poppins" font-weight="800" font-size="52" letter-spacing="12" fill="${P.band}">
+          <textPath href="#${id}band" startOffset="50%" text-anchor="middle">${b.alt}</textPath></text></g>
+      </g>
+    </svg>`;
+  }
+
+  function skyline(x, y, w) {
+    // fecr.js'deki silüeti iç içe svg olarak yerleştir
+    const s = FECR.skylineSVG({ seed: 7 }).replace(/style="[^"]*"/, '')
+      .replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${w / 4}" `);
+    return s.replace('fill="currentColor"', 'fill="#0F1826"');
+  }
+
+  window.pageInit = (c) => {
+    document.querySelector('.sheet').innerHTML = (c.rozetler || []).map((b, i) =>
+      `<div class="badge" data-export="06-${b.dosya}" data-transparent>${badgeSVG(b, i)}</div>`).join('');
+  };
+</script>
+<script src="shared/fecr.js"></script>
+</body>
+</html>
