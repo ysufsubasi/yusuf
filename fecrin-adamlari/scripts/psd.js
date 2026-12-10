@@ -128,6 +128,15 @@ const PAGE_JS = (ri) => {
         const b = pseudoInfo(c, '::before'), a = pseudoInfo(c, '::after');
         if (b && (b.deco || b.counter)) c.classList.add('psd-deco-b');
         if (a && (a.deco || a.counter)) c.classList.add('psd-deco-a');
+        // uyarı: tek yazı katmanına farklı stilde alt öğe karışıyorsa (PSD yazı katmanı tek stil taşır)
+        const cs0 = getComputedStyle(c);
+        for (const k of c.querySelectorAll('*')) {
+          if (k.matches(AUTO) || k.closest(AUTO) || !k.textContent.trim() || k.tagName === 'BR') continue;
+          const ks = getComputedStyle(k);
+          if (ks.fontSize !== cs0.fontSize || ks.fontWeight !== cs0.fontWeight || ks.color !== cs0.color || ks.fontFamily !== cs0.fontFamily) {
+            (window.__psdWarn = window.__psdWarn || []).push(textName(c)); break;
+          }
+        }
         const n = mk(c, 'text', textName(c), { box: hasBox(c), pre: b && !b.deco && !b.counter ? b.txt : '', post: a && !a.deco && !a.counter ? a.txt : '' });
         n.z = zkey(c);
         out.push(n);
@@ -247,7 +256,7 @@ const PAGE_JS = (ri) => {
       Object.assign(n.t, { x: cx - pr.left, y: cy - pr.top, align: 'center', leading: fs * 1.2 });
     }
   }
-  window.__psd = { tree, rect: { x: pr.left, y: pr.top, w: pr.width, h: pr.height } };
+  window.__psd = { tree, rect: { x: pr.left, y: pr.top, w: pr.width, h: pr.height }, warn: window.__psdWarn || [] };
   return window.__psd;
 };
 
@@ -305,7 +314,8 @@ function trim(png) {
     await page.setViewportSize({ width: Math.max(size.w, 400), height: Math.max(size.h, 400) });
     await page.waitForTimeout(300);
 
-    const { tree, rect } = await page.evaluate(PAGE_JS, ri);
+    const { tree, rect, warn } = await page.evaluate(PAGE_JS, ri);
+    if (warn.length) console.log(`  ! ${file}: karışık stilli yazı (tek katmanda tek stil olur): ${warn.join(' | ')}`);
     // tam ölçü: Playwright kırpmayı tam CSS pikseline yuvarladığı için yukarı yuvarlayıp hedef ölçüye kes
     // (ör. A4 297 mm @300 dpi = 3508 px, A6 105 mm = 1240 px)
     const clip = { x: Math.floor(rect.x), y: Math.floor(rect.y), width: Math.ceil(rect.w), height: Math.ceil(rect.h) };

@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8">
 <title>Fecrin Adamları – 40 Günlük Katılım Kartı (A6, ön + arka)</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   @page{size:105mm 148mm;margin:0}
-  :root{--gece:#0B1D3A;--mor:#2E1F4F;--turuncu:#F2994A;--altin:#FFC72C;--krem:#FFF8EC;--metin:#33384d}
+  :root{--gece:#1A2332;--koyu-mavi:#0E61A3;--mavi:#2182C2;--acik-mavi:#54A9EE;--altin:#F2B200;--altin-acik:#FFC72C;--etiket:#B07A00;--krem:#FFF8EC;--metin:#343A40}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:#ddd}
-  body{font-family:'Nunito',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:'Poppins',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .page{position:relative;width:105mm;height:148mm;overflow:hidden;break-after:page;page-break-after:always}
   .page:last-child{break-after:auto;page-break-after:auto}
   .screen-gap{height:10mm}
   @media print{.screen-gap{display:none}}
 
   /* ---------- ÖN YÜZ ---------- */
-  .front{color:var(--krem);background:linear-gradient(180deg,#0B1D3A 0%,#0B1D3A 30%,#2E1F4F 62%,#B0566A 80%,#F2994A 91%,#FFC72C 96%)}
+  .front{color:var(--krem);background:linear-gradient(180deg,#1A2332 0%,#1A2332 34%,#15385F 52%,#0E61A3 64%,#2182C2 73%,#8FB4D6 80%,#F5C46A 86.5%,#FFC72C 91%)}
   .front .stars{position:absolute;inset:0 0 55% 0}
   .front .moon{position:absolute;right:8mm;top:7mm;width:7mm;height:7mm}
-  .front .kicker{position:absolute;top:7.5mm;left:0;right:0;text-align:center;font-size:6.5pt;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--altin)}
+  .front .kicker{position:absolute;top:7.5mm;left:0;right:0;text-align:center;font-size:6.5pt;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--altin-acik)}
   .front .logo{position:absolute;left:50%;top:12mm;width:70mm;transform:translateX(-50%);--logo-ar:url(#faGold);--logo-cizgi:#FFC72C;--logo-gunes:#FF9F1C}
   .front .panel{position:absolute;left:7mm;right:7mm;top:52mm;background:var(--krem);color:var(--gece);border-radius:3.5mm;padding:4.5mm 5mm 4mm;
-    box-shadow:0 1.5mm 4mm rgba(11,29,58,.35)}
+    box-shadow:0 1.5mm 4mm rgba(15,24,38,.4)}
   .field{display:flex;flex-direction:column}
-  .field .lab{font-size:6.6pt;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--turuncu)}
-  .field .ln{height:7mm;border-bottom:.3mm solid #b9ad97}
+  .field .lab{font-size:6.6pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--etiket)}
+  .field .ln{height:7mm;border-bottom:.3mm solid #B9C7D6}
   .field.name .ln{height:9mm;border-bottom:.45mm solid var(--gece)}
-  .field.name .lab{font-size:7.5pt;color:var(--mor)}
+  .field.name .lab{font-size:7.5pt;color:var(--koyu-mavi)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm 5mm;margin-top:3.5mm}
-  .panel .note{margin-top:3.5mm;font-size:6.6pt;font-weight:700;line-height:1.35;color:var(--mor);display:flex;gap:1.6mm;align-items:center}
-  .panel .note [data-icon]{flex:none;width:3.6mm;height:3.6mm;color:var(--turuncu)}
+  .panel .note{margin-top:3.5mm;font-size:6.6pt;font-weight:700;line-height:1.35;color:var(--gece);display:flex;gap:1.6mm;align-items:center}
+  .panel .note [data-icon]{flex:none;width:3.6mm;height:3.6mm;color:var(--etiket)}
   .front .skyline{position:absolute;left:0;right:0;bottom:9.5mm;color:var(--gece)}
   .front .ground{position:absolute;left:0;right:0;bottom:0;height:12mm;background:var(--gece);display:flex;align-items:center;justify-content:center}
   .front .ground [data-umde]{height:9mm;font-size:5.6pt;color:var(--krem)}
@@ -40,30 +40,30 @@
   .back .top{position:absolute;left:0;right:0;top:0;height:21mm;background:var(--gece);color:var(--krem);text-align:center;padding-top:4.2mm}
   .back .top h2{font-family:'Playfair Display',serif;font-weight:700;font-size:15pt;line-height:1}
   .back .top p{margin-top:1.6mm;font-size:6.5pt;font-weight:600;opacity:.85}
-  .back .top::after{content:"";position:absolute;left:0;right:0;bottom:-.1mm;height:1.2mm;background:linear-gradient(90deg,#2E1F4F,#F2994A 50%,#FFC72C)}
+  .back .top::after{content:"";position:absolute;left:0;right:0;bottom:-.1mm;height:1.2mm;background:linear-gradient(90deg,#0E61A3,#2182C2 40%,#8FB4D6 64%,#F5C46A 82%,#F2B200)}
   .stamps{position:absolute;left:5mm;right:5mm;top:23.5mm;bottom:12mm;display:flex;flex-direction:column;justify-content:space-between}
   .band{position:relative;display:grid;grid-template-columns:7mm repeat(5,1fr);grid-auto-rows:11.6mm;align-items:center;justify-items:center;
-    background:#F6EAD3;border-radius:3mm;padding:.6mm 1.5mm .6mm 0}
-  .band:nth-child(even){background:#F1E4D9}
-  .band .tag{grid-row:1 / span 2;grid-column:1;writing-mode:vertical-rl;transform:rotate(180deg);font-size:6.5pt;font-weight:800;letter-spacing:.16em;color:var(--mor);white-space:nowrap}
+    background:#EAF2FA;border-radius:3mm;padding:.6mm 1.5mm .6mm 0}
+  .band:nth-child(even){background:#E1ECF7}
+  .band .tag{grid-row:1 / span 2;grid-column:1;writing-mode:vertical-rl;transform:rotate(180deg);font-size:6.5pt;font-weight:800;letter-spacing:.14em;color:var(--koyu-mavi);white-space:nowrap}
   .band.last .tag{grid-row:1 / span 3}
-  .c{position:relative;width:10.4mm;height:10.4mm;border-radius:50%;border:.35mm dashed #b4a58a;background:#fffdf8;display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:7.5pt;color:#c8bba3}
-  .c.gift{border:.5mm solid var(--altin);color:var(--turuncu)}
-  .c.gift .g{position:absolute;right:-1.4mm;top:-1.4mm;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--turuncu);color:var(--krem);padding:.7mm;
-    box-shadow:0 0 0 .5mm #F6EAD3}
+  .c{position:relative;width:10.4mm;height:10.4mm;border-radius:50%;border:.35mm dashed #9DB4CC;background:#FFFFFF;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:7.5pt;color:#9FB3C8}
+  .c.gift{border:.5mm solid var(--altin);color:var(--koyu-mavi);font-weight:800}
+  .c.gift .g{position:absolute;right:-1.4mm;top:-1.4mm;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--altin);color:var(--gece);padding:.7mm;
+    box-shadow:0 0 0 .5mm #EAF2FA}
   .c.gift .g svg{stroke-width:2.4}
   .final{grid-column:4 / span 3;grid-row:2 / span 2;width:100%;height:100%;display:flex;align-items:center;gap:1.6mm;padding:0 0 0 1mm}
   .final .star{flex:none;width:19mm;height:19mm;position:relative}
   .final .star svg{position:absolute;inset:0;width:100%;height:100%}
   .final .star b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:800;font-size:12pt;color:var(--gece);padding-top:.3mm}
   .final .t{display:flex;flex-direction:column;line-height:1.05}
-  .final .t strong{font-family:'Playfair Display',serif;font-weight:700;font-size:11.5pt;color:var(--mor)}
-  .final .t span{margin-top:.8mm;font-size:6.5pt;font-weight:800;letter-spacing:.07em;white-space:nowrap;text-transform:uppercase;color:var(--turuncu)}
+  .final .t strong{font-family:'Playfair Display',serif;font-weight:700;font-size:11.5pt;color:var(--koyu-mavi)}
+  .final .t span{margin-top:.8mm;font-size:6.5pt;font-weight:800;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:var(--etiket)}
   .back .foot{position:absolute;left:5mm;right:5mm;bottom:1.6mm;display:flex;justify-content:space-between;align-items:center;font-size:7pt;font-weight:800;color:#7a7f90}
-  .back .foot .lg{width:15.5mm;--logo-ar:#2E1F4F;--logo-tr:#0B1D3A;--logo-cizgi:#F2994A;--logo-gunes:#F2994A}
+  .back .foot .lg{width:15.5mm;--logo-ar:#0E61A3;--logo-tr:#1A2332;--logo-cizgi:#F2B200;--logo-gunes:#FF9F1C}
   .back .foot .legend{display:flex;align-items:center;gap:1.2mm}
-  .back .foot .legend i{display:inline-block;width:3.4mm;height:3.4mm;border-radius:50%;background:var(--turuncu);color:var(--krem);padding:.5mm}
+  .back .foot .legend i{display:inline-block;width:3.4mm;height:3.4mm;border-radius:50%;background:var(--altin);color:var(--gece);padding:.5mm}
 </style>
 </head>
 <body>
@@ -131,7 +131,7 @@
         html += `<div class="c" style="grid-row:2;grid-column:2">36</div><div class="c" style="grid-row:2;grid-column:3">37</div>`;
         html += `<div class="c" style="grid-row:3;grid-column:2">38</div><div class="c" style="grid-row:3;grid-column:3">39</div>`;
         html += `<div class="final"><div class="star">
-            <svg viewBox="0 0 100 100"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2994A"/><stop offset="1" stop-color="#FFC72C"/></linearGradient></defs>
+            <svg viewBox="0 0 100 100"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B200"/><stop offset="1" stop-color="#FFE27A"/></linearGradient></defs>
             <polygon points="${star8(100, 50, 40)}" fill="url(#sg)"/>
             <polygon points="${star8(100, 41, 33)}" fill="none" stroke="#FFF8EC" stroke-width="1.6" stroke-dasharray="3 2.4"/></svg>
             <b>40</b></div>

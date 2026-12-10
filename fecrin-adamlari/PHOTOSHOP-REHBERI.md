@@ -14,7 +14,8 @@ Menü adları **İngilizce (Türkçe)** yazıldı. Kısayollar her iki dilde ayn
 1. **Fontları kur.** `UMDE-Fecrin-Adamlari-PSD.zip` (ya da Taslak zip) içindeki `fontlar` klasöründeki tüm `.ttf` dosyalarına çift tıkla ve **Yükle** de.
    - Poppins: başlıklar ve bilgiler için.
    - Cinzel ExtraBold: "UMDE" yazısı ve rozet sayıları için.
-   - Nunito ve Playfair Display: katılım kartı, başarı belgesi ve rozetler (taslak paket) için.
+   - Playfair Display: belge ve kart başlıkları için.
+   - Amiri: Arapça için.
 2. **Arapça için ek font:** Google Fonts'tan **Amiri** (Bold) indirip kur. Sadece logoyu sıfırdan yazacaksan gerekir.
 3. **Arapça yazı motorunu aç.** Bunu yapmazsan Arapça harfler kopuk ve ters çıkar.
    - Yol: `Edit > Preferences > Type (Düzen > Tercihler > Yazım)` → **Middle Eastern and South Asian (Orta Doğu ve Güney Asya)** seç.
@@ -91,7 +92,8 @@ Bu katman yazıların okunmasını sağlar.
 1. Dikdörtgen çiz: **1080×118**, beyaz.
 2. Altına **5 px** yüksekliğinde ince bir şerit çiz.
 3. Şeride çift tıkla ve **Gradient Overlay (Degrade Kaplama)** ver:
-   - **#0E61A3** → **#2182C2** → **#F2B200**
+   - **#0E61A3** → **#2182C2** (%40) → **#8FB4D6** (%64) → **#F5C46A** (%82) → **#F2B200**
+   - Mavi ile altın arasına açık ton konur; doğrudan geçişte ortası yeşile kaçar.
    - Açı 0°
 4. UMDE logosunu (`assets/umde-isaret.png`) sol tarafa yerleştir.
 5. Logonun altına "UMDE" yaz:
@@ -152,7 +154,7 @@ Bu katman yazıların okunmasını sağlar.
 3. **Gölge:** Kart zemine **Drop Shadow** ver: siyah, %45, açı 90°, uzaklık 12, boyut 30, spread 0.
 4. **Başlık satırı (ikon + etiket):**
    - İkon: 24 px, renk **#2182C2**
-   - Etiket (TARİH / SABAH NAMAZI / YER): **Poppins ExtraBold 16 px**, renk **#D99500**, tracking **140**, tamamı büyük harf
+   - Etiket (TARİH / SABAH NAMAZI / YER): **Poppins ExtraBold 16 px**, renk **#B07A00**, tracking **140**, tamamı büyük harf
 5. **Değer:**
    - Tarih ve yer: **Poppins ExtraBold 28 px**, renk **#1A2332**
    - Saat: **40 px**, renk **#0E61A3**. Saat en dikkat çeken bilgi olsun.
@@ -251,6 +253,8 @@ Bu katman yazıların okunmasını sağlar.
 
 ## Renk ve font kartı
 
+Tam liste, CMYK değerleri ve kontrast tablosu: arşivdeki **01-Renk-ve-Font-Karti** dosyası.
+
 | Ad | Kod | Nerede |
 |---|---|---|
 | Lacivert | **#1A2332** | Zemin, kart yazıları |
@@ -259,7 +263,7 @@ Bu katman yazıların okunmasını sağlar.
 | Açık mavi | **#54A9EE** | Davet satırı, alt ikonlar |
 | Canlı altın | **#F2B200** | Şeritler, buton |
 | Canlı altın açık | **#FFC72C** | "camide buluşuyor", ufuk çizgisi |
-| Etiket altını | **#D99500** | Beyaz kart üstündeki TARİH / YER yazıları |
+| Etiket altını | **#B07A00** | Açık zemindeki küçük yazılar (TARİH / YER); beyazda 3,7:1 kontrast |
 | Arapça gradyanı | **#FFE680 → #FFC81E → #F0A000** | رجال الفجر |
 | Güneş | **#FF9F1C** | Logodaki doğan güneş |
 

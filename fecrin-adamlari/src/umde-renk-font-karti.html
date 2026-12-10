@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr" data-pdf="taslak/umde-00-renk-ve-font-karti-A4" data-psd-scale="3.125" data-psd-dpi="300">
+<head>
+<meta charset="utf-8">
+<title>Fecrin Adamları – Renk ve Font Kartı (A4)</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page{size:210mm 297mm;margin:0}
+  :root{--lacivert:#1A2332;--gece:#0F1826;--koyu-mavi:#0E61A3;--mavi:#2182C2;--acik-mavi:#54A9EE;--altin:#F2B200;--altin-acik:#FFC72C;--parlak:#FFE27A;
+    --etiket:#B07A00;--gunes:#FF9F1C;--krem:#FFF8EC;--metin:#343A40;--zemin:#F4F6F9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#ddd}
+  body{font-family:'Poppins',sans-serif;color:var(--metin);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--zemin)}
+
+  /* başlık bandı */
+  .head{position:absolute;left:0;right:0;top:0;height:42mm;background:var(--lacivert);color:#fff;padding:0 12mm;display:flex;align-items:center;gap:8mm}
+  .head::after{content:"";position:absolute;left:0;right:0;bottom:-1.2mm;height:1.2mm;background:linear-gradient(90deg,var(--koyu-mavi),var(--mavi) 40%,#8FB4D6 64%,#F5C46A 82%,var(--altin))}
+  .head .logo{width:54mm;flex:none;--logo-ar:url(#faGold);--logo-cizgi:#FFC72C;--logo-gunes:#FF9F1C}
+  .head .tt{flex:1}
+  .head .tt .k{font-size:7.5pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--altin-acik)}
+  .head .tt h1{margin-top:1mm;font-family:'Playfair Display',serif;font-weight:700;font-size:25pt;line-height:1.05}
+  .head .tt p{margin-top:1.6mm;font-size:8pt;font-weight:500;color:rgba(255,255,255,.78);line-height:1.45}
+  .head [data-umde]{height:17mm;flex:none}
+
+  .body{position:absolute;left:12mm;right:12mm;top:49mm;bottom:9mm;display:flex;flex-direction:column;gap:4.2mm}
+  h2{display:flex;align-items:baseline;gap:3mm;font-size:11.5pt;font-weight:800;color:var(--lacivert)}
+  h2 small{font-size:7pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--etiket)}
+
+  /* renkler */
+  .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:2.4mm;margin-top:2.6mm}
+  .s{background:#fff;border-radius:2.4mm;overflow:hidden;box-shadow:0 .4mm 1.4mm rgba(15,24,38,.12)}
+  .s .c{height:9.5mm;display:flex;align-items:flex-end;padding:1.2mm 1.8mm;font-size:6.5pt;font-weight:700;letter-spacing:.06em}
+  .s .i{padding:1.3mm 1.8mm 1.5mm}
+  .s .n{font-size:7.4pt;font-weight:800;color:var(--lacivert);line-height:1.2}
+  .s .h{margin-top:.5mm;font-size:7.2pt;font-weight:700;color:var(--koyu-mavi)}
+  .s .v{margin-top:.3mm;font-size:6.5pt;font-weight:500;color:#5b6470;line-height:1.35}
+  .ratio{margin-top:2.2mm;display:flex;height:6mm;border-radius:1.6mm;overflow:hidden;font-size:6.8pt;font-weight:700}
+  .ratio div{display:flex;align-items:center;padding:0 2.2mm}
+
+  /* gradyanlar */
+  .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm;margin-top:2.6mm}
+  .g{border-radius:2.4mm;overflow:hidden;background:#fff;box-shadow:0 .4mm 1.4mm rgba(15,24,38,.12)}
+  .g .b{height:10mm;display:flex;align-items:center;justify-content:center}
+  .g .b span{font-family:'Amiri',serif;font-weight:700;font-size:20pt;line-height:1;background:linear-gradient(180deg,#FFE680,#FFC81E 45%,#F0A000);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .g .i{padding:1.6mm 1.8mm 1.9mm;font-size:6.5pt;font-weight:500;color:#5b6470;line-height:1.4}
+  .g .i b{display:block;font-size:7.4pt;font-weight:800;color:var(--lacivert)}
+  .g .i span{display:block}
+
+  /* fontlar */
+  .fonts{display:grid;grid-template-columns:1.25fr 1fr;gap:2.4mm;margin-top:2.6mm}
+  .f{background:#fff;border-radius:2.4mm;padding:2.4mm 3mm;box-shadow:0 .4mm 1.4mm rgba(15,24,38,.12);display:flex;flex-direction:column;gap:.6mm}
+  .f .r{font-size:6.5pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--etiket)}
+  .f .w{font-size:6.6pt;font-weight:500;color:#5b6470;line-height:1.35}
+  .f .smp{color:var(--lacivert);line-height:1.15}
+  .x-pop{font-family:'Poppins',sans-serif;font-weight:800;font-size:15pt}
+  .x-pf{font-family:'Playfair Display',serif;font-weight:700;font-size:15pt}
+  .x-cz{font-family:'Cinzel',serif;font-weight:800;font-size:14pt;letter-spacing:.06em}
+  .x-am{font-family:'Amiri',serif;font-weight:700;font-size:17pt;line-height:1.1}
+  .stack{display:flex;flex-direction:column;gap:2.4mm}
+
+  /* kontrast tablosu */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  table{width:100%;border-collapse:separate;border-spacing:0 .8mm;margin-top:1.2mm;font-size:6.8pt}
+  td{padding:.5mm 1.6mm;background:#fff}
+  td:first-child{border-radius:1.4mm 0 0 1.4mm} td:last-child{border-radius:0 1.4mm 1.4mm 0;text-align:right;font-weight:800;color:var(--koyu-mavi)}
+  td .chip{display:inline-flex;align-items:center;justify-content:center;width:11mm;height:4.4mm;border-radius:1mm;font-weight:800;font-size:6.6pt}
+  td.t{font-weight:600;color:var(--lacivert)}
+  .rules{margin-top:1.4mm;display:flex;flex-direction:column;gap:1mm}
+  .ru{display:flex;align-items:center;gap:1.8mm;background:#fff;border-radius:1.4mm;padding:.6mm 1.6mm .6mm .8mm}
+  .ru .no{flex:none;width:4.4mm;height:4.4mm;border-radius:50%;background:var(--altin);color:var(--lacivert);font-size:6.6pt;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .ru .tx{font-size:6.8pt;font-weight:600;color:var(--lacivert);line-height:1.3}
+
+  .src{margin-top:auto;padding-top:2.4mm;border-top:.3mm solid #d5dde6;font-size:6.5pt;line-height:1.5;color:#5b6470}
+  .src b{display:block;color:var(--lacivert);font-weight:700;font-size:6.8pt;letter-spacing:.1em;text-transform:uppercase}
+  .src span{display:block;margin-top:.4mm}
+</style>
+</head>
+<body>
+<div class="page" data-export="taslak/umde-00-renk-ve-font-karti-A4">
+  <div class="head" data-group="Başlık">
+    <div class="logo" data-logo></div>
+    <div class="tt">
+      <div class="k">Tasarım sistemi · tüm parçalar için</div>
+      <h1>Renk ve Font Kartı</h1>
+      <p>Afişten rozete kadar her parça bu palet ve bu fontlarla hazırlanır. Kodlar Photoshop'ta Renk Seçici › # kutusuna yazılır.</p>
+    </div>
+    <div data-umde data-zemin="koyu"></div>
+  </div>
+
+  <div class="body">
+    <section data-group="Renk paleti">
+      <h2><span>Renk paleti</span><small>60 · 30 · 10 kuralı</small></h2>
+      <div class="sw">
+        <div class="s"><div class="c" style="background:#1A2332;color:#fff">%60 ZEMİN</div><div class="i"><div class="n">Lacivert</div><div class="h">#1A2332</div><div class="v">RGB 26 35 50<br>CMYK 48 30 0 80</div></div></div>
+        <div class="s"><div class="c" style="background:#0F1826;color:#fff">SİLÜET</div><div class="i"><div class="n">Gece</div><div class="h">#0F1826</div><div class="v">RGB 15 24 38<br>CMYK 61 37 0 85</div></div></div>
+        <div class="s"><div class="c" style="background:#0E61A3;color:#fff">%30 UMDE</div><div class="i"><div class="n">Koyu mavi</div><div class="h">#0E61A3</div><div class="v">RGB 14 97 163<br>CMYK 91 40 0 36</div></div></div>
+        <div class="s"><div class="c" style="background:#2182C2;color:#fff">İKON</div><div class="i"><div class="n">Mavi</div><div class="h">#2182C2</div><div class="v">RGB 33 130 194<br>CMYK 83 33 0 24</div></div></div>
+        <div class="s"><div class="c" style="background:#54A9EE;color:#1A2332">VURGU</div><div class="i"><div class="n">Açık mavi</div><div class="h">#54A9EE</div><div class="v">RGB 84 169 238<br>CMYK 65 29 0 7</div></div></div>
+        <div class="s"><div class="c" style="background:#FFF8EC;color:#1A2332;box-shadow:inset 0 0 0 .3mm #e6dccb">BASKI ZEMİNİ</div><div class="i"><div class="n">Krem</div><div class="h">#FFF8EC</div><div class="v">RGB 255 248 236<br>CMYK 0 3 7 0</div></div></div>
+        <div class="s"><div class="c" style="background:#F2B200;color:#1A2332">%10 ALTIN</div><div class="i"><div class="n">Canlı altın</div><div class="h">#F2B200</div><div class="v">RGB 242 178 0<br>CMYK 0 26 100 5</div></div></div>
+        <div class="s"><div class="c" style="background:#FFC72C;color:#1A2332">BAŞLIK</div><div class="i"><div class="n">Altın açık</div><div class="h">#FFC72C</div><div class="v">RGB 255 199 44<br>CMYK 0 22 83 0</div></div></div>
+        <div class="s"><div class="c" style="background:#FFE27A;color:#1A2332">PARILTI</div><div class="i"><div class="n">Parlak altın</div><div class="h">#FFE27A</div><div class="v">RGB 255 226 122<br>CMYK 0 11 52 0</div></div></div>
+        <div class="s"><div class="c" style="background:#B07A00;color:#fff">AÇIK ZEMİN</div><div class="i"><div class="n">Etiket altını</div><div class="h">#B07A00</div><div class="v">RGB 176 122 0<br>CMYK 0 31 100 31</div></div></div>
+        <div class="s"><div class="c" style="background:#FF9F1C;color:#1A2332">SADECE GÜNEŞ</div><div class="i"><div class="n">Şafak</div><div class="h">#FF9F1C</div><div class="v">RGB 255 159 28<br>CMYK 0 38 89 0</div></div></div>
+        <div class="s"><div class="c" style="background:#343A40;color:#fff">METİN</div><div class="i"><div class="n">Metin</div><div class="h">#343A40</div><div class="v">RGB 52 58 64<br>CMYK 19 9 0 75</div></div></div>
+      </div>
+      <div class="ratio">
+        <div style="flex:60;background:#1A2332;color:#fff">%60 Lacivert / krem zemin</div>
+        <div style="flex:30;background:#0E61A3;color:#fff">%30 UMDE mavileri</div>
+        <div style="flex:10;background:#F2B200;color:#1A2332;justify-content:center">%10</div>
+      </div>
+    </section>
+
+    <section data-group="Gradyanlar">
+      <h2><span>Gradyanlar</span><small>Gradient Overlay değerleri</small></h2>
+      <div class="gr">
+        <div class="g"><div class="b" style="background:#1A2332"><span data-layer="Arapça altın örneği">رجال الفجر</span></div><div class="i"><b>Arapça başlık altını</b><span>#FFE680 › #FFC81E (%45) › #F0A000 · açı 90°</span></div></div>
+        <div class="g"><div class="b" style="background:linear-gradient(180deg,#1A2332,#15385F 28%,#0E61A3 48%,#2182C2 64%,#8FB4D6 78%,#F5C46A 91%,#FFC72C)"></div><div class="i"><b>Şafak gökyüzü</b><span>#1A2332 › #0E61A3 › #2182C2 › #8FB4D6 › #F5C46A › #FFC72C</span></div></div>
+        <div class="g"><div class="b" style="background:linear-gradient(90deg,#0E61A3,#2182C2 40%,#8FB4D6 64%,#F5C46A 82%,#F2B200)"></div><div class="i"><b>UMDE şeridi</b><span>#0E61A3 › #2182C2 (%40) › #8FB4D6 › #F5C46A › #F2B200 · açı 0°</span></div></div>
+      </div>
+    </section>
+
+    <section data-group="Fontlar">
+      <h2><span>Fontlar ve görevleri</span><small>Serif + geometrik sans eşleşmesi</small></h2>
+      <div class="fonts">
+        <div class="stack">
+          <div class="f"><div class="r">Poppins · bilgi ve metin</div><div class="smp x-pop">13 Aralık · 06:41</div><div class="w">ExtraBold 800: başlık, tarih/saat/yer · Bold 700: davet satırı, buton · SemiBold 600: ara başlık · Regular 400: uzun metin</div></div>
+          <div class="f"><div class="r">Playfair Display · zarif başlık</div><div class="smp x-pf">Fecrin Adamı Belgesi</div><div class="w">Bold 700: belge ve kart başlıkları · SemiBold İtalik: isim satırı. Rakamda kullanma (eski usul rakamları "4o" gibi durur).</div></div>
+        </div>
+        <div class="stack">
+          <div class="f"><div class="r">Cinzel · UMDE ve sayılar</div><div class="smp x-cz">UMDE · 10 · 20 · 40</div><div class="w">ExtraBold 800: logo altı yazı, rozet ve mühür sayıları</div></div>
+          <div class="f"><div class="r">Amiri · Arapça</div><div class="smp x-am" dir="rtl" data-layer="Amiri örneği · رجال الفجر">رجال الفجر</div><div class="w">Bold 700 · Photoshop'ta "Orta Doğu" yazı motoru açık olmalı</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="two">
+      <section data-group="Kontrast">
+        <h2><span>Okunurluk</span><small>WCAG AA kontrastı</small></h2>
+        <table>
+          <tr><td><span class="chip" style="background:#1A2332;color:#fff">Aa</span></td><td class="t">Beyaz / lacivert</td><td>15,8 : 1</td></tr>
+          <tr><td><span class="chip" style="background:#1A2332;color:#FFC72C">Aa</span></td><td class="t">Altın açık / lacivert</td><td>10,1 : 1</td></tr>
+          <tr><td><span class="chip" style="background:#F2B200;color:#1A2332">Aa</span></td><td class="t">Lacivert / canlı altın</td><td>8,4 : 1</td></tr>
+          <tr><td><span class="chip" style="background:#fff;color:#0E61A3;box-shadow:inset 0 0 0 .3mm #d5dde6">Aa</span></td><td class="t">Koyu mavi / beyaz</td><td>6,5 : 1</td></tr>
+          <tr><td><span class="chip" style="background:#1A2332;color:#54A9EE">Aa</span></td><td class="t">Açık mavi / lacivert</td><td>6,2 : 1</td></tr>
+          <tr><td><span class="chip" style="background:#fff;color:#B07A00;box-shadow:inset 0 0 0 .3mm #d5dde6">Aa</span></td><td class="t">Etiket altını / beyaz</td><td>3,7 : 1</td></tr>
+        </table>
+      </section>
+      <section data-group="Kurallar">
+        <h2><span>Kurallar</span><small>Her parçada</small></h2>
+        <div class="rules"><div class="ru"><span class="no">1</span><span class="tx">Tarih, saat, yer en kalın (Poppins 800). Saat en büyük.</span></div><div class="ru"><span class="no">2</span><span class="tx">Ortalı satırda tek kelime yalnız kalmaz; dengeli böl.</span></div><div class="ru"><span class="no">3</span><span class="tx">Baskıda en küçük yazı 6,5 pt; uzaktan okunan 12 pt+.</span></div><div class="ru"><span class="no">4</span><span class="tx">Altın canlı; açık zeminde küçük yazıya etiket altını.</span></div><div class="ru"><span class="no">5</span><span class="tx">Altın ile mavi yan yana gradyanda arada açık ton olsun.</span></div><div class="ru"><span class="no">6</span><span class="tx">Foto kredisi tasarıma yazılmaz; yüz/figür çizilmez.</span></div></div>
+      </section>
+    </div>
+
+    <div class="src" data-group="Kaynaklar"><b>Dayanak</b><span>Adobe Color uyum kuralları (mavi + bölünmüş tamamlayıcı sarı-turuncu) · lacivert-altın paletlerinde 60-30-10 dağılımı (media.io / madegooddesigns) · WebAIM Kontrast Denetleyicisi, WCAG 2.1 AA: normal metin 4,5:1, büyük/kalın metin 3:1 · Playfair Display + Poppins font eşleşmesi (fontalternatives, maxibestof). CMYK değerleri yaklaşıktır; matbaa provası esastır.</span></div>
+  </div>
+</div>
+<script src="shared/fecr.js"></script>
+</body>
+</html>

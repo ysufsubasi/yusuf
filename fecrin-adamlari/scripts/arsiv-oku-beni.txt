@@ -1,0 +1,36 @@
+UMDE · FECRİN ADAMLARI · TESLİM ARŞİVİ
+=====================================
+
+KLASÖRLER
+  01-Renk-ve-Font-Karti        Ortak tasarım sistemi (A4, 300 dpi): palet + kodlar, gradyanlar, fontlar, kontrast
+  02-Sosyal-Medya-Daveti       Instagram gönderi 1080x1350 ve hikâye 1080x1920 (PSD + paylaşıma hazır JPG)
+  03-Cami-Afisi-A3             297x420 mm, 300 dpi (3508x4961 px) PSD + baskı PDF
+  04-Katilim-Karti-A6-TASLAK   105x148 mm, 300 dpi (1240x1748 px) ön + arka PSD, baskı PDF
+  05-Basari-Belgesi-A4-TASLAK  297x210 mm, 300 dpi (3508x2480 px) PSD, baskı PDF
+  06-Rozetler-TASLAK           100x100 mm, 300 dpi (1181x1181 px) 4 rozet PSD + şeffaf PNG
+  07-Logolar                   Kampanya logosu (koyu / açık zemin, şeffaf PNG) + UMDE işareti
+  08-Fontlar                   Poppins, Playfair Display, Cinzel, Amiri (hepsi ücretsiz, SIL OFL)
+  09-Sunum-ve-Rehber           Bilgi amaçlı taslak sunum PDF + Photoshop adım adım rehberi
+
+  TASLAK: Ödüller, dağıtılacak hediyeler ve ayrıntılar toplantıdan sonra netleşecek.
+
+AÇMADAN ÖNCE (bir kere)
+  1. 08-Fontlar içindeki TÜM .ttf dosyalarını kur (çift tıkla > Yükle), Photoshop'u yeniden aç.
+  2. PSD açılırken "metin katmanları güncellensin mi" derse GÜNCELLE.
+  3. Arapça yazacaksan: Tercihler > Yazım > "Orta Doğu ve Güney Asya".
+
+TASARIM SİSTEMİ (ayrıntısı 01'de)
+  Lacivert #1A2332 (%60 zemin) · UMDE mavileri #0E61A3 / #2182C2 / #54A9EE (%30)
+  Canlı altın #F2B200 / #FFC72C / #FFE27A (%10 vurgu) · Açık zeminde küçük yazı: #B07A00
+  Şafak (sadece güneş) #FF9F1C · Krem baskı zemini #FFF8EC · Metin #343A40
+  Fontlar: Poppins (bilgi, metin) · Playfair Display (zarif başlık) · Cinzel (UMDE, sayılar) · Amiri (Arapça)
+
+KATMANLAR
+  - Her yazı ayrı, düzenlenebilir yazı katmanı; parçalar Türkçe adlı klasörlerde.
+  - Logo (رجال الفجر) ve Arapça örnekler görsel katman (Arapça yazı motoru gerektirmesin diye).
+  - Rozetlerde sayılar düzenlenebilir; kavisli yazılar görsel katman.
+
+BASKI NOTU
+  Dosyalar net kesim ölçüsünde. Matbaa taşma payı isterse: Görüntü > Tuval Boyutu > her yöne 3 mm,
+  zemini kenara uzat. Renk RGB; matbaa isterse en sonda Düzen > Profile Dönüştür > Coated FOGRA39.
+  Saat 06:41 = Diyanet İstanbul 13 Aralık 2026 sabah namazı vakti; cemaat saati farklıysa düzelt.

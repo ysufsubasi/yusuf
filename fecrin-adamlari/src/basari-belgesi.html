@@ -3,39 +3,39 @@
 <head>
 <meta charset="utf-8">
 <title>Fecrin Adamları – Başarı Belgesi (A4 yatay)</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   @page{size:297mm 210mm;margin:0}
-  :root{--gece:#0B1D3A;--mor:#2E1F4F;--turuncu:#F2994A;--altin:#FFC72C;--krem:#FFF8EC;--metin:#33384d;--altin-koyu:#D18F00}
+  :root{--gece:#1A2332;--koyu-mavi:#0E61A3;--mavi:#2182C2;--altin:#F2B200;--altin-acik:#FFC72C;--etiket:#B07A00;--krem:#FFF8EC;--metin:#343A40}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:#ddd}
-  body{font-family:'Nunito',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:'Poppins',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .page{position:relative;width:297mm;height:210mm;overflow:hidden;background:var(--krem);color:var(--gece)}
   .frame{position:absolute;inset:0;width:297mm;height:210mm}
   .inner{position:absolute;left:26mm;right:26mm;top:21mm;bottom:20mm;display:flex;flex-direction:column;align-items:center;text-align:center}
-  .logo{width:64mm;--logo-ar:#2E1F4F;--logo-tr:#0B1D3A;--logo-cizgi:#F2994A;--logo-gunes:#F2994A}
-  .kicker{margin-top:1mm;font-size:9pt;font-weight:800;letter-spacing:.42em;text-transform:uppercase;color:var(--turuncu)}
+  .logo{width:64mm;--logo-ar:#0E61A3;--logo-tr:#1A2332;--logo-cizgi:#F2B200;--logo-gunes:#FF9F1C}
+  .kicker{margin-top:1mm;font-size:9pt;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--etiket)}
   h1{margin-top:1.5mm;font-family:'Playfair Display',serif;font-weight:700;font-size:38pt;line-height:1.05;color:var(--gece)}
   .name{margin-top:10mm;width:175mm;padding-bottom:2mm;border-bottom:.5mm solid var(--altin);
-    font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:30pt;line-height:1.15;color:var(--mor);position:relative}
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:30pt;line-height:1.15;color:var(--koyu-mavi);position:relative}
   .name::before,.name::after{content:"";position:absolute;bottom:-1.6mm;width:2.6mm;height:2.6mm;background:var(--altin);transform:rotate(45deg)}
   .name::before{left:-1.3mm}.name::after{right:-1.3mm}
-  .name.is-placeholder{color:#b9ad97}
-  .text{margin-top:6mm;max-width:180mm;text-wrap:balance;font-size:13.5pt;line-height:1.5;color:var(--metin)}
+  .name.is-placeholder{color:#A9B8C8}
+  .text{margin-top:6mm;max-width:180mm;text-wrap:balance;font-size:13pt;line-height:1.55;color:var(--metin)}
 
   .bottom{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 46mm 1fr;align-items:end;gap:10mm}
   .sig{display:flex;flex-direction:column;align-items:center}
   .sig .ln{width:62mm;height:14mm;border-bottom:.35mm solid var(--gece)}
-  .sig .who{margin-top:2mm;font-size:11pt;font-weight:800;color:var(--gece)}
-  .sig .role{margin-top:.6mm;font-size:8pt;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--turuncu)}
+  .sig .who{margin-top:2mm;font-size:11pt;font-weight:700;color:var(--gece)}
+  .sig .role{margin-top:.6mm;font-size:8pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--etiket)}
   .mid{display:flex;flex-direction:column;align-items:center}
   .seal{width:31mm;height:31mm}
   .date{margin-top:1.5mm;font-size:9.5pt;font-weight:700;color:var(--metin);white-space:nowrap}
-  .date b{font-size:7.5pt;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--turuncu);margin-right:1.5mm}
+  .date b{font-size:7.5pt;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--etiket);margin-right:1.5mm}
   .mid [data-umde]{margin-top:2.2mm;height:13mm;font-size:6.4pt;color:var(--gece)}
   .wm{position:absolute;left:50%;top:51%;width:120mm;height:120mm;transform:translate(-50%,-50%);opacity:.05;pointer-events:none}
-  .hadis{margin-top:3mm;max-width:170mm;font-family:'Playfair Display',serif;font-style:italic;font-size:10.5pt;color:var(--mor)}
-  .hadis small{display:block;font-family:'Nunito',sans-serif;font-style:normal;font-size:7pt;color:#7a7f90}
+  .hadis{margin-top:3mm;max-width:170mm;font-family:'Playfair Display',serif;font-style:italic;font-size:10.5pt;color:var(--koyu-mavi)}
+  .hadis small{display:block;font-family:'Poppins',sans-serif;font-style:normal;font-size:7pt;color:#7a7f90}
 </style>
 </head>
 <body>
@@ -102,13 +102,13 @@
     for (let j = 0; j < ny; j++) { tiles += cell(0, B + j * hy, B, hy); tiles += cell(W - B, B + j * hy, B, hy); }
 
     const corner = (x, y) => `
-      <polygon points="${star(x, y, 6.2, 4.4)}" fill="#0B1D3A" stroke="#FFC72C" stroke-width=".45"/>
+      <polygon points="${star(x, y, 6.2, 4.4)}" fill="#1A2332" stroke="#FFC72C" stroke-width=".45"/>
       <polygon points="${star(x, y, 3.6, 2.4)}" fill="#FFC72C"/>`;
 
     document.querySelector('.frame').innerHTML = `
       <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#FFC72C"/><stop offset=".5" stop-color="#FFE27A"/><stop offset="1" stop-color="#E8A400"/></linearGradient></defs>
-      <rect width="${W}" height="${H}" fill="#0B1D3A"/>
+      <rect width="${W}" height="${H}" fill="#1A2332"/>
       <g fill="none" stroke="#FFC72C" stroke-width=".32" stroke-linejoin="round" style="--f:#FFC72C">${tiles}</g>
       <rect x="${B}" y="${B}" width="${W - 2 * B}" height="${H - 2 * B}" fill="#FFF8EC"/>
       <rect x="${B + .9}" y="${B + .9}" width="${W - 2 * B - 1.8}" height="${H - 2 * B - 1.8}" fill="none" stroke="url(#gold)" stroke-width="1.1"/>
@@ -118,7 +118,7 @@
 
     // filigran: büyük geçme yıldız
     let wm = '';
-    for (let k = 0; k < 3; k++) wm += `<polygon points="${star(50, 50, 48 - k * 13, 36 - k * 10)}" fill="none" stroke="#2E1F4F" stroke-width="${1.2 - k * .2}"/>`;
+    for (let k = 0; k < 3; k++) wm += `<polygon points="${star(50, 50, 48 - k * 13, 36 - k * 10)}" fill="none" stroke="#0E61A3" stroke-width="${1.2 - k * .2}"/>`;
     document.querySelector('.wm').innerHTML = wm;
 
     // mühür / madalyon
@@ -126,15 +126,15 @@
     const n = 24;
     for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n; scallop += `<circle cx="${50 + 44 * Math.cos(a)}" cy="${50 + 44 * Math.sin(a)}" r="6.2"/>`; }
     document.querySelector('.seal').innerHTML = `
-      <defs><linearGradient id="sgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2994A"/><stop offset=".55" stop-color="#FFC72C"/><stop offset="1" stop-color="#FFE27A"/></linearGradient></defs>
+      <defs><linearGradient id="sgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A400"/><stop offset=".55" stop-color="#FFC72C"/><stop offset="1" stop-color="#FFE27A"/></linearGradient></defs>
       <g fill="url(#sgold)">${scallop}<circle cx="50" cy="50" r="44"/></g>
-      <circle cx="50" cy="50" r="36" fill="#0B1D3A"/>
+      <circle cx="50" cy="50" r="36" fill="#1A2332"/>
       <circle cx="50" cy="50" r="33" fill="none" stroke="#FFC72C" stroke-width=".8" stroke-dasharray="2 1.6"/>
       <polygon points="${star(50, 50, 30, 23)}" fill="none" stroke="#FFC72C" stroke-width=".6" opacity=".55"/>
       <text x="50" y="56" text-anchor="middle" font-family="Cinzel" font-weight="800" font-size="22" fill="#FFC72C">40</text>
-      <text x="50" y="67" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="7.4" letter-spacing="2.2" fill="#FFF8EC">GÜN</text>
+      <text x="50" y="67" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="7" letter-spacing="2.2" fill="#FFF8EC">GÜN</text>
       <path d="M38 36 A 18 18 0 0 1 62 36" fill="none" stroke="#FFC72C" stroke-width=".8" stroke-linecap="round"/>
-      <path d="M45 36 A5 5 0 0 1 55 36 Z" fill="#F2994A"/>`;
+      <path d="M45 36 A5 5 0 0 1 55 36 Z" fill="#FF9F1C"/>`;
   };
 </script>
 <script src="shared/fecr.js"></script>

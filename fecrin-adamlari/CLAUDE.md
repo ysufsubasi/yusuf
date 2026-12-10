@@ -22,13 +22,19 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 2. **Satır düzeni:** Ortalı metinde tek kelime alt satırda kalmasın.
    - Dengeli böl ("Başakşehir / Merkez Camii").
    - Gerekirse `text-wrap:balance` ya da `white-space:nowrap` kullan.
-3. **Altın/sarı:** Soluk değil, canlı.
-   - Tonlar: #F2B200, #FFC72C, açık #FFE27A, koyu #E8A400 / #D18F00.
+3. **Tek tasarım sistemi (tüm parçalar):** Ayrıntısı `src/umde-renk-font-karti.html` (A4 Renk ve Font Kartı).
+   - Palet, 60-30-10: lacivert #1A2332 (%60 zemin; silüet #0F1826) · UMDE mavileri #0E61A3 / #2182C2 / #54A9EE (%30) · canlı altın #F2B200 / #FFC72C / #FFE27A (%10).
+   - Krem baskı zemini #FFF8EC, metin #343A40, şafak turuncusu #FF9F1C (sadece güneş).
+   - Altın soluk değil, canlı. Açık zeminde küçük yazı için etiket altını #B07A00 (beyazda 3,7:1). #D99500 / #F2B200 küçük yazıda kontrastı tutmaz.
    - Arapça başlık canlı altın gradyan: #FFE680 → #FFC81E → #F0A000 (`--logo-ar:url(#faGold)`).
+   - Mavi→altın gradyanda araya açık ton koy (#8FB4D6 → #F5C46A); doğrudan geçişte orta yeşile kaçar.
+   - Mor, pembe, turuncu (eski şafak paleti) artık kullanılmıyor.
+   - Fontlar: Poppins (bilgi ve metin) · Playfair Display (zarif başlık, belge) · Cinzel ExtraBold (UMDE, sayılar) · Amiri (Arapça). Nunito kaldırıldı.
+   - Kontrast WCAG AA ile ölçülür (WebAIM formülü): normal metin 4,5:1, büyük/kalın 3:1.
 4. **Saat:** "Sabah namazı" yazma, o günün gerçek vaktini yaz (Diyanet, ilgili şehir ve tarih).
 5. **Foto kredisi:** Tasarıma yazma, fotolar açık lisanslı. Kaynağı `content.json > foto._not` alanında tut.
 6. **Rakamlar:** Playfair Display'in eski usul (oldstyle) rakamları "4o" gibi sırıtıyor.
-   - Sayılarda Cinzel ExtraBold ya da Poppins/Nunito kullan.
+   - Sayılarda Cinzel ExtraBold ya da Poppins kullan.
    - PSD yazı katmanı OpenType rakam ayarını taşımaz.
 7. **PSD:** Katmanlı olsun, yazılar düzenlenebilir yazı katmanı olsun.
    - Ölçü ve çözünürlük tam uysun: baskı 300 dpi gerçek mm ölçüsü, Instagram 1080 px.
@@ -50,15 +56,18 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 | Katılım kartı A6 (ön/arka) | src/katilim-karti.html | 105×148 mm, 300 dpi = 1240×1748 px |
 | Başarı belgesi A4 yatay | src/basari-belgesi.html | 297×210 mm, 300 dpi = 3508×2480 px |
 | Rozetler | src/rozetler.html | 100×100 mm, 300 dpi = 1181×1181 px, şeffaf |
+| Renk ve Font Kartı | src/umde-renk-font-karti.html | A4 210×297 mm, 300 dpi = 2480×3508 px |
 
 ## Araçlar
 - `npm run export`: PNG (2x) ve PDF'ler `export/` altına; UMDE taslakları `export/taslak/` altına.
-- `npm run kontrol`: font ve taşma kontrolü. İzinli fontlar: Amiri, Playfair Display, Nunito, Poppins, Cinzel.
+- `npm run kontrol`: font ve taşma kontrolü. İzinli fontlar: Amiri, Playfair Display, Poppins, Cinzel (Nunito artık kullanılmıyor).
 - `npm run psd -- <ad>`: katmanlı PSD `export/psd/` altına (gitignore'da). Ayrıntı `scripts/psd.js` başındaki yorumda.
   - `<html data-psd-scale data-psd-dpi>` ölçeği belirler (300 dpi için 3.125).
   - Bir sayfadaki her `[data-export]` ayrı bir PSD olur.
   - `data-group` klasör, `data-layer` katman demek. SVG içindeki `<text data-psd-text>` düzenlenebilir yazı olur.
   - Dikey ya da döndürülmüş yazılar döndürülmüş yazı katmanı olur.
+  - Bir yazı katmanı tek stil taşır: farklı stildeki parçaları (ör. `<b>`, `<small>`) ayrı öğe yap. Script "karışık stilli yazı" uyarısı verir.
+  - Arapça metni yazı katmanı yapma (`data-layer` ile görsel katman yap).
 - **PSD paketi:** `export/psd/UMDE-Fecrin-Adamlari-PSD.zip` = PSD'ler, `fontlar/`, OKU-BENI.txt, PHOTOSHOP-REHBERI.md, 00-logo-canli-altin.png.
   - `fontlar/` içindeki statik TTF'ler, Google'ın değişken fontlarından fontTools instancer ile üretildi. PostScript adları PSD'deki adlarla birebir aynı.
 - **Doğrulama:** PSD'ler Photopea'da (iframe + postMessage, önce TTF'ler yüklenip) tüm yazı katmanları yeniden çizdirilerek karşılaştırıldı.
@@ -68,3 +77,4 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 - `export/taslak/instagram/`: Instagram'a yüklenecek JPG'ler.
 - `export/taslak/UMDE-Fecrin-Adamlari-taslak-sunum.pdf`: bilgi amaçlı taslak sunum (her sayfada "TASLAK").
 - Taslak sunum: `python3 scripts/sunum.py` (önce `npm run export`).
+- **Teslim arşivi:** `bash scripts/arsiv.sh` → `export/arsiv/UMDE-Fecrin-Adamlari-Arsiv.zip` (01 Renk-Font Kartı … 09 Sunum-Rehber klasörleri, ASCII dosya adları). Önce export, psd ve sunum çalıştırılır.
