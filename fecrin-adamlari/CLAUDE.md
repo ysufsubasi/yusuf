@@ -2,6 +2,28 @@
 
 Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi burada toplanır, her oturumda tekrar anlatılmasın diye. Yeni bir kural gelince buraya ekle.
 
+**Her oturumun başında:** Bu dosyayı baştan sona oku, sonra "Nerede kaldık" bölümüne bak. Kullanıcıya bildiklerini tekrar sorma. İş bitince bu dosyayı güncelle (yeni kural, karar, nerede kaldık), commit'le ve GitHub'a push'la; GitHub'da her zaman en son hal olmalı (kullanıcının isteği).
+
+## Nerede kaldık (son güncelleme: 10.12.2026)
+- **Bitti, kullanıcı beğendi:** Kampanya seti (tüm ölçüler). Kullanıcı 1080×1920'lere (hikâye, WhatsApp durum, TikTok) "efsane olmuş" dedi, bunlar referans. Kare/4:5 formatlarda (IG gönderi, Facebook, WhatsApp kare) çocuk görünür olsun dedi; `kisa: true` ile alçak silüet + `fotoPos` ayarıyla yapıldı.
+- **Son teslim:** `npm run paket` → `export/arsiv/UMDE-Fecrin-Adamlari.zip` (~150 MB) kullanıcıya verildi.
+- **Toplantıda netleşecek (sorulursa söyle, kendin uydurma):** program günü/hafta sayısı (varsayım Pazar, 12 hafta), ödüller/hediyeler, caminin cemaat saati (06:41 imsak), UMDE adresi.
+- **Bekleyen karar:** Depo kökündeki eski roll-up dosyaları (`HAZIRLIK.md`, `araclar/`, `proje/`, `rollup/`) bu kampanyayla ilgisiz. Kullanıcı "repo sadece bu işler için" dedi ama silinmesini açıkça onaylamadı; sormadan silme.
+- **Çalışma usulü (kullanıcı uyardı):** Revizyonda SADECE istenen şeyi değiştir. Her turda birkaç şeyi birden değiştirince tasarım beğenilen halden uzaklaştı ve kullanıcı kızdı. Ek fikir varsa önce sor. Değişiklikten sonra PNG'ye bak, tüm ölçüleri yan yana kontrol et.
+
+## Lokal kurulum (Windows/Mac)
+Gerekenler: Git, Node.js 18+, Python 3 + Pillow (`pip install pillow`).
+```
+git clone https://github.com/ysufsubasi/yusuf.git
+cd yusuf/fecrin-adamlari
+npm install
+npm run kurulum      # Chromium'u indirir (bir kez)
+npm run paket        # export → PSD → zip (export/arsiv/UMDE-Fecrin-Adamlari.zip)
+```
+- Fontlar Google Fonts'tan yüklenir: export/psd sırasında internet açık olmalı.
+- `export/psd/` ve `export/arsiv/` git'e girmez (çok büyük); `npm run paket` yeniden üretir. 50x70 PSD'si ~170 MB, üretim birkaç dakika sürer.
+- Tek bir ölçüyü denemek: `npm run export -- kampanya-instagram-hikaye` (PNG `export/kampanya/` altına).
+
 ## Proje
 - **Müşteri:** UMDE (Uluslararası İlim ve Yardımlaşma Derneği). İletişim: umde.org.tr, 0 212 890 57 45, info@umde.org.tr, @umdetr. Slogan: "İlim, İrfan, İhsan".
 - **Kampanya:** Fecrin Adamları / رجال الفجر. **Haftalık** sabah namazı programı (kullanıcı 10.12.2026'da değiştirdi: okullar yüzünden 40 gün art arda olmaz).
@@ -17,6 +39,7 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
   - Slogan (kullanıcı onaylı): "Herkes uyurken… / Sen Fecrin Adamı ol!". Ödüller sadece merak satırı. QR yok, yerine telefon.
   - Foto: `assets/foto/alt-pencere.jpg` (karanlık camide pencere ışığında çocuk), kullanıcı "mükemmel" dedi.
   - Eski umde-post / umde-story / umde-afis-a3 artık teslim edilmiyor (arşivde duruyor).
+  - Şablon ayarları (`window.FORMAT`, her `src/kampanya-*.html` içinde): `tur` (dikey/kare/uzun/yatay), `kisa: true` (4:5 ve 1:1 sosyal: alçak silüet, fotoğrafa yer), `logo` (Arapça logo genişliği, U), `fotoPos` (object-position; y% BÜYÜDÜKÇE fotoğrafın ALT kısmı görünür, çocuk yukarı kayar), `altBos` (uzun: alttaki arayüz payı).
 - **TASLAK (bilgi amaçlı):** Katılım kartı, başarı belgesi, rozetler ve A3'teki ödül bölümü.
   - Ödüller ve dağıtılacak hediyeler toplantıda netleşecek. Netleşmeden kesinmiş gibi sunma.
 - **UMDE'nin isteği:** İşin Photoshop'ta yapılması. Kullanıcı Photoshop'u biliyor ama unutmuş. Bkz. `PHOTOSHOP-REHBERI.md`.
@@ -80,8 +103,8 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
   - Dikey ya da döndürülmüş yazılar döndürülmüş yazı katmanı olur.
   - Bir yazı katmanı tek stil taşır: farklı stildeki parçaları (ör. `<b>`, `<small>`) ayrı öğe yap. Script "karışık stilli yazı" uyarısı verir.
   - Arapça metni yazı katmanı yapma (`data-layer` ile görsel katman yap).
-- **PSD paketi:** `export/psd/UMDE-Fecrin-Adamlari-PSD.zip` = PSD'ler, `fontlar/`, OKU-BENI.txt, PHOTOSHOP-REHBERI.md, 00-logo-canli-altin.png.
-  - `fontlar/` içindeki statik TTF'ler, Google'ın değişken fontlarından fontTools instancer ile üretildi. PostScript adları PSD'deki adlarla birebir aynı.
+- **PSD fontları:** `assets/fontlar-psd/` (zip'e `00-PSD-Fontlari-once-kur` olarak girer).
+  - Statik TTF'ler, Google'ın değişken fontlarından fontTools instancer ile üretildi. PostScript adları PSD'deki adlarla birebir aynı.
 - **Doğrulama:** PSD'ler Photopea'da (iframe + postMessage, önce TTF'ler yüklenip) tüm yazı katmanları yeniden çizdirilerek karşılaştırıldı.
 - Fotoğraflar: Pexels/Wikimedia gibi lisanslı kaynaklar. Bot korumasını aşarak kazıma yapma.
 
@@ -89,9 +112,9 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 - `export/taslak/instagram/`: Instagram'a yüklenecek JPG'ler.
 - `export/taslak/UMDE-Fecrin-Adamlari-taslak-sunum.pdf`: bilgi amaçlı taslak sunum (her sayfada "TASLAK").
 - Taslak sunum: `python3 scripts/sunum.py` (önce `npm run export`).
-- **Teslim paketi (kullanıcının istediği biçim):** `bash scripts/arsiv.sh` → tek zip `UMDE-Fecrin-Adamlari.zip`:
+- **Teslim paketi (kullanıcının istediği biçim):** `npm run paket` (ya da sadece zip: `npm run arsiv` → `scripts/arsiv.py`) → tek zip `UMDE-Fecrin-Adamlari.zip`:
   - Platforma göre klasörlü (01-Afis-Baski, 02-Instagram, 03-TikTok-Reels, 04-X-Twitter, 05-WhatsApp, 06-Facebook, 07-Etkinlik-Malzemeleri-TASLAK). Dosya adı = ne olduğu + ölçüsü.
   - Her klasörde orijinal boyutta PNG + katmanlı PSD yan yana (baskıda ayrıca matbaa PDF'i); fontlar `00-PSD-Fontlari-once-kur`.
   - Foto büyütme (yapay zekâ) istenmedi: orijinal foto kullanılıyor.
   - Logo, font, renk kartı ve sunum klasörü KOYMA (kullanıcı istemedi; UMDE ekibi teknik değil).
-  - Tam boyut görseli `psd.js` yazar (`export/psd/**/*.tam.png`). Sıra: export → psd (kampanya katilim basari rozet) → arsiv.
+  - Tam boyut görseli `psd.js` yazar (`export/psd/**/*.tam.png`). Sıra: export → psd (kampanya katilim basari rozet) → arsiv; `npm run paket` hepsini yapar.
