@@ -68,7 +68,8 @@
   .kartlar{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
   .kart{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:${u(.9)};text-align:center;padding:${u(.4)} ${u(1)};position:relative}
   .kart + .kart::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:${u(.22)};background:linear-gradient(180deg,rgba(255,199,44,0),rgba(255,199,44,.75),rgba(255,199,44,0))}
-  .kart .bas{display:flex;align-items:center;gap:${u(.7)}}
+  .kart .bas{display:flex;align-items:center;justify-content:center;gap:${u(.7)}}
+  .kart .deger{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .kart .bas i{width:${u(T.kartLab * 1.4)};height:${u(T.kartLab * 1.4)};color:#54A9EE}
   .kart .lab{font-size:${u(T.kartLab)};font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#54A9EE;white-space:nowrap}
   .kart .val{font-size:${u(T.kartVal)};font-weight:800;line-height:1.1;letter-spacing:-.005em;color:#fff;white-space:nowrap}
@@ -88,6 +89,7 @@
   .ufuk{position:relative;margin:${u(1)} ${u(-(T.pad + sag))} 0 ${u(-T.pad)};width:${u(100)};
     background:linear-gradient(180deg,rgba(26,35,50,0),rgba(14,97,163,.5) 55%,rgba(143,180,214,.55) 80%,rgba(245,196,106,.85))}
   .ufuk .sk{color:#0F1826}
+  .ufuk .hlogo{position:absolute;left:50%;bottom:${u(2.4)};height:${u(10.5)};transform:translateX(-50%);z-index:2}
   .zemin::before{display:none}` : ''}
   .zemin::before{content:"";position:absolute;left:0;right:0;top:0;height:${u(.55)};background:linear-gradient(90deg,#0E61A3,#2182C2 40%,#8FB4D6 64%,#F5C46A 82%,#F2B200)}
   .zemin .tel{display:flex;align-items:center;gap:${u(1)};white-space:nowrap}
@@ -111,7 +113,7 @@
   `;
 
   const kart = (grup, ikon, lab, val) =>
-    `<div class="kart" data-group="${grup}"><div class="bas"><i data-icon="${ikon}"></i><span class="lab" data-t="${lab}"></span></div>${val}</div>`;
+    `<div class="kart" data-group="${grup}"><div class="bas"><i data-icon="${ikon}"></i><span class="lab" data-t="${lab}"></span></div><div class="deger">${val}</div></div>`;
 
   const bar = T.bar ? `
   <div class="bar" data-group="Üst şerit"><div data-umde></div><div class="motto" data-t="dernek.slogan"></div></div>
@@ -120,7 +122,6 @@
   <div class="foto-alan" data-group="Fotoğraf alanı">
     <div class="foto" data-layer="Fotoğraf" data-layer-after="Fotoğraf karartması" data-foto="alternatif" data-pos="${F.fotoPos || T.pos}"></div>
     <div class="tag" data-group="Etiket"><i data-icon="moon-stars"></i><span data-t="kampanya.etiket"></span></div>
-    ${uzun ? '<div class="chip" data-group="UMDE logosu"><div data-umde data-zemin="koyu"></div></div>' : ''}
     ${yatay ? '' : '<div class="logo" data-logo></div>'}
   </div>`;
   const bant = `
@@ -132,7 +133,7 @@
   const bilgi = `
   <div class="bilgi" data-group="Bilgiler">
     <div class="kartlar" data-group="Bilgi kartları">
-      ${kart('Kart · Tarih', 'calendar', 'etkinlik.baslangic_etiket', '<div class="val" data-t="etkinlik.baslangic_tarihi"></div>')}
+      ${kart('Kart · Tarih', 'calendar', 'etkinlik.baslangic_etiket', '<div class="val" data-t="kampanya.tarih_1"></div><div class="val2" data-t="kampanya.tarih_2"></div>')}
       ${kart('Kart · Saat', 'clock', 'etkinlik.saat_etiket', '<div class="val saat" data-t="etkinlik.saat"></div>')}
       ${kart('Kart · Yer', 'building-mosque', 'etkinlik.cami_etiket', '<div class="val" data-t="kampanya.cami_1"></div><div class="val2" data-t="kampanya.cami_2"></div>')}
     </div>
@@ -145,7 +146,7 @@
     <div class="bg"><i data-icon="brand-instagram"></i><span data-t="dernek.instagram"></span></div>`;
   const zemin = uzun
     ? `<div class="zemin" data-group="İletişim şeridi"><div class="satir">${iletisim}</div>
-       <div class="ufuk" data-group="Ufuk"><div class="sk" data-layer="Cami silüeti" data-skyline data-seed="7"></div></div></div>`
+       <div class="ufuk" data-group="Ufuk"><div class="sk" data-layer="Cami silüeti" data-skyline data-seed="7"></div><div class="hlogo" data-group="UMDE logosu" data-umde data-zemin="koyu"></div></div></div>`
     : `<div class="zemin" data-group="İletişim şeridi">${iletisim}</div>`;
 
   const govde = yatay

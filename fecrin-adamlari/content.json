@@ -1,6 +1,8 @@
 {
   "_okubeni": "Tüm tasarımlardaki metinler bu dosyadan okunur. Köşeli parantezli [ ... ] değerler yer tutucudur; doldurup 'npm run export' çalıştırın. Alan adlarını değiştirmeyin, sadece değerleri değiştirin. Bir satırı boş bırakırsanız (\"\") ilgili alan tasarımda gizlenir.",
   "kampanya": {
+    "tarih_1": "13 Aralık",
+    "tarih_2": "Pazar",
     "_not": "Yeni afiş seti (A3/A4/50x70 + sosyal medya) metinleri. Slogan kullanıcı onaylı (1. seçenek). QR yerine telefon (kullanıcı isteği).",
     "baslik_1": "Herkes uyurken…",
     "baslik_2": "Sen Fecrin Adamı ol!",
