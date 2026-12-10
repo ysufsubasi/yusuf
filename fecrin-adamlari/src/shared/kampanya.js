@@ -62,11 +62,11 @@
   .alt::before,.alt::after{content:"";width:${u(4.5)};height:${u(.3)};border-radius:${u(.2)};background:linear-gradient(90deg,rgba(84,169,238,0),#54A9EE)}
   .alt::after{transform:scaleX(-1)}
 
-  /* açık bilgi alanı */
-  .bilgi{flex:none;position:relative;z-index:2;background:#F4F6F9;padding:${u(3.6)} ${u(T.pad + sag)} ${u(3.6)} ${u(T.pad)};display:flex;flex-direction:column;align-items:center;gap:${u(3)}}
+  /* bilgi alanı: lacivert zemin, kartlar üstünde (beyaz zemin "sırıttı", kullanıcı istemedi) */
+  .bilgi{flex:none;position:relative;z-index:2;background:#1A2332;padding:${u(3.6)} ${u(T.pad + sag)} ${u(3.6)} ${u(T.pad)};display:flex;flex-direction:column;align-items:center;gap:${u(3)}}
   .kartlar{width:100%;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.9fr) minmax(0,1.12fr);gap:${u(1.8)}}
-  .kart{background:#fff;border-radius:${u(2)};border:${u(.15)} solid #E3E9F0;border-top:${u(.6)} solid #F2B200;padding:${u(1.8)} ${u(1)} ${u(2)};color:#1A2332;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${u(.7)};box-shadow:0 ${u(1)} ${u(2.6)} ${u(-1)} rgba(26,35,50,.22)}
+  .kart{background:#fff;border-radius:${u(2)};border-top:${u(.6)} solid #F2B200;padding:${u(1.8)} ${u(1)} ${u(2)};color:#1A2332;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${u(.7)};box-shadow:0 ${u(1)} ${u(3)} ${u(-1)} rgba(0,0,0,.5)}
   .kart .bas{display:flex;align-items:center;gap:${u(.7)}}
   .kart .bas i{width:${u(T.kartLab * 1.45)};height:${u(T.kartLab * 1.45)};color:#2182C2}
   .kart .lab{font-size:${u(T.kartLab)};font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B07A00;white-space:nowrap}
@@ -74,12 +74,19 @@
   .kart .val.saat{font-size:${u(T.saat)};line-height:1;color:#0E61A3;letter-spacing:.01em}
   .kart .val2{font-size:${u(T.kartVal)};font-weight:800;line-height:1.12;letter-spacing:-.01em;white-space:nowrap}
   .merak{display:flex;align-items:center;gap:${u(1.2)};padding:${u(1.3)} ${u(3.2)} ${u(1.3)} ${u(2.3)};border-radius:999px;
-    background:linear-gradient(90deg,#F2B200,#FFC72C);color:#1A2332;font-size:${u(T.merak)};font-weight:800;white-space:nowrap;box-shadow:0 ${u(1)} ${u(2.6)} ${u(-.8)} rgba(242,178,0,.6)}
+    background:linear-gradient(90deg,#F2B200,#FFC72C);color:#1A2332;font-size:${u(T.merak)};font-weight:800;white-space:nowrap;box-shadow:0 0 ${u(3)} ${u(-.4)} rgba(242,178,0,.45)}
   .merak i{width:${u(T.merak * 1.25)};height:${u(T.merak * 1.25)}}
 
   /* lacivert iletişim şeridi */
   .zemin{flex:none;position:relative;z-index:2;height:${u(T.zemin + altBos)};background:#1A2332;display:flex;align-items:center;justify-content:center;gap:${u(3)};
     padding:0 ${u(T.pad + sag)} ${u(altBos)} ${u(T.pad)}}
+  ${uzun ? `
+  .zemin{height:auto;flex-direction:column;gap:0;padding:${u(2.2)} ${u(T.pad + sag)} 0 ${u(T.pad)}}
+  .zemin .satir{display:flex;align-items:center;justify-content:center;gap:${u(3)};position:relative;z-index:2}
+  .ufuk{position:relative;margin:${u(1)} ${u(-(T.pad + sag))} 0 ${u(-T.pad)};width:${u(100)};
+    background:linear-gradient(180deg,rgba(26,35,50,0),rgba(14,97,163,.5) 55%,rgba(143,180,214,.55) 80%,rgba(245,196,106,.85))}
+  .ufuk .sk{color:#0F1826}
+  .zemin::before{display:none}` : ''}
   .zemin::before{content:"";position:absolute;left:0;right:0;top:0;height:${u(.55)};background:linear-gradient(90deg,#0E61A3,#2182C2 40%,#8FB4D6 64%,#F5C46A 82%,#F2B200)}
   .zemin .tel{display:flex;align-items:center;gap:${u(1)};white-space:nowrap}
   .zemin .tel i{width:${u(T.zemin * .32)};height:${u(T.zemin * .32)};color:#FFC72C}
@@ -129,13 +136,15 @@
     </div>
     <div class="merak" data-group="Ödül"><i data-icon="gift"></i><span data-t="kampanya.merak"></span></div>
   </div>`;
-  const zemin = `
-  <div class="zemin" data-group="İletişim şeridi">
+  const iletisim = `
     <div class="tel" data-group="Telefon"><i data-icon="phone"></i><small data-t="kampanya.kayit_etiket"></small><span data-t="dernek.telefon"></span></div>
     <div class="ay" data-layer="Ayraç"></div>
     <div class="bg"><i data-icon="world-www"></i><span data-t="dernek.web"></span></div>
-    <div class="bg"><i data-icon="brand-instagram"></i><span data-t="dernek.instagram"></span></div>
-  </div>`;
+    <div class="bg"><i data-icon="brand-instagram"></i><span data-t="dernek.instagram"></span></div>`;
+  const zemin = uzun
+    ? `<div class="zemin" data-group="İletişim şeridi"><div class="satir">${iletisim}</div>
+       <div class="ufuk" data-group="Ufuk"><div class="sk" data-layer="Cami silüeti" data-skyline data-seed="7"></div></div></div>`
+    : `<div class="zemin" data-group="İletişim şeridi">${iletisim}</div>`;
 
   const govde = yatay
     ? `<div class="orta">${foto}<div class="sagkol"><div class="logo" data-logo></div>${bant}${bilgi}</div></div>`
