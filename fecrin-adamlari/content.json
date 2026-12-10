@@ -1,11 +1,15 @@
 {
   "_okubeni": "Tüm tasarımlardaki metinler bu dosyadan okunur. Köşeli parantezli [ ... ] değerler yer tutucudur; doldurup 'npm run export' çalıştırın. Alan adlarını değiştirmeyin, sadece değerleri değiştirin. Bir satırı boş bırakırsanız (\"\") ilgili alan tasarımda gizlenir.",
   "kampanya": {
-    "ad": "Fecrin Adamları",
-    "ad_arapca": "رجال الفجر",
-    "ad_okunus": "Ricâlü'l-Fecr",
-    "logo_yazisi": "FECRİN ADAMLARI",
-    "kisa_tanim": "Cezayir'de başlayıp birçok ülkeye yayılan, çocukları ve gençleri sabah namazında camiye toplayan girişimin Türkiye buluşması."
+    "_not": "Yeni afiş seti (A3/A4/50x70 + sosyal medya) metinleri. Slogan kullanıcı onaylı (1. seçenek). QR yerine telefon (kullanıcı isteği).",
+    "baslik_1": "Herkes uyurken…",
+    "baslik_2": "Sen Fecrin Adamı ol!",
+    "alt": "Her Pazar sabah namazında camide buluşuyoruz.",
+    "etiket": "7-18 yaş · Ücretsiz",
+    "merak": "Sürpriz hediyeler ve büyük ödül seni bekliyor!",
+    "kayit_etiket": "Bilgi ve kayıt",
+    "cami_1": "Başakşehir",
+    "cami_2": "Merkez Camii"
   },
   "sloganlar": [
     "Şafakla uyanan nesil",

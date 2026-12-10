@@ -11,7 +11,11 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 - **İlk etkinlik:** Başakşehir Merkez Camii, 13 Aralık 2026 Pazar, sabah namazı.
   - Diyanet İstanbul imsak 06:41 (güneş 08:13).
   - Caminin cemaat saati farklıysa sadece `content.json > etkinlik.saat` değişir.
-- **Kesin teslim:** Sosyal medya daveti (umde-post, umde-story) ve A3 cami afişi (umde-afis-a3).
+- **Kesin teslim (10.12.2026 itibarıyla):** Yeni kampanya seti, tek şablon `src/shared/kampanya.js` + `src/kampanya-*.html`:
+  - Baskı: A3, A4, 50x70. Sosyal: Instagram gönderi/hikâye, TikTok-Reels, X, WhatsApp durum/kare, Facebook 1200x1500.
+  - Slogan (kullanıcı onaylı): "Herkes uyurken… / Sen Fecrin Adamı ol!". Ödüller sadece merak satırı. QR yok, yerine telefon.
+  - Foto: `assets/foto/alt-pencere.jpg` (karanlık camide pencere ışığında çocuk), kullanıcı "mükemmel" dedi.
+  - Eski umde-post / umde-story / umde-afis-a3 artık teslim edilmiyor (arşivde duruyor).
 - **TASLAK (bilgi amaçlı):** Katılım kartı, başarı belgesi, rozetler ve A3'teki ödül bölümü.
   - Ödüller ve dağıtılacak hediyeler toplantıda netleşecek. Netleşmeden kesinmiş gibi sunma.
 - **UMDE'nin isteği:** İşin Photoshop'ta yapılması. Kullanıcı Photoshop'u biliyor ama unutmuş. Bkz. `PHOTOSHOP-REHBERI.md`.
@@ -33,6 +37,7 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
    - Mor, pembe, turuncu (eski şafak paleti) artık kullanılmıyor.
    - Fontlar: Poppins (bilgi ve metin) · Playfair Display (zarif başlık, belge) · Cinzel ExtraBold (UMDE, sayılar) · Amiri (Arapça). Nunito kaldırıldı.
    - Basılı kart/belge zemini serin nötr (#F4F6F9 ya da beyaz). Krem ile açık maviyi aynı yüzeyde karıştırma (sıcak-soğuk çatışması "garip" duruyor). Altın sadece hediye/hedef vurgusunda.
+   - El yazısı / italik başlık fontu kullanma (kullanıcı beğenmedi). Başlıklar Poppins 700/800, beyaz + canlı altın.
    - Kontrast WCAG AA ile ölçülür (WebAIM formülü): normal metin 4,5:1, büyük/kalın 3:1.
 4. **Saat:** "Sabah namazı" yazma, o günün gerçek vaktini yaz (Diyanet, ilgili şehir ve tarih).
 5. **Foto kredisi:** Tasarıma yazma, fotolar açık lisanslı. Kaynağı `content.json > foto._not` alanında tut.
@@ -48,12 +53,14 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 9. **Yetki:** Kullanıcı sınırsız yetki verdi; araştırma ve düzenlemede çekinme.
    - Revizyonlarda kullanıcı temeli söyler, üzerine iyileştirme eklemen beklenir.
    - Her değişiklikten sonra PNG'yi gözle incele.
-10. **Üslup:** Türkçe, samimi ("kanka"), kısa ve net özet. Dosyaları telefonda açılacak biçimde gönder (JPG/PDF/ZIP).
+10. **Üslup:** HER ZAMAN TÜRKÇE yaz (İngilizce cevap verince kullanıcı anlamadı, kızdı). Samimi ("kanka"), kısa ve net özet. Dosyaları telefonda açılacak biçimde gönder (JPG/PDF/ZIP).
 
 ## Ölçüler
 | Parça | Kaynak | Ölçü |
 |---|---|---|
-| Instagram gönderi | src/umde-post.html | 1080×1350 px |
+| Kampanya afişi A3 / A4 / 50x70 | src/kampanya-afis-*.html | 300 dpi: 3508×4961 / 2480×3508 / 5906×8268 px |
+| Kampanya sosyal medya | src/kampanya-*.html | IG 1080×1350 + 1080×1920, TikTok 1080×1920, X 1600×900, WhatsApp 1080×1920 + 1080×1080, Facebook 1200×1500 |
+| (eski) Instagram gönderi | src/umde-post.html | 1080×1350 px |
 | Instagram hikâye | src/umde-story.html | 1080×1920 px (üst/alt 250 px'e yazı koyma) |
 | Cami afişi A3 | src/umde-afis-a3.html | 297×420 mm, 300 dpi = 3508×4961 px |
 | Katılım kartı A6 (ön/arka) | src/katilim-karti.html | 105×148 mm, 300 dpi = 1240×1748 px |
@@ -80,6 +87,8 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
 - `export/taslak/instagram/`: Instagram'a yüklenecek JPG'ler.
 - `export/taslak/UMDE-Fecrin-Adamlari-taslak-sunum.pdf`: bilgi amaçlı taslak sunum (her sayfada "TASLAK").
 - Taslak sunum: `python3 scripts/sunum.py` (önce `npm run export`).
-- **Teslim arşivi (kullanıcının istediği biçim):** `bash scripts/arsiv.sh` → `export/arsiv/UMDE-Fecrin-Adamlari.zip`.
-  - Her parça kendi klasöründe: TAM BOYUT orijinal PNG + JPG (gerçek ölçü, baskıda 300 dpi, ölçü dosya adında), BASKI PDF, `Kaynak-PSD/`.
-  - Tam boyut görseli `psd.js` yazar (`export/psd/*.tam.png`, doğrudan çizim; rozetlerde şeffaf). Sıra: export → psd → sunum → arsiv.
+- **Teslim paketi (kullanıcının istediği biçim):** `bash scripts/arsiv.sh` → iki zip:
+  - `UMDE-Fecrin-Adamlari.zip`: sadece yayınlanacak/basılacak dosyalar, platforma göre klasörlü (01-Afis-Baski, 02-Instagram, 03-TikTok-Reels, 04-X-Twitter, 05-WhatsApp, 06-Facebook, 07-Etkinlik-Malzemeleri-TASLAK). Dosya adı = ne olduğu + ölçüsü.
+  - `UMDE-Fecrin-Adamlari-PSD.zip`: düzenleme isterlerse verilecek PSD'ler + fontlar.
+  - Logo, font, renk kartı ve sunum klasörü KOYMA (kullanıcı istemedi; UMDE ekibi teknik değil).
+  - Tam boyut görseli `psd.js` yazar (`export/psd/**/*.tam.png`). Sıra: export → psd (kampanya katilim basari rozet) → arsiv.
