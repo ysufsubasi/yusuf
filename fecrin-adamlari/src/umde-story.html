@@ -13,7 +13,7 @@
   .photo{position:absolute;left:0;right:0;top:0;height:1130px}
   .photo::after{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(26,35,50,.85) 0%,rgba(26,35,50,.15) 22%,rgba(26,35,50,0) 45%,rgba(26,35,50,.7) 78%,#1A2332 100%)}
-  .top{position:absolute;left:60px;right:60px;top:240px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+  .top{position:absolute;left:60px;right:60px;top:240px;display:flex;align-items:center;justify-content:flex-end;z-index:2}
   .chip{background:#fff;border-radius:22px;padding:14px 26px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .chip [data-umde]{height:92px}
   .hey{font-size:22px;font-weight:700;letter-spacing:.06em;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--koyu-mavi);display:flex;gap:10px;align-items:center}
@@ -43,13 +43,13 @@
   .cta .val{font-size:27px;font-weight:800}
   .horizon{position:absolute;left:0;right:0;bottom:0;height:300px;z-index:1;background:linear-gradient(180deg,rgba(26,35,50,0),rgba(14,97,163,.5) 60%,rgba(200,167,55,.8))}
   .horizon .sk{position:absolute;left:0;right:0;bottom:0;color:#0F1826}
+  .horizon .hlogo{position:absolute;left:50%;bottom:24px;height:118px;transform:translateX(-50%);z-index:2}
 </style>
 </head>
 <body>
 <div class="page" data-export="taslak/umde-02-instagram-story">
   <div class="photo" data-layer="Fotoğraf" data-layer-after="Fotoğraf karartması" data-foto="dikey" data-pos="40% 56%"></div>
   <div class="top" data-group="Üst satır">
-    <div class="chip" data-group="UMDE kutusu"><div data-umde></div></div>
     <div class="hey" data-group="Davet etiketi"><i data-icon="moon-stars"></i><span data-t="instagram_story.ust_vurgu"></span></div>
   </div>
   <div class="credit" data-t="foto.dikey_kredi"></div>
@@ -64,7 +64,7 @@
     <div class="card" data-group="Kart · Yer"><div class="ic"><i data-icon="building-mosque"></i></div><div class="lab" data-t="etkinlik.cami_etiket"></div><div class="val" data-t="etkinlik.cami"></div></div>
   </div>
   <div class="cta" data-group="Davet butonu"><span class="val" data-t="umde_taslak.cta_davet"></span></div>
-  <div class="horizon" data-group="Ufuk"><div class="sk" data-skyline data-seed="7"></div></div>
+  <div class="horizon" data-group="Ufuk"><div class="sk" data-skyline data-seed="7"></div><div class="hlogo" data-umde data-zemin="koyu"></div></div>
 </div>
 <script src="shared/fecr.js"></script>
 </body>
