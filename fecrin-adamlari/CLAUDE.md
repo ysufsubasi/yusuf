@@ -37,6 +37,7 @@ Bu dosya projenin "beyni". Kullanıcının koyduğu kurallar ve proje bilgisi bu
    - Mor, pembe, turuncu (eski şafak paleti) artık kullanılmıyor.
    - Fontlar: Poppins (bilgi ve metin) · Playfair Display (zarif başlık, belge) · Cinzel ExtraBold (UMDE, sayılar) · Amiri (Arapça). Nunito kaldırıldı.
    - Basılı kart/belge zemini serin nötr (#F4F6F9 ya da beyaz). Krem ile açık maviyi aynı yüzeyde karıştırma (sıcak-soğuk çatışması "garip" duruyor). Altın sadece hediye/hedef vurgusunda.
+   - Bilgi (tarih/saat/yer) arkasına beyaz kutu/kart koyma (kullanıcı "sırıttı" dedi): lacivert zeminde ortalı, değerler Poppins ExtraBold, etiketler küçük mavi, aralarda ince altın ayraç.
    - El yazısı / italik başlık fontu kullanma (kullanıcı beğenmedi). Başlıklar Poppins 700/800, beyaz + canlı altın.
    - Kontrast WCAG AA ile ölçülür (WebAIM formülü): normal metin 4,5:1, büyük/kalın 3:1.
 4. **Saat:** "Sabah namazı" yazma, o günün gerçek vaktini yaz (Diyanet, ilgili şehir ve tarih).

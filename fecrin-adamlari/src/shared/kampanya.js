@@ -47,9 +47,9 @@
   .foto::after{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(26,35,50,${uzun ? '.55' : '.15'}) 0%,rgba(26,35,50,0) ${uzun ? 20 : 25}%,rgba(26,35,50,0) 50%,rgba(26,35,50,.6) 78%,#1A2332 99%)}
   .tag{position:absolute;left:${u(T.pad)};top:${u(uzun ? 13.5 : 3)};z-index:2;display:flex;align-items:center;gap:${u(1)};padding:${u(1.1)} ${u(2.4)} ${u(1.1)} ${u(1.6)};
-    border-radius:999px;background:rgba(255,255,255,.95);color:#0E61A3;font-size:${u(2.3)};font-weight:700;letter-spacing:.04em;white-space:nowrap;box-shadow:0 ${u(.6)} ${u(1.8)} rgba(0,0,0,.2)}
+    border-radius:999px;background:rgba(15,24,38,.55);border:${u(.2)} solid rgba(255,199,44,.7);color:#fff;font-size:${u(2.3)};font-weight:700;letter-spacing:.04em;white-space:nowrap;box-shadow:0 ${u(.6)} ${u(1.8)} rgba(0,0,0,.2)}
   .tag i{width:${u(2.8)};height:${u(2.8)};color:#F2B200}
-  .chip{position:absolute;right:${u(T.pad + sag)};top:${u(12)};z-index:2;background:#fff;border-radius:${u(2.2)};padding:${u(1.2)} ${u(2.2)};box-shadow:0 ${u(.8)} ${u(2.4)} rgba(0,0,0,.25)}
+  .chip{position:absolute;right:${u(T.pad + sag)};top:${u(12.5)};z-index:2;filter:drop-shadow(0 ${u(.3)} ${u(1.2)} rgba(0,0,0,.6))}
   .chip [data-umde]{height:${u(8)}}
   .logo{position:absolute;left:50%;bottom:${u(.5)};width:${u(T.logo)};transform:translateX(-50%);z-index:2;
     filter:drop-shadow(0 ${u(.4)} ${u(1.7)} rgba(0,0,0,.5));--logo-ar:url(#faGold);--logo-cizgi:#FFC72C;--logo-gunes:#FF9F1C}
@@ -64,17 +64,19 @@
 
   /* bilgi alanı: lacivert zemin, kartlar üstünde (beyaz zemin "sırıttı", kullanıcı istemedi) */
   .bilgi{flex:none;position:relative;z-index:2;background:#1A2332;padding:${u(3.6)} ${u(T.pad + sag)} ${u(3.6)} ${u(T.pad)};display:flex;flex-direction:column;align-items:center;gap:${u(3)}}
-  .kartlar{width:100%;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.9fr) minmax(0,1.12fr);gap:${u(1.8)}}
-  .kart{background:#fff;border-radius:${u(2)};border-top:${u(.6)} solid #F2B200;padding:${u(1.8)} ${u(1)} ${u(2)};color:#1A2332;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${u(.7)};box-shadow:0 ${u(1)} ${u(3)} ${u(-1)} rgba(0,0,0,.5)}
+  /* bilgiler: kutusuz, ortalı tipografi; ince altın ayraçlarla üç sütun */
+  .kartlar{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
+  .kart{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:${u(.9)};text-align:center;padding:${u(.4)} ${u(1)};position:relative}
+  .kart + .kart::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:${u(.22)};background:linear-gradient(180deg,rgba(255,199,44,0),rgba(255,199,44,.75),rgba(255,199,44,0))}
   .kart .bas{display:flex;align-items:center;gap:${u(.7)}}
-  .kart .bas i{width:${u(T.kartLab * 1.45)};height:${u(T.kartLab * 1.45)};color:#2182C2}
-  .kart .lab{font-size:${u(T.kartLab)};font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B07A00;white-space:nowrap}
-  .kart .val{font-size:${u(T.kartVal)};font-weight:800;line-height:1.12;letter-spacing:-.01em;white-space:nowrap}
-  .kart .val.saat{font-size:${u(T.saat)};line-height:1;color:#0E61A3;letter-spacing:.01em}
-  .kart .val2{font-size:${u(T.kartVal)};font-weight:800;line-height:1.12;letter-spacing:-.01em;white-space:nowrap}
-  .merak{display:flex;align-items:center;gap:${u(1.2)};padding:${u(1.3)} ${u(3.2)} ${u(1.3)} ${u(2.3)};border-radius:999px;
-    background:linear-gradient(90deg,#F2B200,#FFC72C);color:#1A2332;font-size:${u(T.merak)};font-weight:800;white-space:nowrap;box-shadow:0 0 ${u(3)} ${u(-.4)} rgba(242,178,0,.45)}
+  .kart .bas i{width:${u(T.kartLab * 1.4)};height:${u(T.kartLab * 1.4)};color:#54A9EE}
+  .kart .lab{font-size:${u(T.kartLab)};font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#54A9EE;white-space:nowrap}
+  .kart .val{font-size:${u(T.kartVal)};font-weight:800;line-height:1.1;letter-spacing:-.005em;color:#fff;white-space:nowrap}
+  .kart .val.saat{font-size:${u(T.saat)};line-height:1;color:#FFC72C;letter-spacing:.01em}
+  .kart .val2{font-size:${u(T.kartVal)};font-weight:800;line-height:1.1;letter-spacing:-.005em;color:#fff;white-space:nowrap;margin-top:${u(-.6)}}
+  .merak{display:flex;align-items:center;gap:${u(1.2)};color:#FFC72C;font-size:${u(T.merak)};font-weight:800;white-space:nowrap}
+  .merak::before,.merak::after{content:"";width:${u(4.5)};height:${u(.25)};background:linear-gradient(90deg,rgba(255,199,44,0),#FFC72C)}
+  .merak::after{transform:scaleX(-1)}
   .merak i{width:${u(T.merak * 1.25)};height:${u(T.merak * 1.25)}}
 
   /* lacivert iletişim şeridi */
@@ -105,7 +107,7 @@
   .sagkol .logo{position:static;transform:none}
   .sagkol .bant{padding:0;background:none}
   .sagkol .bilgi{background:none;padding:0;gap:${u(2.6)}}
-  .sagkol .kart{border:none;border-top:${u(.6)} solid #F2B200;box-shadow:0 ${u(1)} ${u(3)} ${u(-1)} rgba(0,0,0,.5)}` : ''}
+` : ''}
   `;
 
   const kart = (grup, ikon, lab, val) =>
@@ -118,7 +120,7 @@
   <div class="foto-alan" data-group="Fotoğraf alanı">
     <div class="foto" data-layer="Fotoğraf" data-layer-after="Fotoğraf karartması" data-foto="alternatif" data-pos="${F.fotoPos || T.pos}"></div>
     <div class="tag" data-group="Etiket"><i data-icon="moon-stars"></i><span data-t="kampanya.etiket"></span></div>
-    ${uzun ? '<div class="chip" data-group="UMDE logosu"><div data-umde></div></div>' : ''}
+    ${uzun ? '<div class="chip" data-group="UMDE logosu"><div data-umde data-zemin="koyu"></div></div>' : ''}
     ${yatay ? '' : '<div class="logo" data-logo></div>'}
   </div>`;
   const bant = `
