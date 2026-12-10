@@ -2,7 +2,8 @@
  * Fecrin Adamları – ortak yardımcılar
  * - content.json'u okur, [data-t] / [data-list] alanlarını doldurur
  * - [data-logo]   : kampanya logosunu (assets/fecrin-adamlari-logo.svg) satır içi ekler
- * - [data-umde]   : assets/logo.png varsa onu, yoksa "UMDE" yer tutucusunu gösterir
+ * - [data-umde]   : dikey UMDE logosu: üstte assets/umde-isaret.png, tam altında Cinzel ile "UMDE"
+ *                   (yazı genişliği işaret genişliğine eşitlenir; koyu zeminde beyaz). İşaret yoksa yer tutucu
  * - [data-icon]   : assets/icons/<ad>.svg ikonunu satır içi ekler
  * - [data-qr]     : assets/qr-kayit.svg varsa onu, yoksa QR yer tutucusunu gösterir
  * - [data-skyline]: ufuk çizgisindeki cami silüeti
@@ -187,6 +188,11 @@
     [data-icon] svg{display:block;width:100%;height:100%}
     [data-umde]{display:flex;align-items:center;justify-content:center}
     [data-umde] img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+    .umde-lock{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+    .umde-lock img{height:71%;width:auto;max-height:none}
+    .umde-wm{display:block;font-family:'Cinzel',serif;font-weight:600;line-height:.74;letter-spacing:.2em;margin-right:-.2em;
+      color:#0E61A3;white-space:nowrap;padding-top:.04em}
+    [data-zemin="koyu"] .umde-wm{color:#fff}
     .umde-ph{display:flex;align-items:center;gap:.55em;color:inherit;line-height:1}
     .umde-ph .mark{flex:none;width:2.6em;height:2.6em;border:.09em solid currentColor;border-radius:50%;
       display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1em;letter-spacing:.02em}
@@ -206,6 +212,12 @@
   `;
 
   async function injectAll(content) {
+    if (!document.querySelector('link[href*="Cinzel"]')) {
+      const fl = document.createElement('link');
+      fl.rel = 'stylesheet';
+      fl.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap';
+      document.head.appendChild(fl);
+    }
     const st = document.createElement('style');
     st.textContent = css;
     document.head.appendChild(st);
@@ -226,22 +238,30 @@
       const ph = `<div class="umde-ph"><div class="mark"><span>${d.kisa_ad || 'UMDE'}</span></div>
         <div class="txt"><b>${d.kisa_ad || 'UMDE'}</b>${el.dataset.umde === 'kisa' ? '' : `<small>${d.ad || ''}</small>`}</div></div>`;
       el.innerHTML = '';
-      // koyu zeminde (data-zemin="koyu") yazısı beyaz olan logo-ters.png, yoksa logo.png
-      const dark = el.closest('[data-zemin="koyu"]');
-      const tryLoad = (srcs) => new Promise((res) => {
+      el.__wait = new Promise((res) => {
         const img = new Image();
-        img.alt = d.ad || 'UMDE';
-        img.onload = () => { el.appendChild(img); res(); };
-        img.onerror = () => { srcs.length > 1 ? tryLoad(srcs.slice(1)).then(res) : (el.innerHTML = ph, res()); };
-        img.src = ROOT + srcs[0];
+        img.alt = '';
+        img.onload = () => {
+          const lock = document.createElement('div');
+          lock.className = 'umde-lock';
+          lock.dataset.group = 'UMDE logosu';
+          const wm = document.createElement('span');
+          wm.className = 'umde-wm';
+          wm.textContent = d.kisa_ad || 'UMDE';
+          lock.append(img, wm);
+          el.appendChild(lock);
+          res();
+        };
+        img.onerror = () => { el.innerHTML = ph; res(); };
+        img.src = ROOT + 'assets/umde-isaret.png';
       });
-      el.__wait = tryLoad(dark ? ['assets/logo-ters.png', 'assets/logo.png'] : ['assets/logo.png']);
     });
     await Promise.all([...document.querySelectorAll('[data-umde]')].map((e) => e.__wait));
 
-    // kapak fotoğrafı: content.foto.dosya; yoksa yer tutucu
+    // fotoğraf: data-foto="" → content.foto.dosya, data-foto="dikey" → content.foto.dikey_dosya; yoksa yer tutucu
     for (const el of document.querySelectorAll('[data-foto]')) {
-      const file = get(content, 'foto.dosya');
+      const key = el.dataset.foto;
+      const file = get(content, key ? `foto.${key}_dosya` : 'foto.dosya');
       const ok = await new Promise((res) => {
         if (!file) return res(false);
         const img = new Image();
@@ -291,11 +311,24 @@
     });
   }
 
+  // "UMDE" yazısını işaretin genişliğine eşitle
+  function fitUmde() {
+    document.querySelectorAll('.umde-lock').forEach((lock) => {
+      const img = lock.querySelector('img'), wm = lock.querySelector('.umde-wm');
+      const h = lock.clientHeight;
+      wm.style.fontSize = '100px';
+      const w100 = wm.getBoundingClientRect().width;
+      const target = img.getBoundingClientRect().width * 0.98;
+      wm.style.fontSize = Math.min(100 * target / w100, h * 0.27) + 'px';
+    });
+  }
+
   async function waitFonts() {
     const tests = [
       '700 40px "Amiri"', '400 40px "Amiri"',
       '600 40px "Playfair Display"', '700 40px "Playfair Display"', 'italic 400 40px "Playfair Display"',
       '400 20px "Poppins"', '600 20px "Poppins"', '700 20px "Poppins"', '800 20px "Poppins"',
+      '600 20px "Cinzel"',
       '400 20px "Nunito"', '600 20px "Nunito"', '700 20px "Nunito"', '800 20px "Nunito"',
     ];
     await Promise.all(tests.map((t) => document.fonts.load(t, 'ĞğŞşİıÇçÖöÜü رجال الفجر').catch(() => {})));
@@ -317,6 +350,7 @@
     await injectAll(content);
     if (typeof window.pageAfter === 'function') await window.pageAfter(content);
     await waitFonts();
+    fitUmde();
     if (typeof window.pageFit === 'function') await window.pageFit(content);
     document.body.dataset.ready = '1';
   }

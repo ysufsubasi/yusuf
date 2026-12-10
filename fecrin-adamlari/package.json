@@ -7,9 +7,14 @@
     "export": "node scripts/export.js",
     "export:cmyk": "node scripts/export.js --cmyk",
     "serve": "node scripts/serve.js",
-    "kontrol": "node scripts/kontrol.js"
+    "kontrol": "node scripts/kontrol.js",
+    "psd": "node scripts/psd.js"
   },
   "dependencies": {
     "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "ag-psd": "^34.2.5",
+    "pngjs": "^7.0.0"
   }
 }

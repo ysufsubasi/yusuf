@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const { start, ROOT } = require('./server');
-const OK = new Set(['Amiri', 'Playfair Display', 'Nunito', 'Poppins']);
+const OK = new Set(['Amiri', 'Playfair Display', 'Nunito', 'Poppins', 'Cinzel']);
 
 (async () => {
   const server = await start(0);

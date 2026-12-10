@@ -27,13 +27,13 @@
   },
   "etkinlik": {
     "alt_baslik": "Şafakla uyanan nesil camide buluşuyor",
-    "baslangic_etiket": "Başlangıç",
-    "baslangic_tarihi": "[Gün Ay Yıl]",
+    "baslangic_etiket": "Tarih",
+    "baslangic_tarihi": "13 Aralık Pazar",
     "saat_etiket": "Saat",
-    "saat": "[Sabah namazı vakti]",
+    "saat": "Sabah namazı",
     "cami_etiket": "Yer",
-    "cami": "[Cami Adı]",
-    "cami_adresi": "[Mahalle, İlçe / İl]",
+    "cami": "Başakşehir Merkez Camii",
+    "cami_adresi": "Başakşehir / İstanbul",
     "imam_unvan": "Cami İmamı",
     "imam_adi": "[İmam Adı Soyadı]",
     "kayit_linki": "[link]",
@@ -50,9 +50,9 @@
   },
   "instagram_story": {
     "ust_vurgu": "Sabah namazında görüşelim",
-    "geri_sayim_etiket": "Başlamaya",
-    "geri_sayim_deger": "[7]",
-    "geri_sayim_birim": "gün kaldı"
+    "geri_sayim_etiket": "Bu Pazar",
+    "geri_sayim_deger": "13",
+    "geri_sayim_birim": "Aralık"
   },
   "afis": {
     "ust_alt_satir": "40 günlük sabah namazı buluşması · 7-18 yaş",
@@ -158,9 +158,13 @@
     }
   ],
   "foto": {
+    "_not": "Fotoğraflar Pexels lisanslıdır (ticari kullanım serbest, atıf zorunlu değil ama nazikçe kredi veriyoruz). Değiştirmek için dosyayı assets/foto/ içine koyup yolu güncelle.",
     "dosya": "assets/foto/kapak.jpg",
-    "kredi": "[Fotoğraf: kaynak / lisans]",
-    "_not": "Kapak fotoğrafı UMDE taslak tasarımlarında kullanılır. Yayından önce lisanslı ya da veli izniyle çekilmiş bir fotoğrafla değiştirin. Dosya yoksa tasarımda fotoğraf alanı yer tutucu olarak görünür."
+    "kredi": "Fotoğraf: Abdullah Ghatasheh / Pexels",
+    "dikey_dosya": "assets/foto/dikey.jpg",
+    "dikey_kredi": "Fotoğraf: Mohamed Zarandah / Pexels",
+    "alternatif_dosya": "assets/foto/alt-pencere.jpg",
+    "alternatif_kredi": "Fotoğraf: Furkan Dil / Pexels"
   },
   "umde_taslak": {
     "ust_etiket": "Sabah Namazı Buluşması",
@@ -181,6 +185,7 @@
         "etiket": "kayıt"
       }
     ],
-    "cta": "Hemen kayıt ol"
+    "cta": "Hemen kayıt ol",
+    "cta_davet": "Tüm gençler ve velileri davetlidir"
   }
 }

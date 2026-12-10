@@ -1,4 +1,3 @@
 node_modules/
-# Lisanssız referans fotoğraflar ve onlarla üretilen taslaklar depoya gönderilmez
-assets/foto/
-export/taslak/
+# PSD paketleri büyük; npm run psd ile yeniden üretilir
+export/psd/
