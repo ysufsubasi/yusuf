@@ -1,10 +1,11 @@
 {
   "name": "yusuf",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Batch roll-up banner generator for SVG, PNG previews and CMYK PDF",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "preview": "node araclar/rollup-uret.js proje/ornek --hizli",
+    "print": "node araclar/rollup-uret.js proje/ornek",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",

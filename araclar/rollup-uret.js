@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const DottedMap = require('dotted-map').default;
 
-const dir = path.resolve(process.argv[2] || 'proje/ornek');
+const dir = path.resolve(process.argv.slice(2).find(arg => arg !== '--hizli') || 'proje/ornek');
 const cfg = JSON.parse(fs.readFileSync(path.join(dir, 'proje.json'), 'utf8'));
 const out = path.join(dir, 'cikti'); fs.mkdirSync(out, { recursive: true });
 const R = Object.assign({ lacivert: '#0B2A5B', mavi: '#1F5FAF', acikMavi: '#CFE7FA', zemin: '#EAF5FD',
@@ -84,9 +84,16 @@ for (const a of cfg.afisler) {
   const svg = path.join(out, `${a.dosya_adi}.svg`), png = path.join(out, `${a.dosya_adi}-onizleme.png`);
   fs.writeFileSync(svg, afis(a, false));
   const tmp = path.join(out, `.${a.dosya_adi}-k.svg`); fs.writeFileSync(tmp, afis(a, true));
-  execFileSync('rsvg-convert', ['-w', '600', '-o', png, tmp]); fs.unlinkSync(tmp);
+  try {
+    execFileSync('rsvg-convert', ['-w', '600', '-o', png, tmp]);
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+    execFileSync('inkscape', [tmp, '--export-width=600', '--export-filename=' + png]);
+  } finally {
+    fs.unlinkSync(tmp);
+  }
   onizlemeler.push(png);
-  if (!process.argv.includes('--hizli')) execFileSync(path.join(__dirname, 'baski-pdf.sh'), [svg, Wmm, Hmm], { stdio: 'ignore' });
+  if (!process.argv.includes('--hizli')) execFileSync('bash', [path.join(__dirname, 'baski-pdf.sh'), svg, Wmm, Hmm], { stdio: 'inherit' });
   console.log('✓', a.dosya_adi);
 }
 execFileSync('convert', [...onizlemeler, '-bordercolor', '#e5e5e5', '-border', '20', '+append', path.join(out, 'SERI-ONIZLEME.png')]);
